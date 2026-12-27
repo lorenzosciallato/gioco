@@ -1,0 +1,1 @@
+const fs=require('fs'),h=fs.readFileSync('g102/g102.html','utf8');let k=0;for(const m of h.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)){k++;try{new Function(m[1])}catch(e){try{new (require('vm').Script)(m[1])}catch(q){console.log(k,q.stack.slice(0,600))}}}console.log('ok',k);

@@ -92,4 +92,5 @@ def _via(n):
     i=b.index(n);q=json.JSONDecoder();j=i+len(n);k=q.raw_decode(b[j:])[1];print("tolto",n,k);b=b[:i]+n+("[]" if b[j]=="[" else '""')+b[j+k:]
 _via("ZMAP=");_via("ZGRA=")
 _i=b.index("const ZREG=[");_k=json.JSONDecoder().raw_decode(b[_i+11:])[1];b=b[:_i]+"const ZREG=[]"+b[_i+11+_k:]
+exec(open("g102/partita.py",encoding="utf8").read())
 """+_a);open('g102/unisci_run.py','w',encoding='utf8').write(_s)

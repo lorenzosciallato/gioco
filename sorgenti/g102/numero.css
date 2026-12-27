@@ -1,0 +1,14 @@
+#ui .znw{position:relative;height:84px;border-radius:18px;background:rgba(3,20,12,.38);overflow:hidden;margin:2px 0 4px}
+#ui .znw>i{position:absolute;left:50%;top:7px;bottom:7px;width:78px;margin-left:-39px;border-radius:14px;background:#fff;box-shadow:0 8px 16px -8px rgba(0,0,0,.6)}
+#ui .znw>div{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - 32px);touch-action:pan-x;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+#ui .znw>div::-webkit-scrollbar{display:none}
+#ui .znw button{all:unset;flex:none;width:64px;height:84px;display:grid;place-items:center;scroll-snap-align:center;cursor:pointer;font:400 46px/1 var(--T);color:#fff;opacity:.4;transform:scale(.6);-webkit-tap-highlight-color:transparent;transition:color .12s}
+#ui .znw button.on{color:#0f3d25}
+#ui .znw:focus-within>i{outline:3px solid #ffd65a;outline-offset:1px}
+#ui .zmv{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:2}
+#ui .zmv svg{position:absolute;left:0;overflow:visible}
+#ui .zmv .pe{position:absolute;left:50%;transform-origin:50% 0;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ui .zmv canvas{display:block;transform-origin:50% 12px}#ui .znw button.bl{color:#9fb3a8}#ui .znw button.bl.on{color:#8b9994}
+#ui .znb{display:flex!important;align-items:center;justify-content:center;gap:8px;margin:8px 0 2px!important;min-height:44px;font:600 17px/1.2 var(--B)!important;text-align:center;color:#fff!important;opacity:0;transition:opacity .15s}#ui .znb.si{opacity:1}#ui .znb b{color:#ffd65a;font-weight:700;display:inline-block}#ui .znb svg{width:20px;height:20px;flex:none}
+#ui .znz button[disabled]{opacity:.4;pointer-events:none}#ui .znz [hidden]{display:none!important}
+#ui .zcq .zrn{display:flex;gap:9px}#ui .zcq .zrn #ctR{flex:1}#ui .zcq .zrn #ctN{all:unset;box-sizing:border-box;flex:none;width:62px;border-radius:16px;background:rgba(12,36,66,.09);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}#ui .zcq .zrn #ctN:active{transform:scale(.94)}#ui .zcq .zrn #ctN:focus-visible{outline:3px solid #d65f39}#ui .zrn #ctN canvas{width:46px;height:46px;display:block;position:static}

@@ -107,5 +107,6 @@ def _via(n):
     i=b.index(n);q=json.JSONDecoder();j=i+len(n);k=q.raw_decode(b[j:])[1];print("tolto",n,k);b=b[:i]+n+("[]" if b[j]=="[" else '""')+b[j+k:]
 _via("ZMAP=");_via("ZGRA=")
 _i=b.index("const ZREG=[");_k=json.JSONDecoder().raw_decode(b[_i+11:])[1];b=b[:_i]+"const ZREG=[]"+b[_i+11+_k:]
+exec(open("g102/partita.py",encoding="utf8").read())
 open('g102/g102.html','w',encoding='utf8').write(b);open('g102/pub/dbg.html','w',encoding='utf8').write(b.replace("requestAnimationFrame(loop);\n})();","window.__ev=c=>eval(c);requestAnimationFrame(loop);\n})();"))
 shutil.copy('sch/a3/f1.mp3','g102/pub/f1.mp3');print(len(b),[m for m in re.findall('zProva',b)])
