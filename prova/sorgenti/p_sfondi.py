@@ -1,7 +1,7 @@
 _f=open('sor/fondali.js',encoding='utf8').read().replace('/*BASI*/{}','{}').replace('/*ATLANTE*/{}',open('atlante.json').read()).replace('/*BLU*/{}','{}')
 _i=b.index("// ================= ISOLE SCILLY");_k=_f.rindex('// Napoli 1962');b=b[:_i]+_f[:_k]+b[_i:]
 r("zCielo44();zCieloSc();}","zCielo44();zCieloSc();zFondo();}")
-r("if(z82())zSole82(g,c.width,c.height);else if(zBn()===14)","if(z82())zSole82(g,c.width,c.height);else if(ZFLU[zMondo()]&&!zBn())zLuceE(g,c.width,c.height);else if(zBn()===14)")
+r("if(z82())zSole82(g,c.width,c.height);else if(zBn()===14)","if(z82())zSole82(g,c.width,c.height);else if(!zBn()&&zFlu())zLuceE(g,c.width,c.height);else if(zBn()===14)")
 r("(CAR&&CAR.sfl==='spz1944'?44:0);","(CAR&&CAR.sfl==='spz1944'?44:CAR&&CAR.sfl==='npl1962'?62:0);")
 r("function zCuoio(k){","function zCuoio(k){const e_=zPalE();if(e_)return e_;")
 r("ctx.drawImage(zBn()?zCuoio():","ctx.drawImage(zPalE()||(zBn()?zCuoio():")
