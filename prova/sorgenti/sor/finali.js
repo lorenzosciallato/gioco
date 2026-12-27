@@ -7,7 +7,7 @@ function zFzVeste(o,id,ok){try{const x=ZSFD.flatMap(g=>g.L).find(q=>q.id===id),c
   const W=o.clientWidth,H=o.clientHeight,mondo=cf[0][0]==='w'?cf[0].slice(2):'',bs=mondo==='scilly_alto'?1:mondo==='tregua'?.86:.8,PR=ZPROT[id]||[],tipo=ZFZK[id]||'giorno',
     ta=o.querySelector('.ta'),bR=o.querySelector('#zzR'),bB=o.querySelector('#zzB'),obs=o.querySelector('.obs'),nu=o.querySelector('.nu'),h2=o.querySelector('h2'),AN=[],an=(e,k,q)=>{const a=za(e,k,Object.assign({fill:'both'},q));if(a)AN.push(a);return a;},E=(c,h)=>{const d=document.createElement('div');d.className=c;if(h)d.innerHTML=h;return d;};
   if(!bR||!bB)return;for(const e of o.querySelectorAll(':scope>img,:scope>.cop,:scope>p,:scope>.co'))e.remove();
-  o.classList.add('zfz','zlo',ok?'vi':'pe','k-'+tipo);zLoCol(o,x,cf);if(zBn())o.dataset.e=zBn();if(h2)h2.className='zf-h';
+  o.classList.remove('lg');o.classList.add('zfz','zlo',ok?'vi':'pe','k-'+tipo);zLoCol(o,x,cf);if(zBn())o.dataset.e=zBn();if(h2)h2.className='zf-h';
   const sc=E('zl-sc'),ve=E('zl-ve'),tg=document.createElement('div'),bo=E('zf-b'),bt=E('bt'),pad=Math.max(12,Math.round(W*.035)),bh=Math.round(Math.max(48,Math.min(60,H*.07)));
   tg.className='zl-tg';tg.textContent=(id==='ita1934'?ZV:String)([x.s,x.an].filter(Boolean).join(' · '));o.style.setProperty('--bh',bh+'px');o.style.setProperty('--pad',pad+'px');
   o.prepend(sc);sc.after(ve);if(bs<1&&mondo!=='tregua'){const p=document.createElement('i');p.className='zl-pr';p.style.top=bs*100+'%';sc.after(p);}ve.after(tg);

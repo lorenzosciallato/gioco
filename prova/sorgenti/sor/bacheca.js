@@ -37,8 +37,10 @@ function zBaCostruisci(A,sp){const q=parseFloat(UI.style.zoom)||1,W=UI.clientWid
   // il pezzo di campo a destra: stessa scala e stessa altezza del fondale, agganciato al suo bordo
   const B=zBox().match(/-?[\d.]+/g).map(Number),k=B[2]/ZLW,sw=stage.clientWidth,st=new Image();st.alt='';st.className='nub zbs';st.decoding='sync';st.src=A.cu;
   st.style.cssText='position:absolute;inset:auto;max-width:none;object-fit:fill;left:'+(B[0]+(ZLW-ZBAC.ov)*k).toFixed(1)+'px;top:'+B[1]+'px;width:'+(ZBAC.w*k).toFixed(1)+'px;height:'+B[3]+'px';
+  // sui telefoni piccoli il pezzo nuovo e' piu' stretto dello schermo: continua, girato allo specchio
+  let fila=st;if(ZBAC.nuovo*k<sw+8){fila=document.createElement('div');fila.className='nub zbs';fila.style.cssText=st.style.cssText;fila.decode=()=>st.decode();st.className='';st.style.cssText='position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill';const s2=st.cloneNode();s2.style.left='calc(100% - 1px)';s2.style.right='auto';s2.style.transform='scaleX(-1)';fila.append(st,s2);}
   const mL=Math.max(ZLW-150,Math.min(ZLW,ZLW+ZBAC.nuovo-sw/k)),P=Math.round(B[0]+mL*k);
-  return {o,strip:st,P,q,W,H,FT,sp,vis};}
+  return {o,strip:fila,P,q,W,H,FT,sp,vis};}
 function zBaButta(){const p=ZBA.p;ZBA.p=null;if(p){p.o.remove();p.strip.remove();}}
 function zBaPrep(){const f=zBaFirma();if(ZBA.p&&ZBA.p.sig===f&&ZBA.p.o.isConnected&&ZBA.p.strip.isConnected)return Promise.resolve(ZBA.p);if(ZBA.pr&&ZBA.prs===f)return ZBA.pr;zBaButta();ZBA.prs=f;
   const pr=ZBA.pr=(async()=>{const [A,sp]=await Promise.all([zBaArte(),zTrSpenti()]);if(!A||ZBA.pr!==pr)return ZBA.pr!==pr?ZBA.pr:null;zBaButta();const p=zBaCostruisci(A,sp);p.sig=zBaFirma();stage.appendChild(p.o);zSc.appendChild(p.strip);ZBA.p=p;

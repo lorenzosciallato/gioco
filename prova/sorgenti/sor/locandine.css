@@ -163,3 +163,5 @@
 .zlo .r-cartolina .fo::before{content:"";position:absolute;right:54px;top:12px;width:34px;height:42px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 50% 50%/22px 30px no-repeat,var(--ac);opacity:.9}
 .zlo .r-cartolina header{margin-right:96px}
 @media (prefers-reduced-motion:reduce){.zlo .zl-s svg,.zlo .zl-n.on::after{animation:none}}
+.zlo[data-lo=sas1914] .zl-o p{color:#fdfbf2!important;text-shadow:0 1px 4px #000a}
+.zl-mo .qd img{max-width:none!important}

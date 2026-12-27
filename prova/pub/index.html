@@ -1412,6 +1412,8 @@
 .zlo .r-cartolina .fo::before{content:"";position:absolute;right:54px;top:12px;width:34px;height:42px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 50% 50%/22px 30px no-repeat,var(--ac);opacity:.9}
 .zlo .r-cartolina header{margin-right:96px}
 @media (prefers-reduced-motion:reduce){.zlo .zl-s svg,.zlo .zl-n.on::after{animation:none}}
+.zlo[data-lo=sas1914] .zl-o p{color:#fdfbf2!important;text-shadow:0 1px 4px #000a}
+.zl-mo .qd img{max-width:none!important}
 
 /* ================= IL FISCHIO FINALE: la locandina torna, cambiata da quello che e' successo ================= */
 #zZa.zfz{display:block;padding:0;gap:0;overflow:hidden;background:#101418;--B:"Barlow Condensed","Arial Narrow",sans-serif;--A:Anton,"Barlow Condensed","Arial Narrow",sans-serif;user-select:none;-webkit-user-select:none;contain:layout paint}
@@ -1471,6 +1473,7 @@
 #zZa.zfz .zl-tg{margin:0;padding:3px 0 2px 9px;font:700 14px/1.15 var(--B);letter-spacing:.09em;color:var(--ik);right:var(--pad)}
 .zfz.pe .zl-tg{color:#f7f3e3!important;text-shadow:none}
 .zfz #zzB.zi-b{padding:0 15px 0 11px!important;font-size:min(23px,5.7vw)!important}.zfz #zzB.zi-b svg{flex:none;margin-right:-2px}
+#zZa.zfz .bt{width:100%}#zZa.zfz #zzB svg,#zZa.zfz #zzB span{color:#f7f3e3}
 
 #ui .zmi{all:unset;box-sizing:border-box;position:absolute;left:8px;top:max(8px,env(safe-area-inset-top,0px));width:48px;height:48px;display:grid;place-items:center;color:var(--navy);cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;transition:opacity .22s,transform .3s cubic-bezier(.3,1.5,.5,1)}#ui .zmi svg{width:32px;height:32px;fill:currentColor;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}#ui .zmi:active svg{transform:rotate(45deg)}#ui .zmi:active{transform:scale(.86)}#ui .zmi:focus-visible{outline:3px solid var(--navy);border-radius:12px}
 #ui .zmbtns[style*="pointer-events: none"]~.zmi,#ui .zmbtns[style*="display: none"]~.zmi{opacity:0;transform:scale(.4) rotate(-50deg);pointer-events:none}
@@ -7121,8 +7124,8 @@ const zSci=()=>!!CAR&&CAR.sfl==='scl2026'&&!ZDR;let ZNB=null;
 function zBanco(){if(ZNB)return ZNB;const n=384,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),R=zRnd(2026);for(let i=0;i<64;i++){const x=R()*n,y=R()*n,r=34+R()*78,a=.05+R()*.13;for(const dx of [-n,0,n])for(const dy of [-n,0,n]){if(x+dx+r<0||x+dx-r>n||y+dy+r<0||y+dy-r>n)continue;const q=g.createRadialGradient(x+dx,y+dy,0,x+dx,y+dy,r);q.addColorStop(0,'rgba(226,231,232,'+a+')');q.addColorStop(1,'rgba(226,231,232,0)');g.fillStyle=q;g.fillRect(x+dx-r,y+dy-r,2*r,2*r);}}return ZNB=c;}
 const zFitta=()=>{const r=CAR&&CAR.round||0;return [.86,.78,.95,.7,.9,1,.82,.96,.74,.92,1,.8,.94,1][r%14];};
 // f = quanto e' fitta; il punto (x,y) e' un po' piu' chiaro, per il raggio r
-function zNebbia(f,x,y,r){const n=384,t=anim;ctx.save();const base='rgba(196,204,206,';if(r){const q=ctx.createRadialGradient(x,y,r*.25,x,y,r*2.6);q.addColorStop(0,base+.3*f+')');q.addColorStop(.45,base+.62*f+')');q.addColorStop(1,base+.84*f+')');ctx.fillStyle=q;}else ctx.fillStyle=base+.6*f+')';ctx.fillRect(0,0,W,H);
-  const b=zBanco();for(const [s,vx,vy,a] of [[1.5,13,3,.85],[2.5,-8,5,.8]]){const m=n*s,ox=((t*vx)%m+m)%m-m,oy=((t*vy)%m+m)%m-m;ctx.globalAlpha=a*f;for(let X=ox;X<W;X+=m)for(let Y=oy;Y<H;Y+=m)ctx.drawImage(b,X,Y,m,m);}
+let ZNP=null;function zNebbia(f,x,y,r){const n=384,t=anim,P_=ZNP||(ZNP=document.createElement('canvas')),pw=Math.ceil(W/4),ph=Math.ceil(H/4);if(P_.width!==pw||P_.height!==ph){P_.width=pw;P_.height=ph;}const p_=P_.getContext('2d');p_.setTransform(pw/W,0,0,ph/H,0,0);p_.globalAlpha=1;p_.clearRect(0,0,W,H);ctx.save();const base='rgba(196,204,206,';if(r){const q=p_.createRadialGradient(x,y,r*.25,x,y,r*2.6);q.addColorStop(0,base+.3*f+')');q.addColorStop(.45,base+.62*f+')');q.addColorStop(1,base+.84*f+')');p_.fillStyle=q;}else p_.fillStyle=base+.6*f+')';p_.fillRect(0,0,W,H);
+  const b=zBanco();for(const [s,vx,vy,a] of [[1.5,13,3,.85],[2.5,-8,5,.8]]){const m=n*s,ox=((t*vx)%m+m)%m-m,oy=((t*vy)%m+m)%m-m;p_.globalAlpha=a*f;for(let X=ox;X<W;X+=m)for(let Y=oy;Y<H;Y+=m)p_.drawImage(b,X,Y,m,m);}ctx.drawImage(P_,0,0,W,H);
   // il faro: ogni sette secondi il fascio passa nella nebbia
   const u=(t%7)/7;if(u<.34){const v=u/.34,A=Math.sin(v*Math.PI),an=-.95+v*1.9,L=Math.hypot(W,H)*1.3,X=W*.5,Y=-H*.18;ctx.globalAlpha=.5*A;ctx.globalCompositeOperation='screen';ctx.translate(X,Y);ctx.rotate(an);const q=ctx.createLinearGradient(0,0,0,L);q.addColorStop(0,'rgba(255,250,222,.95)');q.addColorStop(1,'rgba(255,250,222,0)');ctx.fillStyle=q;ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(-L*.12,L);ctx.lineTo(L*.12,L);ctx.lineTo(8,0);ctx.fill();}ctx.restore();}
 function zNebCampo(){const b=M&&M.ball;if(!b){zNebbia(zFitta());return;}const p=toScr(b.x,b.y);zNebbia(zFitta(),p[0],p[1],Math.min(W,H)*(st==='aim'?.3:.24));}
@@ -7260,7 +7263,7 @@ function zCampoD(){const o=zCampoK();if(!o||!o.c)return false;
   flatGrass(g,GY);if(nt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=nt==='notte'?.74:.42;g.fillStyle=nt==='notte'?'#7284c0':'#c79fae';g.fillRect(0,GY,W,H-GY);g.globalCompositeOperation='soft-light';g.globalAlpha=.5;g.fillStyle=zRag(g,W/2,H,W*.95,[[0,'rgba(255,252,236,.95)'],[1,'rgba(255,250,232,0)']]);g.fillRect(0,GY,W,H-GY);g.restore();}strikeBG=c;return true;}
 // ================= I MENU VIVI: il posto di ogni sfida, con pochi veli che si spostano =================
 // un'immagine ferma e tre o quattro fogli gia' dipinti: si muovono solo spostandosi, il telefono non ridisegna niente
-const ZVI={vercelli:[['nu',12,.5,'e8e8e6'],['ne',58,.55]],tregua:[['sn',1],['sn',2],['fu',91.8,75,1.1,'d2d2d2'],['ne',50,.35]],highbury:[['nu',4,.34,'8c8c8c'],['nu',22,.26,'c4c4c4'],['ra',78,34]],spezia:[['fu',88,50,3.2,'8b8b8d'],['fu',52,66,1.7,'9a9a9c'],['po']],napoli:[['nu',16,.5,'dcdcda'],['po']],cagliari:[['nu',14,.95,'fdf6e6'],['lu',69.4,3.6]],zaire:[['nu',14,.9,'fdf6e6'],['po']],milan:[['nu',14,.9,'fdf8ee'],['nu',30,.7,'fdf8ee']],
+const ZVI={vercelli:[['nu',12,.5,'e8e8e6'],['ne',58,.55]],tregua:[['sn',1],['sn',2],['fu',91.8,75,1.1,'d2d2d2'],['ne',50,.35]],highbury:[['nu',4,.34,'8c8c8c'],['nu',22,.26,'c4c4c4'],['ra',78,34]],spezia:[['nu',10,.3,'b4b4b6'],['ne',66,.42]],napoli:[['nu',16,.5,'dcdcda'],['po']],cagliari:[['nu',14,.95,'fdf6e6'],['lu',69.4,3.6]],zaire:[['nu',14,.9,'fdf6e6'],['po']],milan:[['nu',14,.9,'fdf8ee'],['nu',30,.7,'fdf8ee']],
  roma:[['fu',24,78,2.6,'ff7a4a'],['fu',44,82,2.1,'ff5a48'],['fu',74,80,2.2,'ff8a5a'],['gl',6.5,64.5,'ffd9a0'],['gl',93.5,64.5,'ffd9a0']],verona:[['sn',1],['sn',2],['ne',48,.5]],verona_sole:[['nu',14,.9,'fdf8ee'],['fo']],lazio:[['nu',16,.9,'fdf8ee'],['nu',34,.6,'fdf8ee'],['po']],wembley:[['nu',22,.75,'ffc4c4'],['nu',42,.6,'ffd9cf'],['fl']],vicenza:[['ri',.5],['gl',6.5,78,'ffe2b0'],['gl',93.5,78,'ffe2b0']],calais:[['nu',14,.9,'f6fafd'],['nu',32,.6,'f6fafd'],['ga']],martin:[['gl',6,70,'eef2ff'],['gl',94,70,'eef2ff'],['fl'],['po']],bhutan:[['nu',14,.95,'fdf6ea'],['ne',56,.7]],vic_alto:[['ri',.75],['gl',2,3,'dfe6ff'],['gl',98,3,'dfe6ff']],lei_alto:[['ri',.4],['ne',62,.3],['gl',2,3,'dfe6ff'],['gl',98,3,'dfe6ff']],jvn_alto:[['ne',8,.42],['ne',58,.34]],laz_alto:[['po'],['fo']],vrn_alto:[['sn',1],['sn',2]],mln_alto:[['po'],['fo']],frz_alto:[['po']],crn_alto:[['po'],['fo']],cds_alto:[['ne',4,.5],['sn',1]],udn_alto:[['ne',55,.26],['gl',2,3,'dfe6ff'],['gl',98,3,'dfe6ff']],smr_alto:[['ne',4,.45],['po']],
  roma_alto:[['to'],['fu',10,32,2.4,'ff6a48'],['fu',90,48,2.6,'ff8a54'],['fu',11,74,2.5,'ff5a4a'],['fu',50,8,2.7,'ff7a50'],['gl',10,30,'ff5a30'],['gl',90,46,'ff7a3a'],['gl',10,72,'ff4030'],['fl']],scilly_alto:[['ne',16,.95],['ne',44,.6],['ne',74,.85],['ri',1],['fa',27.5,30.5]]},
  ZVGR={tregua:'#e9e9e8',vercelli:'#747474',highbury:'#5d5d5d',spezia:'#7b7b7b',napoli:'#6f6f6f',verona:'#dfe6ee',roma:'#2b5a3a',vicenza:'#2c5a34',martin:'#275a3c'},ZVT={};
@@ -7644,9 +7647,9 @@ zPsReg('npl1962',{me:'NPL',k:['4aa3df','f2f2f2'],nome:['Gianni','Corello'],nm:7,
 // il posto riempie lo schermo ed e' vivo; il titolo sta nel cielo, dietro lo stadio; il traguardo e la storia sono oggetti di quel mondo.
 // Si muovono solo posizione e trasparenza; chiusa la scheda non resta acceso niente.
 // ---- i mondi dipinti: altezza del disegno, dove comincia il primo piano, dove affonda il titolo, fin dove arriva il ritaglio
-const ZLOK={bhutan:[1896,0.6044,0.6139,0.7099],cagliari:[1800,0.7,0.7058,0.7956],calais:[1648,0.6456,0.6759,0.8228],highbury:[1817,0.7258,0.7335,0.8139],lazio:[1877,0.6503,0.6767,0.822],martin:[1838,0.7878,0.7965,0.8901],milan:[1843,0.7343,0.7522,0.8557],napoli:[1571,0.6756,0.6816,0.7723],roma:[1885,0.6104,0.6391,0.8015],spezia:[1873,0.6207,0.6351,0.7457],tregua:[1758,0.5267,0.5497,0.6849],vercelli:[1756,0.7449,0.762,0.8929],verona:[1571,0.5204,0.5306,0.6298],vicenza:[1493,0.7332,0.7523,0.8727],wembley:[1552,0.5992,0.6462,0.8479],zaire:[1755,0.5968,0.6088,0.8405],scilly_alto:[1920,0,.3,0]},
+const ZLOK={bhutan:[1896,0.6044,0.6181,0.7099],cagliari:[1800,0.7,0.7044,0.7956],calais:[1648,0.6456,0.7294,0.8228],highbury:[1817,0.7258,0.7412,0.8128],lazio:[1877,0.6503,0.6567,0.822],martin:[1838,0.7867,0.7998,0.889],milan:[1843,0.7343,0.7679,0.8557],napoli:[1571,0.6756,0.6845,0.7723],roma:[1885,0.5977,0.6008,0.8004],spezia:[1583,0.7538,0.7841,0.899],tregua:[1762,0.5267,0.5687,0.6844],vercelli:[1756,0.7449,0.7688,0.8929],verona:[1571,0.5216,0.5318,0.6298],vicenza:[1493,0.7346,0.7614,0.8727],wembley:[1552,0.5992,0.674,0.8479],zaire:[1755,0.5968,0.6088,0.8405],scilly_alto:[1920,0,.3,0]},
 // ---- gli stadi della carriera, col cielo trasparente: larghezza, dove affonda il titolo
- ZLOS={a1:[1438,.223],a2:[1477,.468],a3:[1470,.287],a5:[1627,.173],b1:[1625,.379],b3:[1555,.328],b4:[1463,.471],c2:[1474,.514],d1:[1470,.394],p1:[1491,.289],p3:[1491,.258],r2:[1491,.355],t1:[1480,.174]},
+ ZLOS={mln2005:[1285,0.125],ita2000:[919,0.083],ita1990:[1285,0.097],int2025:[919,0.083],lei2016:[1285,0.171],jvn2007:[1285,0.129],frz2004:[1285,0.093],crn2017:[1285,0.137],ctn2009:[1285,0.152],cnf2018:[1131,0.209],rig2026:[919,0.083],sma2001:[1131,0.166],udn2013:[1285,0.138],smr2030:[1189,0.246]},
 // ---- il cielo di quel giorno: colori, luce sullo stadio, veli che si muovono, prato
  ZLOC={istanbul:['#060a22,#151b4c 58%,#43306e','brightness(.5) saturate(.85)',[['gl',9,70,'e8eeff'],['gl',91,70,'e8eeff'],['fl'],['po']],'#1f4a35',1],
   amsterdam:['#e85a12,#ff962b 52%,#ffd684','sepia(.4) saturate(1.5) hue-rotate(-14deg) brightness(.92)',[['fu',20,80,2.4,'ff8a1e'],['fu',72,82,2.2,'ff7410'],['po']],'#3d7a3a'],
@@ -7680,20 +7683,20 @@ const ZLOK={bhutan:[1896,0.6044,0.6139,0.7099],cagliari:[1800,0.7,0.7058,0.7956]
   cls2000:['w:calais','"Yeseva One"','#f0c02c','#c8102e','ri','s','giornale','t92','#ffffff',''],
   msr2002:['w:bhutan','Shrikhand','#fff3d6','#b5461f','ri','c','fax','bhu','#ffffff','4–0'],
   scl2026:['w:scilly_alto','Gloock','#f7fbfa','#0f2a33','om','c','cartolina','lav','#eaf4f2',''],
-  mln2005:['s:a5:istanbul','"Bebas Neue"','#ffffff','#c8102e','ri','c','biglietto','led','#ffffff',''],
-  ita2000:['s:a3:amsterdam','Righteous','#ffffff','#1b3f8f','ri','d','sms','led','#fff',''+'×2'],
-  ita1990:['s:a3:napoli90','"Racing Sans One"','#ffffff','#3b82cc','ri','s','vhs','t92','#ffffff',''],
-  int2025:['s:a2:monaco','Unbounded','#f4c52e','#101623','ri','c','smart','led','#ffffff','+5'],
-  lei2016:['s:b3:leicester','Unbounded','#ffffff','#1f4c9f','ri','d','smart','led','#ffffff',''],
-  jvn2007:['s:b4:grigio','Anton','#111111','#f4f4f2','st','c','rosa','led','#111','−30'],
-  frz2004:['s:c2:toscana','Cinzel','#ffffff','#5b3f97','ri','s','giornale','led','#ffffff',''],
-  crn2017:['s:d1:mare','Anton','#ffffff','#c8322b','ri','d','smart','led','#0c2442',''],
-  ctn2009:['s:b1:sicilia','Bungee','#ffffff','#c8322b','ri','c','sms','led','#0c2442',''],
-  cnf2018:['s:t1:londra','"Bowlby One"','#ffffff','#1f6f78','ri','s','smart','led','#0c2442',''],
-  rig2026:['s:a1:notte','Unbounded','#f7f3e3','#d65f39','ri','c','smart','led','#f7f3e3',''],
-  sma2001:['s:r2:console','VT323','#fffbe0','#c8202f','ri','d','console','led','#ffffff','31–0'],
-  udn2013:['s:p3:alpi','Anton','#ffffff','#101010','ri','s','smart','led','#ffffff',''],
-  smr2030:['s:p1:monte','Cinzel','#ffffff','#2c6f9e','ri','c','smart','led','#0c2442','']},
+  mln2005:['s:mln2005:istanbul','"Bebas Neue"','#ffffff','#c8102e','ri','c','biglietto','led','#ffffff',''],
+  ita2000:['s:ita2000:amsterdam','Righteous','#ffffff','#1b3f8f','ri','d','sms','led','#fff',''+'×2'],
+  ita1990:['s:ita1990:napoli90','"Racing Sans One"','#ffffff','#3b82cc','ri','s','vhs','t92','#ffffff',''],
+  int2025:['s:int2025:monaco','Unbounded','#f4c52e','#101623','ri','c','smart','led','#ffffff','+5'],
+  lei2016:['s:lei2016:leicester','Unbounded','#ffffff','#1f4c9f','ri','d','smart','led','#ffffff',''],
+  jvn2007:['s:jvn2007:grigio','Anton','#111111','#f4f4f2','st','c','rosa','led','#111','−30'],
+  frz2004:['s:frz2004:toscana','Cinzel','#ffffff','#5b3f97','ri','s','giornale','led','#ffffff',''],
+  crn2017:['s:crn2017:mare','Anton','#ffffff','#c8322b','ri','d','smart','led','#0c2442',''],
+  ctn2009:['s:ctn2009:sicilia','Bungee','#ffffff','#c8322b','ri','c','sms','led','#0c2442',''],
+  cnf2018:['s:cnf2018:londra','"Bowlby One"','#ffffff','#1f6f78','ri','s','smart','led','#0c2442',''],
+  rig2026:['s:rig2026:notte','Unbounded','#f7f3e3','#d65f39','ri','c','smart','led','#f7f3e3',''],
+  sma2001:['s:sma2001:console','VT323','#fffbe0','#c8202f','ri','d','console','led','#ffffff','31–0'],
+  udn2013:['s:udn2013:alpi','Anton','#ffffff','#101010','ri','s','smart','led','#ffffff',''],
+  smr2030:['s:smr2030:monte','Cinzel','#ffffff','#2c6f9e','ri','c','smart','led','#0c2442','']},
  ZLOF='Limelight&family=Pirata+One&family=Yeseva+One&family=Stardos+Stencil:wght@700&family=Playfair+Display:ital,wght@1,900&family=Abril+Fatface&family=Chango&family=Racing+Sans+One&family=Bowlby+One&family=Alfa+Slab+One&family=Bebas+Neue&family=DM+Serif+Display:ital@1&family=Righteous&family=Bungee&family=Gloock&family=Shrikhand&family=Unbounded:wght@900&family=Cinzel:wght@900&family=VT323&family=Special+Elite&family=Courier+Prime';
 const ZLOP={
 "_": {
@@ -8458,7 +8461,7 @@ function zLoApri(sk,x,O){const FP=zLoFont();const {si,cr,sp,dx,dy}=O,id=x.id,cf=
   sk.className='sk zlo';zLoCol(sk,x,cf);
   const bs=mondo==='scilly_alto'?1:mondo==='tregua'?.86:.8;
   sk.innerHTML='<div class="zl-sc"></div>'+(bs<1&&mondo!=='tregua'?'<i class="zl-pr" style="top:'+(bs*100)+'%"></i>':'')+'<i class="zl-ve"></i><p class="zl-tg">'+esc(T([x.s,x.an,x.f].filter(Boolean).join(' · ')))+'</p>'
-   +'<div class="zl-h"><div class="zl-p"></div><div class="zl-o'+(multi?' mu':'')+'">'+(multi?multi.map(([t,on])=>'<p class="'+(on?'si':'')+'"><i>'+ZSPU+'</i>'+esc(T(t))+'</p>').join(''):'<p>'+esc(T(x.o))+'</p>')+(x.cd.length?'<em>'+esc(T(x.cd.join(' · ')))+'</em>':'')+'</div></div>'
+   +'<div class="zl-h"><div class="zl-p"></div><div class="zl-o'+(multi?' mu':'')+'">'+(multi?multi.map(([t,on])=>'<p class="'+(on?'si':'')+'"><i>'+ZSPU+'</i>'+esc(T(t))+'</p>').join(''):'<p>'+esc(T(x.o))+'</p>')+'</div></div>'
    +(fig?'<div class="zl-g"><b>'+fig+'</b></div>':'')
    +(PR[0]!=null?'<i class="zl-n n-'+era+(si?' on':'')+'" role="img" aria-label="'+PR[0]+'"><b>'+PR[0]+'</b></i>':'')
    +(st_?'<button class="zl-s" aria-label="'+esc(x.t)+'" aria-haspopup="dialog">'+zLoOgg(cf[6],x.k[0])+'</button>':'')
@@ -8520,7 +8523,7 @@ function zFzVeste(o,id,ok){try{const x=ZSFD.flatMap(g=>g.L).find(q=>q.id===id),c
   const W=o.clientWidth,H=o.clientHeight,mondo=cf[0][0]==='w'?cf[0].slice(2):'',bs=mondo==='scilly_alto'?1:mondo==='tregua'?.86:.8,PR=ZPROT[id]||[],tipo=ZFZK[id]||'giorno',
     ta=o.querySelector('.ta'),bR=o.querySelector('#zzR'),bB=o.querySelector('#zzB'),obs=o.querySelector('.obs'),nu=o.querySelector('.nu'),h2=o.querySelector('h2'),AN=[],an=(e,k,q)=>{const a=za(e,k,Object.assign({fill:'both'},q));if(a)AN.push(a);return a;},E=(c,h)=>{const d=document.createElement('div');d.className=c;if(h)d.innerHTML=h;return d;};
   if(!bR||!bB)return;for(const e of o.querySelectorAll(':scope>img,:scope>.cop,:scope>p,:scope>.co'))e.remove();
-  o.classList.add('zfz','zlo',ok?'vi':'pe','k-'+tipo);zLoCol(o,x,cf);if(zBn())o.dataset.e=zBn();if(h2)h2.className='zf-h';
+  o.classList.remove('lg');o.classList.add('zfz','zlo',ok?'vi':'pe','k-'+tipo);zLoCol(o,x,cf);if(zBn())o.dataset.e=zBn();if(h2)h2.className='zf-h';
   const sc=E('zl-sc'),ve=E('zl-ve'),tg=document.createElement('div'),bo=E('zf-b'),bt=E('bt'),pad=Math.max(12,Math.round(W*.035)),bh=Math.round(Math.max(48,Math.min(60,H*.07)));
   tg.className='zl-tg';tg.textContent=(id==='ita1934'?ZV:String)([x.s,x.an].filter(Boolean).join(' · '));o.style.setProperty('--bh',bh+'px');o.style.setProperty('--pad',pad+'px');
   o.prepend(sc);sc.after(ve);if(bs<1&&mondo!=='tregua'){const p=document.createElement('i');p.className='zl-pr';p.style.top=bs*100+'%';sc.after(p);}ve.after(tg);
@@ -8783,8 +8786,10 @@ function zBaCostruisci(A,sp){const q=parseFloat(UI.style.zoom)||1,W=UI.clientWid
   // il pezzo di campo a destra: stessa scala e stessa altezza del fondale, agganciato al suo bordo
   const B=zBox().match(/-?[\d.]+/g).map(Number),k=B[2]/ZLW,sw=stage.clientWidth,st=new Image();st.alt='';st.className='nub zbs';st.decoding='sync';st.src=A.cu;
   st.style.cssText='position:absolute;inset:auto;max-width:none;object-fit:fill;left:'+(B[0]+(ZLW-ZBAC.ov)*k).toFixed(1)+'px;top:'+B[1]+'px;width:'+(ZBAC.w*k).toFixed(1)+'px;height:'+B[3]+'px';
+  // sui telefoni piccoli il pezzo nuovo e' piu' stretto dello schermo: continua, girato allo specchio
+  let fila=st;if(ZBAC.nuovo*k<sw+8){fila=document.createElement('div');fila.className='nub zbs';fila.style.cssText=st.style.cssText;fila.decode=()=>st.decode();st.className='';st.style.cssText='position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill';const s2=st.cloneNode();s2.style.left='calc(100% - 1px)';s2.style.right='auto';s2.style.transform='scaleX(-1)';fila.append(st,s2);}
   const mL=Math.max(ZLW-150,Math.min(ZLW,ZLW+ZBAC.nuovo-sw/k)),P=Math.round(B[0]+mL*k);
-  return {o,strip:st,P,q,W,H,FT,sp,vis};}
+  return {o,strip:fila,P,q,W,H,FT,sp,vis};}
 function zBaButta(){const p=ZBA.p;ZBA.p=null;if(p){p.o.remove();p.strip.remove();}}
 function zBaPrep(){const f=zBaFirma();if(ZBA.p&&ZBA.p.sig===f&&ZBA.p.o.isConnected&&ZBA.p.strip.isConnected)return Promise.resolve(ZBA.p);if(ZBA.pr&&ZBA.prs===f)return ZBA.pr;zBaButta();ZBA.prs=f;
   const pr=ZBA.pr=(async()=>{const [A,sp]=await Promise.all([zBaArte(),zTrSpenti()]);if(!A||ZBA.pr!==pr)return ZBA.pr!==pr?ZBA.pr:null;zBaButta();const p=zBaCostruisci(A,sp);p.sig=zBaFirma();stage.appendChild(p.o);zSc.appendChild(p.strip);ZBA.p=p;

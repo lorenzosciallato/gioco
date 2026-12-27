@@ -2,9 +2,9 @@
 // il posto riempie lo schermo ed e' vivo; il titolo sta nel cielo, dietro lo stadio; il traguardo e la storia sono oggetti di quel mondo.
 // Si muovono solo posizione e trasparenza; chiusa la scheda non resta acceso niente.
 // ---- i mondi dipinti: altezza del disegno, dove comincia il primo piano, dove affonda il titolo, fin dove arriva il ritaglio
-const ZLOK={bhutan:[1896,0.6044,0.6139,0.7099],cagliari:[1800,0.7,0.7058,0.7956],calais:[1648,0.6456,0.6759,0.8228],highbury:[1817,0.7258,0.7335,0.8139],lazio:[1877,0.6503,0.6767,0.822],martin:[1838,0.7878,0.7965,0.8901],milan:[1843,0.7343,0.7522,0.8557],napoli:[1571,0.6756,0.6816,0.7723],roma:[1885,0.6104,0.6391,0.8015],spezia:[1873,0.6207,0.6351,0.7457],tregua:[1758,0.5267,0.5497,0.6849],vercelli:[1756,0.7449,0.762,0.8929],verona:[1571,0.5204,0.5306,0.6298],vicenza:[1493,0.7332,0.7523,0.8727],wembley:[1552,0.5992,0.6462,0.8479],zaire:[1755,0.5968,0.6088,0.8405],scilly_alto:[1920,0,.3,0]},
+const ZLOK={bhutan:[1896,0.6044,0.6181,0.7099],cagliari:[1800,0.7,0.7044,0.7956],calais:[1648,0.6456,0.7294,0.8228],highbury:[1817,0.7258,0.7412,0.8128],lazio:[1877,0.6503,0.6567,0.822],martin:[1838,0.7867,0.7998,0.889],milan:[1843,0.7343,0.7679,0.8557],napoli:[1571,0.6756,0.6845,0.7723],roma:[1885,0.5977,0.6008,0.8004],spezia:[1583,0.7538,0.7841,0.899],tregua:[1762,0.5267,0.5687,0.6844],vercelli:[1756,0.7449,0.7688,0.8929],verona:[1571,0.5216,0.5318,0.6298],vicenza:[1493,0.7346,0.7614,0.8727],wembley:[1552,0.5992,0.674,0.8479],zaire:[1755,0.5968,0.6088,0.8405],scilly_alto:[1920,0,.3,0]},
 // ---- gli stadi della carriera, col cielo trasparente: larghezza, dove affonda il titolo
- ZLOS={a1:[1438,.223],a2:[1477,.468],a3:[1470,.287],a5:[1627,.173],b1:[1625,.379],b3:[1555,.328],b4:[1463,.471],c2:[1474,.514],d1:[1470,.394],p1:[1491,.289],p3:[1491,.258],r2:[1491,.355],t1:[1480,.174]},
+ ZLOS={mln2005:[1285,0.125],ita2000:[919,0.083],ita1990:[1285,0.097],int2025:[919,0.083],lei2016:[1285,0.171],jvn2007:[1285,0.129],frz2004:[1285,0.093],crn2017:[1285,0.137],ctn2009:[1285,0.152],cnf2018:[1131,0.209],rig2026:[919,0.083],sma2001:[1131,0.166],udn2013:[1285,0.138],smr2030:[1189,0.246]},
 // ---- il cielo di quel giorno: colori, luce sullo stadio, veli che si muovono, prato
  ZLOC={istanbul:['#060a22,#151b4c 58%,#43306e','brightness(.5) saturate(.85)',[['gl',9,70,'e8eeff'],['gl',91,70,'e8eeff'],['fl'],['po']],'#1f4a35',1],
   amsterdam:['#e85a12,#ff962b 52%,#ffd684','sepia(.4) saturate(1.5) hue-rotate(-14deg) brightness(.92)',[['fu',20,80,2.4,'ff8a1e'],['fu',72,82,2.2,'ff7410'],['po']],'#3d7a3a'],
@@ -38,20 +38,20 @@ const ZLOK={bhutan:[1896,0.6044,0.6139,0.7099],cagliari:[1800,0.7,0.7058,0.7956]
   cls2000:['w:calais','"Yeseva One"','#f0c02c','#c8102e','ri','s','giornale','t92','#ffffff',''],
   msr2002:['w:bhutan','Shrikhand','#fff3d6','#b5461f','ri','c','fax','bhu','#ffffff','4–0'],
   scl2026:['w:scilly_alto','Gloock','#f7fbfa','#0f2a33','om','c','cartolina','lav','#eaf4f2',''],
-  mln2005:['s:a5:istanbul','"Bebas Neue"','#ffffff','#c8102e','ri','c','biglietto','led','#ffffff',''],
-  ita2000:['s:a3:amsterdam','Righteous','#ffffff','#1b3f8f','ri','d','sms','led','#fff',''+'×2'],
-  ita1990:['s:a3:napoli90','"Racing Sans One"','#ffffff','#3b82cc','ri','s','vhs','t92','#ffffff',''],
-  int2025:['s:a2:monaco','Unbounded','#f4c52e','#101623','ri','c','smart','led','#ffffff','+5'],
-  lei2016:['s:b3:leicester','Unbounded','#ffffff','#1f4c9f','ri','d','smart','led','#ffffff',''],
-  jvn2007:['s:b4:grigio','Anton','#111111','#f4f4f2','st','c','rosa','led','#111','−30'],
-  frz2004:['s:c2:toscana','Cinzel','#ffffff','#5b3f97','ri','s','giornale','led','#ffffff',''],
-  crn2017:['s:d1:mare','Anton','#ffffff','#c8322b','ri','d','smart','led','#0c2442',''],
-  ctn2009:['s:b1:sicilia','Bungee','#ffffff','#c8322b','ri','c','sms','led','#0c2442',''],
-  cnf2018:['s:t1:londra','"Bowlby One"','#ffffff','#1f6f78','ri','s','smart','led','#0c2442',''],
-  rig2026:['s:a1:notte','Unbounded','#f7f3e3','#d65f39','ri','c','smart','led','#f7f3e3',''],
-  sma2001:['s:r2:console','VT323','#fffbe0','#c8202f','ri','d','console','led','#ffffff','31–0'],
-  udn2013:['s:p3:alpi','Anton','#ffffff','#101010','ri','s','smart','led','#ffffff',''],
-  smr2030:['s:p1:monte','Cinzel','#ffffff','#2c6f9e','ri','c','smart','led','#0c2442','']},
+  mln2005:['s:mln2005:istanbul','"Bebas Neue"','#ffffff','#c8102e','ri','c','biglietto','led','#ffffff',''],
+  ita2000:['s:ita2000:amsterdam','Righteous','#ffffff','#1b3f8f','ri','d','sms','led','#fff',''+'×2'],
+  ita1990:['s:ita1990:napoli90','"Racing Sans One"','#ffffff','#3b82cc','ri','s','vhs','t92','#ffffff',''],
+  int2025:['s:int2025:monaco','Unbounded','#f4c52e','#101623','ri','c','smart','led','#ffffff','+5'],
+  lei2016:['s:lei2016:leicester','Unbounded','#ffffff','#1f4c9f','ri','d','smart','led','#ffffff',''],
+  jvn2007:['s:jvn2007:grigio','Anton','#111111','#f4f4f2','st','c','rosa','led','#111','−30'],
+  frz2004:['s:frz2004:toscana','Cinzel','#ffffff','#5b3f97','ri','s','giornale','led','#ffffff',''],
+  crn2017:['s:crn2017:mare','Anton','#ffffff','#c8322b','ri','d','smart','led','#0c2442',''],
+  ctn2009:['s:ctn2009:sicilia','Bungee','#ffffff','#c8322b','ri','c','sms','led','#0c2442',''],
+  cnf2018:['s:cnf2018:londra','"Bowlby One"','#ffffff','#1f6f78','ri','s','smart','led','#0c2442',''],
+  rig2026:['s:rig2026:notte','Unbounded','#f7f3e3','#d65f39','ri','c','smart','led','#f7f3e3',''],
+  sma2001:['s:sma2001:console','VT323','#fffbe0','#c8202f','ri','d','console','led','#ffffff','31–0'],
+  udn2013:['s:udn2013:alpi','Anton','#ffffff','#101010','ri','s','smart','led','#ffffff',''],
+  smr2030:['s:smr2030:monte','Cinzel','#ffffff','#2c6f9e','ri','c','smart','led','#0c2442','']},
  ZLOF='Limelight&family=Pirata+One&family=Yeseva+One&family=Stardos+Stencil:wght@700&family=Playfair+Display:ital,wght@1,900&family=Abril+Fatface&family=Chango&family=Racing+Sans+One&family=Bowlby+One&family=Alfa+Slab+One&family=Bebas+Neue&family=DM+Serif+Display:ital@1&family=Righteous&family=Bungee&family=Gloock&family=Shrikhand&family=Unbounded:wght@900&family=Cinzel:wght@900&family=VT323&family=Special+Elite&family=Courier+Prime';
 const ZLOP=/*PREMI*/null;   // l'atlante dei premi illustrati: se manca restano coppe e medaglie di sempre
 let ZLOFP=null;function zLoFont(){return ZLOFP||(ZLOFP=new Promise(ok=>{const l=document.createElement('link');l.id='zLoF';l.rel='stylesheet';l.onload=l.onerror=()=>ok();l.href='https://fonts.googleapis.com/css2?family='+ZLOF+'&display=swap';document.head.appendChild(l);setTimeout(ok,2500);}));}
@@ -115,7 +115,7 @@ function zLoApri(sk,x,O){const FP=zLoFont();const {si,cr,sp,dx,dy}=O,id=x.id,cf=
   sk.className='sk zlo';zLoCol(sk,x,cf);
   const bs=mondo==='scilly_alto'?1:mondo==='tregua'?.86:.8;
   sk.innerHTML='<div class="zl-sc"></div>'+(bs<1&&mondo!=='tregua'?'<i class="zl-pr" style="top:'+(bs*100)+'%"></i>':'')+'<i class="zl-ve"></i><p class="zl-tg">'+esc(T([x.s,x.an,x.f].filter(Boolean).join(' · ')))+'</p>'
-   +'<div class="zl-h"><div class="zl-p"></div><div class="zl-o'+(multi?' mu':'')+'">'+(multi?multi.map(([t,on])=>'<p class="'+(on?'si':'')+'"><i>'+ZSPU+'</i>'+esc(T(t))+'</p>').join(''):'<p>'+esc(T(x.o))+'</p>')+(x.cd.length?'<em>'+esc(T(x.cd.join(' · ')))+'</em>':'')+'</div></div>'
+   +'<div class="zl-h"><div class="zl-p"></div><div class="zl-o'+(multi?' mu':'')+'">'+(multi?multi.map(([t,on])=>'<p class="'+(on?'si':'')+'"><i>'+ZSPU+'</i>'+esc(T(t))+'</p>').join(''):'<p>'+esc(T(x.o))+'</p>')+'</div></div>'
    +(fig?'<div class="zl-g"><b>'+fig+'</b></div>':'')
    +(PR[0]!=null?'<i class="zl-n n-'+era+(si?' on':'')+'" role="img" aria-label="'+PR[0]+'"><b>'+PR[0]+'</b></i>':'')
    +(st_?'<button class="zl-s" aria-label="'+esc(x.t)+'" aria-haspopup="dialog">'+zLoOgg(cf[6],x.k[0])+'</button>':'')
