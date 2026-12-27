@@ -1032,7 +1032,7 @@
 #ui .hx.o82 .lgk{background:#f3c9c6;color:#17110f;border-radius:4px;font-family:Archivo,sans-serif;box-shadow:0 12px 24px -12px rgba(40,10,10,.7)}#ui .o82 .lgk .nn b,#ui .o82 .lgk .tb span,#ui .o82 .lgk .tb strong,#ui .o82 .lgk .cc b{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800}#ui .o82 .lgk small{font-family:Archivo,sans-serif;font-stretch:75%;color:#17110f;opacity:.8}#ui .o82 .lgk .tb span{border-radius:0;border-bottom:1px solid rgba(23,17,15,.35)}#ui .o82 .lgk .tb span:last-child{border-bottom:0}#ui .o82 .lgk .tb .me{background:#17110f;color:#f7d7d3}#ui .o82 .lgk .sf{border-right:1px solid #17110f;padding-right:10px}
 #zTv.a82.l2{background:radial-gradient(135% 100% at 50% 46%,transparent 50%,rgba(14,12,46,.5) 100%),linear-gradient(215deg,rgba(120,90,255,.1),rgba(30,120,190,.08))}#zTv.a82.l2 u{background:radial-gradient(closest-side,rgba(255,90,170,.24),rgba(90,120,255,.12) 50%,transparent)}
 #zTv.a82.l3{background:radial-gradient(135% 100% at 50% 46%,transparent 55%,rgba(60,64,130,.34) 100%)}#zTv.a82.l3 u{background:radial-gradient(closest-side,rgba(255,196,130,.3),rgba(255,170,150,.12) 50%,transparent)}
-#zTv.a82.l1 u{opacity:.4;animation:none}
+#zTv.a82.l1 u{opacity:.4;animation:none}#zTv.a82.l0{background:radial-gradient(135% 100% at 50% 46%,transparent 60%,rgba(46,34,30,.26) 100%)}#zTv.a82.l0 u{background:radial-gradient(closest-side,rgba(255,244,210,.3),transparent)}
 
 /* cinema muto: la pellicola */
 #zTv.a13{overflow:hidden;animation:zfl13 1.6s steps(1) infinite;background:radial-gradient(112% 70% at 50% 46%,transparent 66%,rgba(0,0,0,.24) 84%,rgba(0,0,0,.72) 100%)}
@@ -1245,6 +1245,7 @@
 @media (prefers-reduced-motion:reduce){.zvv *{animation:none!important}}
 #zTv.a62{background:none}#zTv.a62 i{position:absolute;inset:-90px;background-size:200px 200px;opacity:.34;animation:zgr82 .62s steps(1) infinite}#zTv.a62 s,#zTv.a62 u{display:none}
 @media (prefers-reduced-motion:reduce){#zTv.a62 i{animation:none}}
+.vivo .hxst{background:rgba(12,24,20,.62)!important}
 
 /* ================= LE LOCANDINE: la scheda della sfida e' un manifesto. Si muovono solo posizione e trasparenza ================= */
 .zfd .sk.zlo{display:block;padding:0;overflow:hidden;background:#101418;filter:none!important;--B:"Barlow Condensed","Arial Narrow",sans-serif;--A:Anton,"Barlow Condensed","Arial Narrow",sans-serif;contain:layout paint;user-select:none;-webkit-user-select:none}
@@ -1468,6 +1469,8 @@
 #zZa.zfz .zf-x.an_{background:none;border:3px solid #fff;box-sizing:border-box;border-radius:10px}
 #zZa.zfz img{margin:0;height:auto}#zZa.zfz .zvv .qd>img:first-child{height:100%}
 #zZa.zfz .zl-tg{margin:0;padding:3px 0 2px 9px;font:700 14px/1.15 var(--B);letter-spacing:.09em;color:var(--ik);right:var(--pad)}
+.zfz.pe .zl-tg{color:#f7f3e3!important;text-shadow:none}
+.zfz #zzB.zi-b{padding:0 15px 0 11px!important;font-size:min(23px,5.7vw)!important}.zfz #zzB.zi-b svg{flex:none;margin-right:-2px}
 
 #ui .zmi{all:unset;box-sizing:border-box;position:absolute;left:8px;top:max(8px,env(safe-area-inset-top,0px));width:48px;height:48px;display:grid;place-items:center;color:var(--navy);cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;transition:opacity .22s,transform .3s cubic-bezier(.3,1.5,.5,1)}#ui .zmi svg{width:32px;height:32px;fill:currentColor;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}#ui .zmi:active svg{transform:rotate(45deg)}#ui .zmi:active{transform:scale(.86)}#ui .zmi:focus-visible{outline:3px solid var(--navy);border-radius:12px}
 #ui .zmbtns[style*="pointer-events: none"]~.zmi,#ui .zmbtns[style*="display: none"]~.zmi{opacity:0;transform:scale(.4) rotate(-50deg);pointer-events:none}
@@ -6927,7 +6930,7 @@ const zLuce82=w=>w==='neve'?3:w==='pioggia'||w==='fango'?2:w==='nuvoloso'?1:0;
 const zLin=(g,a,S)=>{const l=g.createLinearGradient(...a);S.forEach(([p,c])=>l.addColorStop(p,c));return l;},zRag=(g,x,y,r,S)=>{const l=g.createRadialGradient(x,y,0,x,y,r);S.forEach(([p,c])=>l.addColorStop(p,c));return l;};
 // si dipinge una volta sul prato, poi non costa niente
 function zSole82(g,w,h){const q=zLuce82(WEATHER),F=(op,a,f)=>{g.globalCompositeOperation=op;g.globalAlpha=a;g.fillStyle=f;g.fillRect(0,0,w,h);};g.save();g.setLineDash([]);
-  if(q<2){F('multiply',.85,q?'#ecc9ae':'#f4cf95');F('soft-light',q?.45:.75,zLin(g,[w,0,0,h*.55],[[0,'rgba(255,150,50,1)'],[.5,'rgba(255,190,110,.7)'],[1,'rgba(60,40,110,.8)']]));
+  if(q<2){F('multiply',q?.85:.6,q?'#ecc9ae':'#fbeccb');F('soft-light',q?.45:.22,zLin(g,[w,0,0,h*.55],[[0,'rgba(255,150,50,1)'],[.5,'rgba(255,190,110,.7)'],[1,'rgba(60,40,110,.8)']]));
     if(!q){g.globalCompositeOperation='multiply';g.globalAlpha=.62;g.filter='blur('+Math.round(w*.006)+'px)';g.fillStyle='#6d6f9c';   // l'ombra lunga della tribuna, coi piloni
       for(const y0 of [-.02,.5]){g.beginPath();g.moveTo(-w*.05,h*y0);g.lineTo(w*.36,h*y0);g.lineTo(w*.58,h*(y0+.5));g.lineTo(-w*.05,h*(y0+.5));g.fill();for(const k of [.07,.2,.33]){g.beginPath();g.moveTo(w*(.38+k*.4),h*(y0+k));g.lineTo(w*(.5+k*.4),h*(y0+k+.035));g.lineTo(w*(.5+k*.4),h*(y0+k+.05));g.lineTo(w*(.38+k*.4),h*(y0+k+.045));g.fill();}}g.filter='none';}
     else F('multiply',.35,'#b9a6c4');}
@@ -6937,8 +6940,8 @@ function zSole82(g,w,h){const q=zLuce82(WEATHER),F=(op,a,f)=>{g.globalCompositeO
   g.restore();}
 // e una volta sul cielo dietro al pallone
 function zCielo82(){if(!z82()||!strikeBG||strikeBG.z82)return;strikeBG.z82=1;const g=strikeBG.getContext('2d'),w=strikeBG.width,h=strikeBG.height,y=Math.round(h*(STRIKE_GY||H*.763)/H),q=zLuce82(WEATHER);g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(0,0,w,y);g.clip();
-  g.globalCompositeOperation='multiply';g.fillStyle=zLin(g,[0,0,0,y],[[[0,'#c58aa6'],[.55,'#ffb070'],[1,'#f0b27c']],[[0,'#b79ab8'],[.55,'#edbfae'],[1,'#d9b09c']],[[0,'#4a5490'],[.5,'#7a6aa8'],[.78,'#c98aa8'],[1,'#7f7296']],[[0,'#8d97cf'],[.55,'#d3bfe0'],[1,'#e6c4c2']]][q]);g.fillRect(0,0,w,y);
-  g.globalCompositeOperation='screen';if(!q){g.fillStyle=zRag(g,w*.8,y*.6,w*.95,[[0,'rgba(255,226,160,.95)'],[.07,'rgba(255,206,120,.8)'],[.3,'rgba(255,140,60,.38)'],[1,'rgba(255,90,60,0)']]);g.fillRect(0,0,w,y);}
+  g.globalCompositeOperation='multiply';g.fillStyle=zLin(g,[0,0,0,y],[[[0,'#f6f3ee'],[.6,'#fff6e4'],[1,'#fff0d8']],[[0,'#b79ab8'],[.55,'#edbfae'],[1,'#d9b09c']],[[0,'#4a5490'],[.5,'#7a6aa8'],[.78,'#c98aa8'],[1,'#7f7296']],[[0,'#8d97cf'],[.55,'#d3bfe0'],[1,'#e6c4c2']]][q]);g.fillRect(0,0,w,y);
+  g.globalCompositeOperation='screen';if(!q){g.fillStyle=zRag(g,w*.86,y*.12,w*.9,[[0,'rgba(255,252,236,.85)'],[.08,'rgba(255,248,222,.5)'],[.34,'rgba(255,244,210,.16)'],[1,'rgba(255,240,200,0)']]);g.fillRect(0,0,w,y);}
   else if(q>1)for(const [x,k] of [[.12,.5],[.88,.46]]){const c=q===2?'214,232,255':'255,222,170';g.fillStyle=zRag(g,w*x,y*k,w*.6,[[0,'rgba('+c+',1)'],[.035,'rgba('+c+',.9)'],[.1,'rgba('+c+',.42)'],[.4,'rgba('+c+',.13)'],[1,'rgba('+c+',0)']]);g.fillRect(0,0,w,y);}
   g.restore();}
 let ZGR82='';
@@ -6956,9 +6959,9 @@ function zGzPag(C,t){const me=C.club,mio=f=>f.games.find(g=>g.h===me||g.a===me),
 function zGzFit(){const e=UI.querySelector('.zgz');if(!e)return;e.style.zoom='';const b=e.closest('.zbd')||e.parentElement,H=b.clientHeight;if(H>80&&e.offsetHeight>H)e.style.zoom=Math.max(.6,(H-1)/e.offsetHeight).toFixed(3);}
 // lo stadio dietro ai menu e alla telecronaca: stessa luce, dipinta una volta sola
 function zStadio82(g,W,H,w){const q=zLuce82(w),F=(op,a,f)=>{g.globalCompositeOperation=op;g.globalAlpha=a;g.fillStyle=f;g.fillRect(0,0,W,H);};g.save();
-  F('multiply',.88,zLin(g,[W,0,0,H],[[[0,'#ffc27c'],[.45,'#f0b98e'],[1,'#8a78a8']],[[0,'#efc3b0'],[1,'#a592b4']],[[0,'#8d86c8'],[.5,'#6f7cba'],[1,'#4c5a96']],[[0,'#efd0d2'],[.5,'#c4c6ea'],[1,'#98a5da']]][q]));
+  F('multiply',.88,zLin(g,[W,0,0,H],[[[0,'#fff3dc'],[.45,'#fbe8cd'],[1,'#c9c0d6']],[[0,'#efc3b0'],[1,'#a592b4']],[[0,'#8d86c8'],[.5,'#6f7cba'],[1,'#4c5a96']],[[0,'#efd0d2'],[.5,'#c4c6ea'],[1,'#98a5da']]][q]));
   if(!q){g.globalCompositeOperation='multiply';g.globalAlpha=.5;g.filter='blur('+Math.round(W*.02)+'px)';g.fillStyle='#5c5a92';g.beginPath();g.moveTo(-W*.1,-H*.05);g.lineTo(W*.2,-H*.05);g.lineTo(W*.92,H*1.05);g.lineTo(-W*.1,H*1.05);g.fill();g.filter='none';}
-  if(q<2)F('screen',q?.5:1,zRag(g,W*.98,H*.06,W*1.05,[[0,'rgba(255,196,110,.62)'],[.35,'rgba(255,128,60,.26)'],[1,'rgba(255,90,60,0)']]));
+  if(q<2)F('screen',q?.5:1,zRag(g,W*.98,H*.06,W*1.05,q?[[0,'rgba(255,196,110,.62)'],[.35,'rgba(255,128,60,.26)'],[1,'rgba(255,90,60,0)']]:[[0,'rgba(255,240,200,.42)'],[.35,'rgba(255,232,190,.14)'],[1,'rgba(255,230,190,0)']]));
   else for(const x of [.02,.98])F('screen',1,zRag(g,W*x,H*.05,W*.95,q===2?[[0,'rgba(210,230,255,.6)'],[.3,'rgba(120,150,255,.22)'],[1,'rgba(200,80,180,0)']]:[[0,'rgba(255,220,160,.6)'],[.4,'rgba(255,190,140,.2)'],[1,'rgba(255,190,140,0)']]));
   if(q===2)for(const [x,y,c] of [[.3,.45,'255,214,150'],[.72,.62,'255,120,180'],[.6,.3,'140,215,255']]){g.save();g.translate(W*x,H*y);g.scale(.45,1.6);g.globalCompositeOperation='screen';g.globalAlpha=.8;g.fillStyle=zRag(g,0,0,W*.34,[[0,'rgba('+c+',.3)'],[1,'rgba('+c+',0)']]);g.fillRect(-W,-W,2*W,2*W);g.restore();}
   g.restore();}
@@ -7144,7 +7147,9 @@ const ZFN={vrc1922:'vercelli',sas1914:'tregua',ita1934:'highbury',spz1944:'spezi
 const zMondo=()=>TRIAL?'':ZDR?ZFN[ZDR.Y.id||ZDR.id]||'':ZSD?'zaire':ZRG?(HOME===ZPK.c?'martin':''):CAR&&CAR.cur&&ZFN[CAR.sfl]||(CAR&&UI.style.display!=='none'&&ZFN[CAR.sfl])||'';
 const zCasa=()=>!(CAR&&CAR.cur&&CAR.cur.home===false);
 function zFk(){let k=zMondo();if(!zCasa()&&k)k={cagliari:'milan',milan:'lazio',lazio:'milan',verona:'milan'}[k]||k;return k==='verona'&&WEATHER!=='neve'?'verona_sole':k;}
-const ZFIM={};function zFim(k){return ZFIM[k]||(ZFIM[k]=(()=>{const i=new Image();i.onload=()=>{i.ok=1;if(zFk()===k&&!['strike','hit','aim','fly'].includes(st)){try{buildStrikeBG();}catch(e){}}};i.src='e_'+k+'.jpg';return i;})());}
+// il disegno arriva a partita gia' in corso: si monta appena il pallone non e' davanti agli occhi
+function zRifo(ok,n=0){if(!ok()||n>200)return;if(['strike','hit','fly'].includes(st))return void setTimeout(()=>zRifo(ok,n+1),150);try{buildStrikeBG();}catch(e){showErr('campo',e);}}
+const ZFIM={};function zFim(k){return ZFIM[k]||(ZFIM[k]=(()=>{const i=new Image();i.onload=()=>{i.ok=1;if(zFk()===k)zRifo(()=>zFk()===k);};i.src='e_'+k+'.jpg';return i;})());}
 function zFondo(){const k=zFk();if(!k||!strikeBG||strikeBG.zf===k)return;const I=zFim(k);if(!I.ok)return;strikeBG.zf=k;
   const g=strikeBG.getContext('2d'),w=strikeBG.width,h=strikeBG.height,y=Math.round(h*(STRIKE_GY||H*.763)/H),b=ZFB[k]||1,iw=I.naturalWidth,ih=I.naturalHeight*b,sc=Math.max(w/iw,y/ih),F=(op,a,f)=>{g.globalCompositeOperation=op;g.globalAlpha=a;g.fillStyle=f;g.fillRect(0,0,w,y);},q=WEATHER;
   g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(0,0,w,y);g.clip();g.imageSmoothingQuality='high';if(!zCasa()){g.translate(w,0);g.scale(-1,1);}g.drawImage(I,(w-iw*sc)/2,y-ih*sc,iw*sc,I.naturalHeight*sc);g.setTransform(1,0,0,1,0,0);
@@ -7228,7 +7233,7 @@ const zSid=()=>TRIAL?'':ZDR?ZDR.Y.id||ZDR.id:ZSD?'zai1974':ZUD?'udn2013':ZDC?'ct
 let ZKS=null;const rgbToH=s=>'#'+s.match(/\d+/g).map(v=>(+v).toString(16).padStart(2,'0')).join('');
 function zCampoK(){if(TRIAL||zMondo()||zsfOn())return null;const t=LHOST||HOME;if(!t||lgi(CATEGORIA)<0)return null;const n=(t.name||'').toUpperCase(),X_=zCasa()&&ZKX[zSid()],f=X_?X_[0]:ZSQC[CATEGORIA]||1,w=X_?X_[1]:f===5?'':zPaese(n),l=w.replace('|',''),k=f+l+w.length+n;if(ZKS&&ZKS.k===k)return ZKS;
   const o=ZKS={k,f,l,h:zHs(n),mi:w.endsWith('|')?1:ZWHERE[n]?0:zHs(n)>>>3&1,c:0},ld=s=>s?new Promise(r=>{const i=new Image();i.onload=()=>i.decode?i.decode().then(()=>r(i),()=>r(i)):r(i);i.onerror=()=>r(null);i.src=s;}):null;
-  Promise.all([ld('f'+f+'.webp'),ld(l&&'t_'+l+'.webp')]).then(([a,p])=>{if(!a||ZKS!==o)return;o.a=a;o.p=p;o.c=1;if(!['strike','hit','aim','fly'].includes(st)){try{buildStrikeBG();}catch(e){showErr('campo',e);}}});return o;}
+  Promise.all([ld('f'+f+'.webp'),ld(l&&'t_'+l+'.webp')]).then(([a,p])=>{if(!a||ZKS!==o)return;o.a=a;o.p=p;o.c=1;zRifo(()=>ZKS===o);});return o;}
 const ZKL={sereno:['#84bbe0','#93cae9','#c9e5f1'],estate:['#74bbe2','#9ad0e8','#f4e8c8'],nuvoloso:['#8a9fb0','#aebdc7','#d3dadb'],pioggia:['#5b6b78','#7c8b96','#a5b0b5'],fango:['#6b7780','#8b969b','#b1b7b6'],neve:['#a9b6c4','#c5cfd8','#e4e9ec'],tramonto:['#3f6db0','#d58fa0','#ffc48a'],sera:['#22346e','#5a5f9a','#d9907c'],notte:['#070d2c','#132150','#2b3c78']};
 function zCampoD(){const o=zCampoK();if(!o||!o.c)return false;
   // la luce della sera anche sul prato, se il prato era nato prima di sapere l'ora

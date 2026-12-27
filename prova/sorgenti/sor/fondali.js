@@ -4,7 +4,9 @@ const ZFN={vrc1922:'vercelli',sas1914:'tregua',ita1934:'highbury',spz1944:'spezi
 const zMondo=()=>TRIAL?'':ZDR?ZFN[ZDR.Y.id||ZDR.id]||'':ZSD?'zaire':ZRG?(HOME===ZPK.c?'martin':''):CAR&&CAR.cur&&ZFN[CAR.sfl]||(CAR&&UI.style.display!=='none'&&ZFN[CAR.sfl])||'';
 const zCasa=()=>!(CAR&&CAR.cur&&CAR.cur.home===false);
 function zFk(){let k=zMondo();if(!zCasa()&&k)k={cagliari:'milan',milan:'lazio',lazio:'milan',verona:'milan'}[k]||k;return k==='verona'&&WEATHER!=='neve'?'verona_sole':k;}
-const ZFIM={};function zFim(k){return ZFIM[k]||(ZFIM[k]=(()=>{const i=new Image();i.onload=()=>{i.ok=1;if(zFk()===k&&!['strike','hit','aim','fly'].includes(st)){try{buildStrikeBG();}catch(e){}}};i.src='e_'+k+'.jpg';return i;})());}
+// il disegno arriva a partita gia' in corso: si monta appena il pallone non e' davanti agli occhi
+function zRifo(ok,n=0){if(!ok()||n>200)return;if(['strike','hit','fly'].includes(st))return void setTimeout(()=>zRifo(ok,n+1),150);try{buildStrikeBG();}catch(e){showErr('campo',e);}}
+const ZFIM={};function zFim(k){return ZFIM[k]||(ZFIM[k]=(()=>{const i=new Image();i.onload=()=>{i.ok=1;if(zFk()===k)zRifo(()=>zFk()===k);};i.src='e_'+k+'.jpg';return i;})());}
 function zFondo(){const k=zFk();if(!k||!strikeBG||strikeBG.zf===k)return;const I=zFim(k);if(!I.ok)return;strikeBG.zf=k;
   const g=strikeBG.getContext('2d'),w=strikeBG.width,h=strikeBG.height,y=Math.round(h*(STRIKE_GY||H*.763)/H),b=ZFB[k]||1,iw=I.naturalWidth,ih=I.naturalHeight*b,sc=Math.max(w/iw,y/ih),F=(op,a,f)=>{g.globalCompositeOperation=op;g.globalAlpha=a;g.fillStyle=f;g.fillRect(0,0,w,y);},q=WEATHER;
   g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(0,0,w,y);g.clip();g.imageSmoothingQuality='high';if(!zCasa()){g.translate(w,0);g.scale(-1,1);}g.drawImage(I,(w-iw*sc)/2,y-ih*sc,iw*sc,I.naturalHeight*sc);g.setTransform(1,0,0,1,0,0);
@@ -87,7 +89,7 @@ const zSid=()=>TRIAL?'':ZDR?ZDR.Y.id||ZDR.id:ZSD?'zai1974':ZUD?'udn2013':ZDC?'ct
 let ZKS=null;const rgbToH=s=>'#'+s.match(/\d+/g).map(v=>(+v).toString(16).padStart(2,'0')).join('');
 function zCampoK(){if(TRIAL||zMondo()||zsfOn())return null;const t=LHOST||HOME;if(!t||lgi(CATEGORIA)<0)return null;const n=(t.name||'').toUpperCase(),X_=zCasa()&&ZKX[zSid()],f=X_?X_[0]:ZSQC[CATEGORIA]||1,w=X_?X_[1]:f===5?'':zPaese(n),l=w.replace('|',''),k=f+l+w.length+n;if(ZKS&&ZKS.k===k)return ZKS;
   const o=ZKS={k,f,l,h:zHs(n),mi:w.endsWith('|')?1:ZWHERE[n]?0:zHs(n)>>>3&1,c:0},ld=s=>s?new Promise(r=>{const i=new Image();i.onload=()=>i.decode?i.decode().then(()=>r(i),()=>r(i)):r(i);i.onerror=()=>r(null);i.src=s;}):null;
-  Promise.all([ld('f'+f+'.webp'),ld(l&&'t_'+l+'.webp')]).then(([a,p])=>{if(!a||ZKS!==o)return;o.a=a;o.p=p;o.c=1;if(!['strike','hit','aim','fly'].includes(st)){try{buildStrikeBG();}catch(e){showErr('campo',e);}}});return o;}
+  Promise.all([ld('f'+f+'.webp'),ld(l&&'t_'+l+'.webp')]).then(([a,p])=>{if(!a||ZKS!==o)return;o.a=a;o.p=p;o.c=1;zRifo(()=>ZKS===o);});return o;}
 const ZKL={sereno:['#84bbe0','#93cae9','#c9e5f1'],estate:['#74bbe2','#9ad0e8','#f4e8c8'],nuvoloso:['#8a9fb0','#aebdc7','#d3dadb'],pioggia:['#5b6b78','#7c8b96','#a5b0b5'],fango:['#6b7780','#8b969b','#b1b7b6'],neve:['#a9b6c4','#c5cfd8','#e4e9ec'],tramonto:['#3f6db0','#d58fa0','#ffc48a'],sera:['#22346e','#5a5f9a','#d9907c'],notte:['#070d2c','#132150','#2b3c78']};
 function zCampoD(){const o=zCampoK();if(!o||!o.c)return false;
   // la luce della sera anche sul prato, se il prato era nato prima di sapere l'ora

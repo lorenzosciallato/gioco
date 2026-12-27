@@ -5,7 +5,7 @@ const k=AudioNode.prototype.connect;window.__pk=0;AudioNode.prototype.connect=fu
 NOMI="""(()=>{const B=ZTIFO.banchi,N=new Map();for(const b in B)for(const k in B[b])if(B[b][k]&&B[b][k].b)N.set(B[b][k].b,b+':'+k);for(const k in ZSUB)if(k.endsWith('_'))N.set(ZSUB[k],k);const r=__s.splice(0).map(q=>(N.get(q[0])||'?'+q[0].duration.toFixed(1))+(q[1]?'*':'')+'@'+q[2]);return r.join(' ');})()"""
 def apri2(p):
     b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']);c=b.new_context(viewport={'width':360,'height':635},has_touch=True,is_mobile=True,device_scale_factor=1);pg=c.new_page();e=[];pg.on('pageerror',lambda x:e.append(str(x)[:300]));pg.route('**/fonts.g*/**',fo);pg.route('**/dbg.html',lambda r:r.fulfill(body=H_,content_type='text/html; charset=utf-8'));pg.add_init_script('('+globals()['SPIA']+')()')
-    pg.goto('http://localhost:8135/dbg.html');pg.wait_for_timeout(1500);pg.touchscreen.tap(180,300);pg.wait_for_timeout(7000);return b,pg,e,(lambda q:pg.evaluate('(c)=>window.__ev(c)',q))
+    pg.goto('http://localhost:8134/dbg.html');pg.wait_for_timeout(1500);pg.touchscreen.tap(180,300);pg.wait_for_timeout(7000);return b,pg,e,(lambda q:pg.evaluate('(c)=>window.__ev(c)',q))
 def gira(pg,e,ev,i):
     w=pg.wait_for_timeout;R={'id':i};n=lambda t:(R.__setitem__(t,ev(NOMI)),print('  ',t+':',R[t]))[1];S=lambda:ev("JSON.stringify(ZTIFO.stato)")
     print('=====',i);ev("__pk=0;0")
