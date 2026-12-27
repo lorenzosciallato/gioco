@@ -1,0 +1,66 @@
+/* i vetri: ogni mondo si guarda attraverso il suo */
+#zVt{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#zVt.v62{background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px),radial-gradient(118% 82% at 50% 46%,transparent 58%,rgba(0,0,0,.34) 88%,rgba(0,0,0,.72) 100%)}
+#zVt u{position:absolute;inset:0;border-radius:30px;box-shadow:0 0 0 60px #0b0a09}
+#zVt.v62 u{border-radius:38px/46px;background:radial-gradient(60% 30% at 26% 6%,rgba(255,255,255,.13),transparent)}
+#zVt.v70{background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(70,30,6,.36) 100%),linear-gradient(200deg,rgba(255,176,80,.17),rgba(255,120,60,.05) 50%,rgba(40,90,90,.1))}
+#zVt.v70 i{position:absolute;inset:-90px;background-size:180px 180px;animation:zgr82 .55s steps(1) infinite}
+#zVt.v70 s{position:absolute;right:-24%;top:-6%;width:46%;height:112%;background:radial-gradient(closest-side,rgba(255,146,60,.32),rgba(255,100,50,.1) 60%,transparent);animation:zfiam 5.6s ease-in-out infinite alternate}
+#zVt.v70 u{border-radius:20px;box-shadow:0 0 0 60px #0d0805}#zVt.bh u{display:none}#zVt.bh s{opacity:.35}#zVt.bh i{opacity:.7}
+#zVt.v74 u{border-radius:32px/38px;box-shadow:0 0 0 60px #100c08}
+#zVt.v84{background:repeating-linear-gradient(0deg,rgba(10,6,30,.085) 0 1px,transparent 1px 3px),radial-gradient(125% 92% at 50% 46%,transparent 62%,rgba(12,8,34,.4) 100%)}
+#zVt.v84 u{inset:auto 0 auto 0;top:-14%;height:12%;border-radius:0;box-shadow:none;background:linear-gradient(transparent,rgba(255,255,255,.07) 45%,rgba(120,220,255,.08) 55%,transparent);animation:znas 8.5s linear infinite}
+#zVt.v92{background:repeating-linear-gradient(0deg,rgba(6,8,24,.05) 0 1px,transparent 1px 3px),radial-gradient(130% 96% at 50% 46%,transparent 70%,rgba(8,8,26,.26) 100%)}#zVt.v92 u{display:none}
+@keyframes zfiam{from{transform:translateX(0);opacity:.55}to{transform:translateX(-22%);opacity:1}}
+@keyframes znas{0%,55%{transform:translateY(0)}100%{transform:translateY(1000%)}}
+/* il salotto */
+#zcur.zte{display:grid;place-items:center;overflow:hidden;background:#17110d}
+.zte .tl{position:relative;width:min(84vw,48vh,420px);will-change:transform}
+.zte .mo{position:relative;padding:5.4% 5.4% 0;box-shadow:0 26px 50px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.2)}
+.zte .sc{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0d0f0e;border-radius:13%/16%;box-shadow:0 0 0 5px #0b0b0a,inset 0 0 26px rgba(0,0,0,.9)}
+.zte .im{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;text-align:center;color:#fff;white-space:nowrap}
+.zte .im b{font:700 40px/1.06 "Barlow Condensed","Arial Narrow",sans-serif}.zte .im em{width:16%;height:3px;margin:3% 0;background:currentColor}.zte .im p{margin:5% 0 0;font:600 15px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.zte .li{position:absolute;inset:0;background:#f4f8f6;opacity:0}
+.zte .sc u{position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),radial-gradient(70% 46% at 24% 10%,rgba(255,255,255,.2),transparent),radial-gradient(90% 90% at 50% 50%,transparent 60%,rgba(0,0,0,.5))}
+.zte .pa{display:flex;align-items:center;gap:5%;height:46px;padding:0 3%}.zte .kn{flex:none;width:22px;height:22px;border-radius:50%}.zte .al{flex:1;height:46%;border-radius:3px}
+.zte .an{position:relative;height:74px}.zte .an i{position:absolute;bottom:0;left:50%;width:3px;height:100%;border-radius:2px;background:linear-gradient(90deg,#8d8d88,#f1f0ea,#77766f);transform-origin:50% 100%}.zte .an i:first-child{transform:rotate(-34deg)}.zte .an i:last-child{transform:rotate(28deg)}
+.zte .ga{display:flex;justify-content:space-between;padding:0 13%}.zte .ga i{width:9px;height:62px}
+.zte.v62{background:linear-gradient(#26262a 0 68%,#141417 68%)}.zte.v62 .mo{border-radius:14px 14px 10px 10px;background:repeating-linear-gradient(92deg,rgba(20,20,20,.2) 0 2px,transparent 2px 9px),linear-gradient(#6d6b69,#454341)}.zte.v62 .im{background:#3a3d3d;color:#f3f3ef}.zte.v62 .kn{background:radial-gradient(circle at 35% 30%,#fff,#a9a8a2 50%,#5a5953)}.zte.v62 .al{background:repeating-linear-gradient(90deg,#2a2927 0 3px,#8a8884 3px 5px)}.zte.v62 .ga i{background:linear-gradient(90deg,#4a4846,#2b2a29);clip-path:polygon(0 0,100% 0,72% 100%,28% 100%)}
+.zte.v84{background:linear-gradient(#4a3324 0 70%,#2a1a12 70%)}.zte.v84 .mo{border-radius:10px;background:linear-gradient(#3b3b3f,#1d1d20)}.zte.v84 .im{background:#1a2190;color:#ffe94a}.zte.v84 .im em{background:#3fe0f0}.zte.v84 .im p{color:#fff}.zte.v84 .kn{width:15px;height:15px;border-radius:3px;background:#b9bcc0;box-shadow:inset 0 -3px 0 #7d8085}.zte.v84 .al{background:repeating-linear-gradient(0deg,#0d0d0f 0 2px,#3a3a3f 2px 5px)}.zte.v84 .ga{padding:0;justify-content:center}.zte.v84 .ga i{width:62%;height:14px;background:#141416}.zte.v84 .ga i+i{display:none}
+.zte.v92{background:linear-gradient(#22384a 0 70%,#14212c 70%)}.zte.v92 .mo{border-radius:22px 22px 16px 16px;background:linear-gradient(#8d9196,#5c6066)}.zte.v92 .im{background:linear-gradient(#3b56a8,#182560);color:#fff}.zte.v92 .im b{font-style:italic}.zte.v92 .im em{background:#f2b632}.zte.v92 .kn{width:12px;height:12px;background:#2f3236}.zte.v92 .al{background:repeating-linear-gradient(90deg,#3c4046 0 2px,#767b81 2px 6px)}.zte.v92 .an,.zte.v92 .ga{display:none}
+.zte.v70{background:radial-gradient(70% 50% at 50% 46%,#4a3320,#120c08)}.zte.v70 .sc{border-radius:6px;background:#fbf0d6;box-shadow:0 0 0 8px #14100c,0 0 90px rgba(255,220,150,.45)}.zte.v70 .im{color:#4a2412;background:radial-gradient(#fdf3da,#eccf98)}.zte.v70 .im em{background:#c2512c}.zte.v70 .sc u{background:radial-gradient(90% 90% at 50% 50%,transparent 60%,rgba(120,60,10,.4))}
+.zte.v70 .co{position:absolute;inset:0;background:linear-gradient(#4a3a28,#4a3a28) 50%/100% 2px no-repeat,linear-gradient(#4a3a28,#4a3a28) 50%/2px 100% no-repeat,#e9d9b6}.zte.v70 .co i{position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;margin:-70% 0 0 -70%;background:conic-gradient(rgba(60,40,20,.5) 0 25%,transparent 25%)}
+.zte.v70 .co::after{content:"";position:absolute;left:50%;top:50%;height:74%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #4a3a28;border-radius:50%;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){#zVt *{animation:none!important}}
+/* i menu vivi: si muove solo la posizione */
+#stage.epsc #zst .zpt{filter:none}
+.zvv{position:absolute;inset:0;overflow:hidden;contain:strict;pointer-events:none}
+.zvv .qd{position:absolute;overflow:hidden}.zvv .qd>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zvv i,.zvv svg{position:absolute;display:block;will-change:transform}
+#zst .zvv::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,16,26,.5),rgba(8,16,26,.18) 26%,transparent 42%,transparent 60%,rgba(6,14,14,.45))}
+.zvv .nu{left:0;width:200%;background-size:50% 100%;background-repeat:repeat-x;animation:zvnu linear infinite}
+.zvv .ne{left:-60%;width:220%;height:32%;background:radial-gradient(28% 50% at 20% 50%,rgba(222,228,232,.85),transparent),radial-gradient(24% 40% at 50% 42%,rgba(214,222,227,.7),transparent),radial-gradient(28% 48% at 82% 58%,rgba(226,231,234,.8),transparent);animation:zvne ease-in-out infinite alternate}
+.zvv .sn{inset:-240px 0 0 -60px;background-size:240px 240px;animation:zvsn 11s linear infinite}.zvv .n2{animation-duration:6.5s}
+.zvv .ri{inset:-200px 0 0 0;width:calc(100% + 60px);background-size:200px 200px;animation:zvri .62s linear infinite}
+.zvv .po{inset:0 0 -240px -240px;background-size:240px 240px;opacity:.75;animation:zvpo 26s linear infinite}.zvv .fo{animation-duration:15s}
+.zvv .fu{border-radius:50%;margin:-3% 0 0 -3%;animation:zvfu 7.2s linear infinite;opacity:0}
+.zvv .gl{border-radius:50%;translate:-50% -50%;animation:zvgl 5.2s ease-in-out infinite alternate}
+.zvv .ra{width:90%;height:46%;translate:-62% -6%;background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.26) 46%,rgba(255,255,255,.08) 58%,transparent 66%);animation:zvgl 7.5s ease-in-out infinite alternate}
+.zvv .lu{left:0;right:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.75) 22px 27px,transparent 27px 61px) 0 30%/100% 1.6px no-repeat,repeating-linear-gradient(90deg,transparent 0 41px,rgba(255,255,255,.65) 41px 48px,transparent 48px 93px) 0 74%/100% 1.8px no-repeat;animation:zvlu 2.8s ease-in-out infinite alternate}.zvv .lu.b{transform:translateX(17px);animation-delay:-2.8s;animation-direction:alternate-reverse}
+.zvv .fl{width:9px;height:9px;margin:-4px;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,.5) 40%,transparent);animation:zvfl 6.6s linear infinite;opacity:0}
+.zvv .ga{left:-8%;animation:zvga 19s linear infinite}
+.zvv .fa_{width:60%;height:26%;transform-origin:0 0;background:linear-gradient(90deg,rgba(255,248,214,.6),transparent);clip-path:polygon(0 0,100% 0,100% 34%);animation:zvfa 9s ease-in-out infinite}
+@keyframes zvnu{to{transform:translateX(-50%)}}
+@keyframes zvne{from{transform:translateX(-14%)}to{transform:translateX(14%)}}
+@keyframes zvsn{to{transform:translate(60px,240px)}}
+@keyframes zvri{to{transform:translate(-40px,200px)}}
+@keyframes zvpo{to{transform:translate(240px,-240px)}}
+@keyframes zvfu{0%{transform:translate(0,0) scale(.35);opacity:0}18%{opacity:.6}100%{transform:translate(70%,-230%) scale(1.9);opacity:0}}
+@keyframes zvgl{from{opacity:.45}to{opacity:.95}}
+@keyframes zvlu{from{opacity:.1}to{opacity:.9}}
+@keyframes zvfl{0%,93%{opacity:0;transform:scale(.4)}95%{opacity:1;transform:scale(1.6)}98%,100%{opacity:0;transform:scale(.6)}}
+@keyframes zvga{from{transform:translate(0,0)}50%{transform:translate(52vw,-14px)}to{transform:translate(112vw,8px)}}
+@keyframes zvfa{0%,100%{opacity:.25;transform:rotate(-6deg)}50%{opacity:.9;transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.zvv *{animation:none!important}}
+#zTv.a62{background:none}#zTv.a62 i{position:absolute;inset:-90px;background-size:200px 200px;opacity:.34;animation:zgr82 .62s steps(1) infinite}#zTv.a62 s,#zTv.a62 u{display:none}
+@media (prefers-reduced-motion:reduce){#zTv.a62 i{animation:none}}

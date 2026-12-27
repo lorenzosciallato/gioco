@@ -1,0 +1,1 @@
+const h=require('fs').readFileSync('/home/claude/sz/pub/index.html','utf8');let n=0;for(const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)){try{new Function(m[1]);}catch(e){console.log('ERRORE',e.message);require('fs').writeFileSync('/tmp/errore.js',m[1]);process.exit(1);}n++;}console.log('ok',n);
