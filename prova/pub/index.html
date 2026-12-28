@@ -9083,7 +9083,7 @@ const ZSCN=(()=>{let S=null;const IM={},IDENT=x=>x,E={io:u=>u<.5?4*u*u*u:1-Math.
     for(const w of s.Tw.slice()){w.t+=dt;const u=Math.min(1,w.ms?w.t/w.ms:1),e=w.e(u);for(const q in w.to)w.o[q]=w.da[q]+(w.to[q]-w.da[q])*e;if(u>=1){s.Tw.splice(s.Tw.indexOf(w),1);w.k();}}
     if(s.fin)return;const T=s.sc;if(T){T.t+=dt;const k=Math.max(0,1-T.t/T.d);s.sx=Math.sin(T.t*71)*T.f*k*s.W/360;s.sy=Math.cos(T.t*57)*T.f*k*s.W/360;if(k<=0)s.sc=null;}else s.sx=s.sy=0;
     // la telecamera non esce mai dal disegno
-    const c=s.cam0,vh=s.base*1/s.W;const mx=Math.min(1000,(c.fy)/Math.max(.2,vh)*.995);s.cam.vw=Math.min(Math.max(c.vw,(s.hmin||0)*s.W/s.base),mx);s.ks=Math.max(.6,Math.min(1,s.base/(.95*s.W)));s.cam.fy=c.fy;s.cam.x=Math.max(s.cam.vw/2,Math.min(1000-s.cam.vw/2,c.x));if(s.base>=s.H-2){}
+    const c=s.cam0,vh=s.base*1/s.W;const mx=Math.min(1000,(c.fy)/Math.max(.2,vh)*.995);s.cam.vw=Math.min(Math.max(c.vw,(s.hmin||0)*s.W/s.base),mx);s.ks=Math.max(.6,Math.min(1,s.base/(.95*s.W)));s.cam.fy=c.fy;{const m=s.cam.vw/2+Math.min(s.sc?14:0,Math.max(0,(1000-s.cam.vw)/2));s.cam.x=Math.max(m,Math.min(1000-m,c.x));}if(s.base>=s.H-2){}
     if(s.passo)s.passo(s.t,dt);
     const G=s.G,g=G.g;g.viewport(0,0,s.cv.width,s.cv.height);const f=s.fondo||[.05,.205,.125];g.clearColor(f[0],f[1],f[2],1);g.clear(g.COLOR_BUFFER_BIT);
     s.L.sort((a,b)=>a.z-b.z);for(const l of s.L){if(l.prima)l.prima(s.t);if(l.fa)l.fa(s.t);else disegna(l);}
@@ -9155,18 +9155,17 @@ ZSX.cane={I:['b_cortile','moglie','saluta','snob','trascina','contenta','seduto'
   if(!s){ // ---------- NO: lei fa la snob, lui le distrugge la borsetta e se la porta via
     Z.cambia(Mo,'snob',{ax:.5});Mo.pin=[tm];tm.u=.6;tm.pu=.6;tw(Mo,{x:215},320,'o');const oc=zsAppeso(Mo,'occhiali',{su:.72,sv:.07,ax:.5,ay:.5,h:50,a:.3});oc.prima0=oc.prima;oc.prima=()=>{oc.prima0();oc.h=Mo.h*.09;};
     // prima si legge quello che dice lei, poi si scatena lui
-    const F_='Va bene, io e mio marito ne terremo conto.';await zsDice(LEI,F_);tw(S.cam0,{x:520,fy:1190,vw:760},420,'io');const v_=zsVia();await att(120);await occhiata(1);await v_;await pronto(1);await corri(D.x,690,110,'i');
+    const F_='Va bene, io e mio marito ne terremo conto.',fine=zsE(C,'',[zsK(C,'boss',-12)],{k:LEI,f:F_,dopo:2750});tw(S.cam0,{x:530,vw:800},420,'io');await att(60);await occhiata(1);await pronto(1);await corri(D.x,690,110,'i');
     // la borsetta
     bors.al=0;posa('mastica',[{u:.78,v:.45,r:.45,a:0,pu:.6,pv:.3}]);D.fx=1;pop(1.2,.82,200);zVib([20,30,20,30,20]);const te=D.pin[0];let k=0;const mord=(t,dt)=>{const q=Math.sin(t*34);te.a=q*.3;D.x=690+q*7;D.a=q*.03;k+=dt;if(k>.05){k=0;const p=pt(D,.82,.6);Z.spargi(['px','px','tondo'],2,{x:p[0],y:p[1],v:330,s:9,d:.8,c:['#e0a526','#1f8f8c','#f7f3e3','#c98f1c'],a:-1.57,da:1.4,q:1.2,g:S.H*.9,w:14});if(Math.random()<.4)zNota(130+Math.random()*60,70,.08,.1,'sawtooth');}};U.add(mord);
-    await att(300);vola('chiavi',{x0:760,y0:1000,x1:560,y1:GY-22,alt:260,giri:1.5,h:70,ms:520});await att(600);U.delete(mord);
+    await att(220);vola('chiavi',{x0:760,y0:1000,x1:560,y1:GY-22,alt:260,giri:1.5,h:70,ms:520});await att(430);U.delete(mord);
     // la molla, poi via
     Object.assign(bors,{al:1,x:770,y:GY-18,ay:.5,a:1.9,ky:.55,h:96});posa('pronto');D.fx=1;D.kx=1.2;D.ky=.78;tw(S.cam0,{x:651},400);await tw(D,{x:D.x-30,kx:1.05,ky:.94},200,'o');cat.t=.2;tw(cat,{t:1},150,'i');await corri(D.x,830,150,'i');
     posa('tira',[{u:.68,v:.33,r:.3,k:1.25}]);D.fx=1;D.kx=1.3;D.ky=.85;cat.t=1.35;zTonf(.6);zVib([30,20,60]);Z.scossa(6,.3);await tw(D,{kx:.92,ky:1.06,x:812},170,'b');await att(140);
     // lei parte impettita; gli occhiali restano un attimo per aria
     const hp=pt(Mo,.72,.07),hq=zsInv(S,hp[0],hp[1]);oc.prima=null;oc.x=hq[0];oc.y=hq[1];Z.cambia(Mo,'trascina',{ax:.3});Mo.pin=[];Mo.kx=1.25;Mo.ky=.9;cat.A=()=>pt(Mo,.97,.5);cat.t=1.1;sfx('oh');zVib(40);
     const via=[corri(D.x,eR()+500,420,'i'),tw(Mo,{x:1500,a:.1},430,'i')];tw(oc,{a:6.6},330,'l');await att(260);await tw(oc,{y:zsInv(S,0,Z.mP(0,GY-10)[1])[1]},230,'i');
-    {const p=Z.sP(oc.x,oc.y),q=inv(p);oc.al=0;const g=W('occhialirotti',{x:q[0],y:q[1],h:44,z:2.4,ax:.5,ay:.7,a:.15});g.kx=1.4;tw(g,{kx:1},260,'b');Z.spargi('botto',1,{x:p[0],y:p[1],v:0,s:60,d:.2,g:0,w:0,c:'#ffffff',cr:.5});Z.spargi('px',8,{x:p[0],y:p[1],v:260,s:7,d:.6,c:['#0a2442','#7ba7d3'],a:-1.57,da:1.2,w:14});}zNota(2400,900,.1,.14,'triangle');zTonf(.3);await Promise.all(via);cat.on=0;await att(250);tw(S.cam0,{fy:1200,x:560,vw:600},460,'o');
-    return zsE(C,'',[zsK(C,'boss',-12)],{k:LEI,f:F_,fatta:1});}
+    {const p=Z.sP(oc.x,oc.y),q=inv(p);oc.al=0;const g=W('occhialirotti',{x:q[0],y:q[1],h:44,z:2.4,ax:.5,ay:.7,a:.15});g.kx=1.4;tw(g,{kx:1},260,'b');Z.spargi('botto',1,{x:p[0],y:p[1],v:0,s:60,d:.2,g:0,w:0,c:'#ffffff',cr:.5});Z.spargi('px',8,{x:p[0],y:p[1],v:260,s:7,d:.6,c:['#0a2442','#7ba7d3'],a:-1.57,da:1.2,w:14});}zNota(2400,900,.1,.14,'triangle');zTonf(.3);await Promise.all(via);cat.on=0;tw(S.cam0,{fy:1200,x:560,vw:640},460,'o');return fine;}
   // ---------- SÌ: lei saluta e va, lo strappo, il finimondo mentre viene sera, gli occhioni, lei torna
   tw(S.cam0,{x:560,fy:1250,vw:900},400);Z.cambia(Mo,'saluta');Mo.ax=.45;cat.A=()=>Z.mP(385,772);const man={u:.15,v:.1,r:.32,a:0,pu:.2,pv:.45};Mo.pin=[man];const sal=t=>{man.a=Math.sin(t*15)*.22;};U.add(sal);
   (async()=>{await att(520);await tw(Mo,{x:-520},330,'i');U.delete(sal);Mo.al=0;})();
@@ -9417,7 +9416,7 @@ function zsFoglio(o){const S=ZSCN.S,z=parseFloat(UI.style.zoom)||1,giu=!!S&&S.pa
   frame((o.t||o.k?'<div class="zh"><div class="zht">'+(o.k?'<small>'+o.k+'</small>':'')+(o.t?'<h1>'+o.t+'</h1>':'')+'</div></div>':'')+(o.f?'<p class="zfr">'+esc(o.f)+'</p>':'')+(o.x||[]).map(t=>'<p class="zp1">'+t+'</p>').join('')+(o.R&&o.R.length?'<div class="zc tight">'+o.R.join('')+'</div>':'')+(o.b?'<div class="zg2 zcir">'+o.b.map((t,i)=>zsTasto('zs'+i,t,i===o.b.length-1)).join('')+'</div>':''));
   for(const g of UI.querySelectorAll('.zghost'))g.remove();const p=UI.querySelector('.zsheet');p.classList.add('zvp');if(o.R)p.classList.add('con');for(const a of p.getAnimations())a.cancel();if(S){p.style.height=S.ph/z+'px';const bd=p.querySelector('.zbd'),n=Math.min(S.H*.72,(p.scrollHeight+(bd?bd.scrollHeight-bd.clientHeight:0))*z);if(n>S.ph+2){if(giu)S.ph=n;else ZSCN.tw(S,{ph:n},340,'io');p.style.height=n/z+'px';}if(giu)ZSCN.tw(S.pan,{v:1},460,'o');}
   let d=gia?0:giu?520:120;const e=(x,k,w)=>x&&za(x,k,w);if(!gia){e(p.querySelector('.zem'),[{transform:'scaleX(0)'},{transform:'none'}],{delay:giu?380:0,duration:480});const k=p.querySelector('.zht small');if(k){e(k,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{delay:d,duration:320});d+=160;}const h=p.querySelector('h1');if(h)d=zsParole(h,d,75)+120;}
-  const f=p.querySelector('.zfr');if(f&&!o.ferma)d=zsParole(f,d,75)+(o.R?1100:120);for(const w of p.querySelectorAll('.zp1,.zr')){e(w,[{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{delay:d,duration:420});d+=110;}
+  const f=p.querySelector('.zfr');if(f&&!o.ferma)d=zsParole(f,d,75)+(o.R?1100:120);if(o.dopo)d=Math.max(d,o.dopo);for(const w of p.querySelectorAll('.zp1,.zr')){e(w,[{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{delay:d,duration:420});d+=110;}
   const B=[...p.querySelectorAll('.zsct')];if(!gia)B.forEach((b,i)=>e(b,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'none'}],{delay:d+80+i*90,duration:480,easing:ESP}));if(!gia&&!ZCALM){for(const b of B)b.disabled=true;setTimeout(()=>{for(const b of B)if(!b.classList.contains('ok'))b.disabled=false;},d+200);}   // finché non si vedono non si possono premere
   return {p,B,d};}
 function zsScegli(B){return new Promise(ok=>B.forEach((b,i)=>{b.onclick=()=>{for(const q of B)q.disabled=true;zVib(14);zTock(8,.2);b.classList.add('ok');for(const q of B)if(q!==b)za(q,[{transform:'none',opacity:1},{transform:'scale(.3)',opacity:0}],{duration:210,easing:'cubic-bezier(.5,-.3,.7,.4)',fill:'both'});za(b,[{transform:'none'},{transform:'scale(.9)',offset:.3},{transform:'scale(1.07)',offset:.75},{transform:'none'}],{duration:330});setTimeout(()=>ok(i),ZCALM?0:330);};}));}
@@ -9427,7 +9426,7 @@ function zsTesto(ms){const p=UI.querySelector('.zvp');if(!p)return Promise.resol
 // il pannello se ne va e la scena si prende tutto lo schermo
 async function zsVia(){const S=ZSCN.S;await zsTesto(150);if(S&&S.pan.v>0)await ZSCN.tw(S.pan,{v:0},420,'io');}
 const zsRiga=C=>([k,d])=>{const e=k==='nrg',v=Math.round(e?C.energy:C.rel[k]||0);return zRow({label:e?'Energia':k==='sk'?'Abilità':esc(rln(C,k)),value:d?(d>0?'+':'−')+Math.abs(d)+(k==='sk'?'':'%'):'intatta',valCol:d?(d>0?'var(--green)':'var(--red)'):'',bar:k==='sk'?null:v,barCol:e?zEnergyCol(v):v>=50?'var(--green)':v>=25?'var(--gold)':'var(--red)'});};
-async function zsE(C,t,R,o){o=o||{};await zsPronto();carSave();await zsScegli(zsFoglio({t,k:o.k,f:o.f,ferma:o.fatta,x:o.x?[o.x]:[],R:R.map(zsRiga(C)),b:['Continua']}).B);}
+async function zsE(C,t,R,o){o=o||{};await zsPronto();carSave();await zsScegli(zsFoglio({t,k:o.k,f:o.f,ferma:o.fatta,dopo:o.dopo,x:o.x?[o.x]:[],R:R.map(zsRiga(C)),b:['Continua']}).B);}
 // una frase detta da qualcuno: il pannello è fermo, si legge con calma
 async function zsDice(chi,t,ms){await zsTesto(130);await zsSu();const r=zsFoglio({k:chi,f:t});await ZSCN.att(r.d+(ms||500+t.length*42));}
 

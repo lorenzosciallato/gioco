@@ -48,7 +48,7 @@ const ZSCN=(()=>{let S=null;const IM={},IDENT=x=>x,E={io:u=>u<.5?4*u*u*u:1-Math.
     for(const w of s.Tw.slice()){w.t+=dt;const u=Math.min(1,w.ms?w.t/w.ms:1),e=w.e(u);for(const q in w.to)w.o[q]=w.da[q]+(w.to[q]-w.da[q])*e;if(u>=1){s.Tw.splice(s.Tw.indexOf(w),1);w.k();}}
     if(s.fin)return;const T=s.sc;if(T){T.t+=dt;const k=Math.max(0,1-T.t/T.d);s.sx=Math.sin(T.t*71)*T.f*k*s.W/360;s.sy=Math.cos(T.t*57)*T.f*k*s.W/360;if(k<=0)s.sc=null;}else s.sx=s.sy=0;
     // la telecamera non esce mai dal disegno
-    const c=s.cam0,vh=s.base*1/s.W;const mx=Math.min(1000,(c.fy)/Math.max(.2,vh)*.995);s.cam.vw=Math.min(Math.max(c.vw,(s.hmin||0)*s.W/s.base),mx);s.ks=Math.max(.6,Math.min(1,s.base/(.95*s.W)));s.cam.fy=c.fy;s.cam.x=Math.max(s.cam.vw/2,Math.min(1000-s.cam.vw/2,c.x));if(s.base>=s.H-2){}
+    const c=s.cam0,vh=s.base*1/s.W;const mx=Math.min(1000,(c.fy)/Math.max(.2,vh)*.995);s.cam.vw=Math.min(Math.max(c.vw,(s.hmin||0)*s.W/s.base),mx);s.ks=Math.max(.6,Math.min(1,s.base/(.95*s.W)));s.cam.fy=c.fy;{const m=s.cam.vw/2+Math.min(s.sc?14:0,Math.max(0,(1000-s.cam.vw)/2));s.cam.x=Math.max(m,Math.min(1000-m,c.x));}if(s.base>=s.H-2){}
     if(s.passo)s.passo(s.t,dt);
     const G=s.G,g=G.g;g.viewport(0,0,s.cv.width,s.cv.height);const f=s.fondo||[.05,.205,.125];g.clearColor(f[0],f[1],f[2],1);g.clear(g.COLOR_BUFFER_BIT);
     s.L.sort((a,b)=>a.z-b.z);for(const l of s.L){if(l.prima)l.prima(s.t);if(l.fa)l.fa(s.t);else disegna(l);}
