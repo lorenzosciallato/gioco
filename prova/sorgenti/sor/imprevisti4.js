@@ -1,0 +1,43 @@
+// ================= L'ENTRATA E I PULSANTI DEGLI IMPREVISTI =================
+// è proprio il pulsante Gioca, col suo anello dell'energia, che si allarga fino a diventare un oblò sulla scena e poi riempie lo schermo.
+// Alla fine torna indietro, alla sua misura e al suo posto
+const zsTagl=(r,x,y)=>'circle('+Math.max(0,r).toFixed(1)+'px at '+x.toFixed(1)+'px '+y.toFixed(1)+'px)';
+function zsGioca(){const q=UI.querySelector('.hx .hxr');if(!q||q.closest('.zghost'))return null;for(const a of q.getAnimations())a.finish();const R=stage.getBoundingClientRect(),g=q.querySelector('.hxgo').getBoundingClientRect(),z=parseFloat(UI.style.zoom)||1,W=R.width,H=R.height,b=q.getBoundingClientRect();if(!b.width)return null;
+  const c=document.createElement('div');c.className='hx zsgio';c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;z-index:9;pointer-events:none;left:'+(b.left-R.left)/z+'px;top:'+(b.top-R.top)/z+'px;width:'+b.width/z+'px;height:'+b.height/z+'px';const k=q.cloneNode(true);k.style.cssText='position:absolute;inset:0;width:100%;height:100%';for(const x of k.querySelectorAll('[id]'))x.removeAttribute('id');const h=k.querySelector('.hal');if(h)h.remove();k.querySelector('.val').style.transition='none';c.appendChild(k);UI.appendChild(c);q.style.visibility='hidden';
+  const r=g.width/2,x=b.left+b.width/2-R.left,y=b.top+b.height/2-R.top;return {q,c,k:k.querySelector('.hxgo'),z,W,H,r,x,y,ox:W/2,oy:H*((ZSCN.S&&ZSCN.S.oy)||.64),or:Math.min(W*.4,H*.27),max:Math.hypot(W,H)*.72};}
+// un movimento solo, senza mai fermarsi: il raggio segue una curva continua (punti: tempo, raggio, velocità) e tutto il resto nasce da lì
+const zsCurva=(P,u)=>{let i=0;while(i<P.length-2&&u>P[i+1][0])i++;const [a,x,m]=P[i],[b,y,n]=P[i+1],h=b-a,t=Math.max(0,Math.min(1,(u-a)/h)),q=t*t,w=q*t;return (2*w-3*q+1)*x+(w-2*q+t)*h*m+(3*q-2*w)*y+(w-q)*h*n;};
+const zsDolce=(a,b,u)=>{const t=Math.max(0,Math.min(1,(u-a)/(b-a)));return t*t*t*(t*(6*t-15)+10);};
+// il cerchio resta fermo a centrocampo: è la scena, dentro, che si alza per far vedere la faccia
+function zsMoto(c,P,buco,el,D){const A=[],B=[],N=72,d0=c.y-c.oy,l0=Math.log(c.or),l1=Math.log(c.H-c.y);for(let i=0;i<=N;i++){const u=i/N,r=c.r*Math.exp(zsCurva(P,u)),h=r*.945*buco(u),d=Math.max(d0*(1-zsDolce(l0,l1,Math.log(r))),Math.min(0,c.y+Math.max(h,c.or)-c.H));
+    A.push({transform:'scale('+(r/c.r).toFixed(4)+')'});B.push({clipPath:zsTagl(h,c.x,c.y-d),transform:'translateY('+d.toFixed(2)+'px)'});}
+  c.c.animate(A,{duration:D,fill:'both'});el.animate(B,{duration:D,fill:'both'});}
+const zsSfondo=(c,K,D)=>{const h=c.q.closest('.zcol');if(!h)return null;{const a=h.getBoundingClientRect(),b=stage.getBoundingClientRect();h.style.transformOrigin=(c.x-a.left+b.left)/c.z+'px '+(c.y-a.top+b.top)/c.z+'px';}return h.animate(K,{duration:D,fill:'both'});};
+function zsScritta(c,su,d,ms){const o=su?[0,1]:[1,0];for(const x of c.k.children)za(x,[{opacity:o[0]},{opacity:o[1]}],{duration:ms,delay:d,fill:'both',easing:'ease-in-out'});c.k.animate(o.map(q=>({color:'rgba(255,255,255,'+q+')'})),{duration:ms,delay:d,fill:'both',easing:'ease-in-out'});}
+function zsApre(el){const c=ZCALM?null:zsGioca();if(!c){el.style.clipPath='';if(!ZCALM)za(el,[{opacity:0},{opacity:1}],{duration:260});return Promise.resolve();}
+  const D=1150,m=Math.log(c.or/c.r),f=Math.log(c.max*1.3/c.r);el.style.zIndex=5;
+  zsMoto(c,[[0,0,0],[.1,-.085,0],[.4,m-.05,.42],[.62,m+.075,.85],[1,f,(f-m)*3.1]],u=>zsDolce(.13,.43,u),el,D);zsScritta(c,0,50,170);
+  zsSfondo(c,[{scale:1,opacity:1,easing:'cubic-bezier(.4,0,.3,1)'},{scale:1.12,opacity:0,offset:.55},{scale:1.16,opacity:0}],D);
+  zNota(260,620,.24,.07,'sine');zVib(12);return new Promise(ok=>setTimeout(()=>{for(const q of el.getAnimations())q.cancel();el.style.clipPath='';el.style.zIndex=1;c.c.remove();ok();},D));}
+function zsChiude(el,fine){if(ZCALM){fine();el.remove();return;}el.style.zIndex=5;requestAnimationFrame(()=>{const c=zsGioca();
+  if(!c){const v=za(el,[{opacity:1},{opacity:0}],{duration:300,fill:'both'});setTimeout(()=>{fine();el.remove();},300);return;}
+  const D=1080,m=Math.log(c.or/c.r),f=Math.log(c.max*1.3/c.r);
+  zsMoto(c,[[0,f,-(f-m)*3.6],[.34,m+.075,-.75],[.52,m-.03,-.5],[.82,-.05,-.35],[.91,.03,0],[1,0,0]],u=>1-zsDolce(.5,.8,u),el,D);zsScritta(c,1,D*.72,190);
+  const h=zsSfondo(c,[{scale:1.12,opacity:0},{scale:1.1,opacity:0,offset:.38,easing:'cubic-bezier(.3,0,.2,1)'},{scale:1,opacity:1,offset:.86},{scale:1,opacity:1}],D);
+  zNota(560,230,.24,.06,'sine');setTimeout(()=>zTock(6,.14),D*.82);setTimeout(()=>{c.q.style.visibility='';c.c.remove();if(h)h.cancel();fine();el.remove();},D);});}
+// i pulsanti: due cerchi come Gioca. Quello che tocchi si riempie, l'altro sparisce
+const zsLet=t=>{const w=t.split(/\s+/),m=Math.max(...w.map(x=>x.length));return Math.min(w.length>2?16.5:w.length>1?20:29,118/m).toFixed(1);};   // la scritta sta sempre dentro il cerchio
+const zsTasto=(id,t,si)=>'<button class="zsct '+(si?'si':'')+'" id="'+id+'" style="--g:'+zsLet(t)+'cqw"><svg viewBox="0 0 100 100"><circle class="f" cx="50" cy="50" r="47"/><circle class="a" cx="50" cy="50" r="47"/></svg><i></i><b>'+t+'</b></button>';
+function zsVivo(ok){const p=UI.querySelector('.zsheet');if(!p)return;p.classList.add('zvp');const B=[...p.querySelectorAll('.zsct')],e=(x,k,o)=>x&&za(x,k,o);
+  e(p.querySelector('.zht small'),[{clipPath:'inset(0 100% 0 0)',transform:'translateX(-14px)'},{clipPath:'inset(0 0 0 0)',transform:'none'}],{delay:200,duration:340});
+  const h=p.querySelector('h1');if(h){h.innerHTML=h.textContent.split(' ').map(w=>'<span class="zpw"><span>'+esc(w)+'</span></span>').join(' ');[...h.querySelectorAll('.zpw>span')].forEach((w,i)=>e(w,[{transform:'translateY(105%) rotate(5deg)'},{transform:'none'}],{delay:240+i*70,duration:460,easing:ESP}));}
+  [...p.querySelectorAll('.zp1,.zr')].forEach((w,i)=>e(w,[{opacity:0,transform:'translateX(-20px)'},{opacity:1,transform:'none'}],{delay:380+i*70,duration:380}));
+  B.forEach((b,i)=>{e(b,[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'none'}],{delay:470+i*90,duration:520,easing:ESP});b.onclick=()=>{for(const q of B)q.disabled=true;zVib(14);zTock(8,.2);b.classList.add('ok');for(const q of B)if(q!==b)za(q,[{transform:'none',opacity:1},{transform:'scale(.3)',opacity:0}],{duration:210,easing:'cubic-bezier(.5,-.3,.7,.4)',fill:'both'});e(b,[{transform:'none'},{transform:'scale(.9)',offset:.3},{transform:'scale(1.07)',offset:.75},{transform:'none'}],{duration:330});setTimeout(()=>ok(i),ZCALM?0:330);};});}
+async function zsP(o){const S=ZSCN.S;if(S&&S.iris)await S.iris;return new Promise(ok=>{st='hub';ZDIR='';frame(zHead(o.t,o.k||'',null)+((o.x||[]).length?'<div class="zc zak zsn">'+o.x.map(t=>'<p class="zp1">'+t+'</p>').join('')+'</div>':'')+'<div class="zg2 zcir">'+o.b.map((t,i)=>zsTasto('zs'+i,t,i===o.b.length-1)).join('')+'</div>');zsVivo(ok);});}
+function zsVia(){const p=UI.querySelector('.zsheet:not(.zghost *)');if(!p)return Promise.resolve();za(p,[{transform:'none'},{transform:'translateY(105%)'}],{duration:280,easing:'cubic-bezier(.5,-.12,.8,.3)',fill:'both'});return new Promise(k=>setTimeout(()=>{if(p.isConnected)UI.replaceChildren();k();},ZCALM?0:270));}
+async function zsE(C,t,R,o){o=o||{};const S=ZSCN.S;if(S&&S.iris)await S.iris;return new Promise(ok=>{st='hub';carSave();const row=([k,d])=>{const e=k==='nrg',v=Math.round(e?C.energy:C.rel[k]||0);return zRow({label:e?'Energia':k==='sk'?'Abilità':esc(rln(C,k)),value:d?(d>0?'+':'−')+Math.abs(d)+(k==='sk'?'':'%'):'intatta',valCol:d?(d>0?'var(--green)':'var(--red)'):'',bar:k==='sk'?null:v,barCol:e?zEnergyCol(v):v>=50?'var(--green)':v>=25?'var(--gold)':'var(--red)'});};
+  frame(zHead(t,o.k||'',null)+(o.x?'<div class="zc zak zsn"><p class="zp1">'+o.x+'</p></div>':'')+(R.length?'<div class="zc tight">'+R.map(row).join('')+'</div>':'')+'<div class="zg2 zcir">'+zsTasto('zs0','Continua',true)+'</div>');zsVivo(ok);});}
+// una battuta scritta grande, in basso, parola per parola
+async function zsDice(t,ms){const S=ZSCN.S;if(!S)return;const d=document.createElement('div');d.className='zsd';d.style.zoom=UI.style.zoom||'';const W=t.split(' ');d.innerHTML='<p>'+W.map(w=>'<span class="zpw"><span>'+esc(w)+'</span></span>').join(' ')+'</p>';S.el.appendChild(d);
+  za(d,[{opacity:0},{opacity:1}],{duration:200});[...d.querySelectorAll('.zpw>span')].forEach((w,i)=>za(w,[{transform:'translateY(110%) rotate(6deg)'},{transform:'none'}],{delay:60+i*62,duration:380,easing:ESP}));
+  await ZSCN.att(ms||900+W.length*190);za(d,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:200,fill:'both'});setTimeout(()=>d.remove(),200);}
