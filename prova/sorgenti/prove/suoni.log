@@ -1,0 +1,137 @@
+===== sas1914 {"er":"sas1914","lv":"e14","fi":"f","letto":[0.96,1.17,0],"shot":false,"te":0.42,"V":[],"mu":null,"X":[],"B":["","e14","
+ok   sas1914           gol mio (A)                        BOATO calcio rete 
+ok   sas1914           tiro parato (A)                    DELUSIONE calcio guanto 
+ok   sas1914           tiro fuori (A)                     DELUSIONE calcio 
+ok   sas1914           fine 3-2 tregua                    APPLAUSO armonica 
+TOTALE 4 su 4 falliti []
+===== ita1934 {"er":"ita1934","lv":"e34","fi":"fV","letto":[0.96,0.8,0],"shot":false,"te":0.14,"V":[],"mu":null,"X":[],"B":["","e34","
+ok   ita1934           gol mio (A)                        BOATO calcio rete 
+ok   ita1934           tiro parato (A)                    DELUSIONE calcio guanto 
+ok   ita1934           tiro fuori (A)                     DELUSIONE calcio 
+ok   ita1934           palo (A)                           DELUSIONE calcio palo 
+ok   ita1934           gol subito                         DELUSIONE 
+ok   ita1934           fine 3-3 riuscita                  BOATO TRIPLICE fan3_ 
+ok   ita1934           fine 2-3 fallita                   DELUSIONE TRIPLICE fan4_ 
+TOTALE 7 su 7 falliti []
+===== zai1974 {"er":"zai1974","lv":"zai","fi":"fM","letto":[0.96,0.89,0],"shot":false,"te":0.21,"V":[],"mu":null,"X":[],"B":["","zai",
+ok   zai1974           gol mio (A)                        BOATO calcio rete 
+ok   zai1974           tiro parato (A)                    DELUSIONE calcio guanto 
+ok   zai1974           tiro fuori (A)                     DELUSIONE calcio 
+ok   zai1974           palo (A)                           DELUSIONE calcio palo 
+ok   zai1974           gol subito                         DELUSIONE 
+ok   zai1974           fine 3-3 riuscita                  BOATO TRIPLICE 
+ok   zai1974           fine 1-3 fallita                   DELUSIONE TRIPLICE 
+TOTALE 7 su 7 falliti []
+===== mln1983 {"er":"mln1983","lv":"ott","fi":"fM","letto":[0.96,1.64,0],"shot":false,"te":0.79,"V":["fi"],"mu":null,"X":[],"B":["","o
+ok   mln1983           gol mio (A)                        BOATO calcio rete 
+ok   mln1983           tiro parato (A)                    DELUSIONE calcio guanto 
+ok   mln1983           tiro fuori (A)                     DELUSIONE calcio 
+ok   mln1983           palo (A)                           DELUSIONE calcio palo 
+ok   mln1983           gol subito                         DELUSIONE 
+ok   mln1983           intervallo                         APPLAUSO calcio fischio 
+ok   mln1983           fine 2-0 riuscita                  BOATO TRIPLICE 
+ok   mln1983           fine 0-2 fallita                   DELUSIONE TRIPLICE 
+ok   mln1983           fine 1-1 a meta                    APPLAUSO TRIPLICE 
+TOTALE 9 su 9 falliti []
+===== rmn1984 {"er":"rmn1984","lv":"ott","fi":"fM","letto":[1.07,1.83,0],"shot":false,"te":0.79,"V":["coro","fi"],"mu":null,"X":["rmn"
+ok   rmn1984           gol mio (A)                        BOATO calcio rete 
+ok   rmn1984           tiro parato (A)                    DELUSIONE calcio guanto 
+ok   rmn1984           tiro fuori (A)                     DELUSIONE calcio 
+ok   rmn1984           palo (A)                           DELUSIONE calcio palo 
+ok   rmn1984           gol subito                         DELUSIONE 
+ok   rmn1984           intervallo                         APPLAUSO fischio 
+ok   rmn1984           fine 2-0 riuscita                  BOATO TRIPLICE 
+ok   rmn1984           fine 0-2 fallita                   DELUSIONE TRIPLICE 
+ok   rmn1984           fine 1-1 a meta                    APPLAUSO TRIPLICE 
+TOTALE 9 su 9 falliti []
+===== smd1992 {"er":"smd1992","lv":"wem","fi":"fN","letto":[0.96,1.08,0],"shot":false,"te":0.36,"V":[],"mu":null,"X":[],"B":["","wem",
+ok   smd1992           gol mio (A)                        BOATO calcio rete 
+ok   smd1992           tiro parato (A)                    DELUSIONE calcio guanto 
+ok   smd1992           tiro fuori (A)                     DELUSIONE calcio 
+ok   smd1992           palo (A)                           DELUSIONE calcio palo 
+ok   smd1992           gol subito                         DELUSIONE 
+ok   smd1992           intervallo                         APPLAUSO fischio 
+ok   smd1992           fine 2-1 riuscita                  BOATO TRIPLICE 
+ok   smd1992           fine 1-2 fallita                   DELUSIONE TRIPLICE 
+TOTALE 8 su 8 falliti []
+===== vcz1998 {"er":"vcz1998","lv":"wem","fi":"fN","letto":[0.96,1.64,0],"shot":false,"te":0.79,"V":["fi"],"mu":null,"X":[],"B":["","w
+ok   vcz1998           gol mio (A)                        BOATO calcio rete 
+ok   vcz1998           tiro parato (A)                    DELUSIONE calcio guanto 
+ok   vcz1998           tiro fuori (A)                     DELUSIONE calcio 
+ok   vcz1998           palo (A)                           DELUSIONE calcio palo 
+ok   vcz1998           gol subito                         DELUSIONE 
+ok   vcz1998           intervallo                         APPLAUSO fischio 
+ok   vcz1998           fine 2-0 riuscita                  BOATO TRIPLICE 
+ok   vcz1998           fine 0-2 fallita                   DELUSIONE TRIPLICE 
+ok   vcz1998           fine 1-1 a meta                    APPLAUSO TRIPLICE 
+TOTALE 9 su 9 falliti []
+===== ita2000 {"er":"ita2000","lv":3,"fi":"fN","letto":[1,0.78,0],"shot":false,"te":0.36,"V":[],"mu":null,"X":["tam3"],"B":["3","","fN
+ok   ita2000           serie vinta io: gol                BOATO calcio rete 
+ok   ita2000           serie vinta lui: paro              BOATO calcio fischio guanto 
+ok   ita2000           serie vinta io: gol                BOATO calcio rete 
+ok   ita2000           serie vinta lui: gol               DELUSIONE calcio fischio 
+ok   ita2000           serie vinta io: gol                BOATO calcio rete 
+ok   ita2000           serie vinta lui: fuori             BOATO calcio fischio 
+ok   ita2000           serie vinta io: gol                BOATO calcio rete 
+     finale serie vinta ['APPLAUSO'] [["det","gol"],0.4]
+ok   ita2000           finale serie vinta
+ok   ita2000           serie persa io: parata             DELUSIONE calcio guanto 
+ok   ita2000           serie persa lui: gol               DELUSIONE calcio fischio 
+ok   ita2000           serie persa io: fuori              DELUSIONE calcio 
+ok   ita2000           serie persa lui: gol               DELUSIONE calcio fischio 
+ok   ita2000           serie persa io: palo               DELUSIONE calcio palo 
+ok   ita2000           serie persa lui: gol               DELUSIONE calcio fischio 
+     finale serie persa [] [["no"],0.55]
+ok   ita2000           finale serie persa
+TOTALE 15 su 15 falliti []
+===== col1999 {"er":"","lv":3,"fi":"fN","letto":[1,0.84,0],"shot":false,"te":0.42,"V":[],"mu":null,"X":["tam3"],"B":["3","","fN","tam3
+ok   col1999           rigore di Palomo: paro             BOATO calcio fischio guanto 
+ok   col1999           rigore di Palomo: paro             BOATO calcio fischio guanto 
+ok   col1999           rigore di Palomo: paro             BOATO calcio fischio guanto 
+ok   col1999           rigore di Palomo: gol              DELUSIONE calcio fischio 
+ok   col1999           gol della Colombia                 BOATO 
+ok   col1999           rigore nostro parato               DELUSIONE calcio guanto 
+TOTALE 6 su 6 falliti []
+===== cls2000 {"er":"cls2000","lv":2,"fi":"fN","letto":[0.94,1.06,0],"shot":false,"te":0.79,"V":["fi"],"mu":null,"X":["tam2"],"B":["2"
+ok   cls2000           gol mio (A)                        BOATO calcio rete 
+ok   cls2000           tiro parato (A)                    DELUSIONE calcio guanto 
+ok   cls2000           tiro fuori (A)                     DELUSIONE calcio 
+ok   cls2000           palo (A)                           DELUSIONE calcio palo 
+ok   cls2000           gol subito                         DELUSIONE 
+ok   cls2000           intervallo                         APPLAUSO DELUSIONE fischio 
+ok   cls2000           fine 2-0 riuscita                  BOATO TRIPLICE 
+ok   cls2000           fine 0-2 fallita                   DELUSIONE TRIPLICE 
+TOTALE 8 su 8 falliti []
+===== msr2002 {"er":"msr2002","lv":"bhu","fi":"fN","letto":[0.6,0.48,0],"shot":false,"te":0.48,"V":["no"],"mu":null,"X":[],"B":["","bh
+ok   msr2002           gol mio (A)                        BOATO calcio rete 
+ok   msr2002           tiro parato (A)                    DELUSIONE calcio guanto 
+ok   msr2002           tiro fuori (A)                     DELUSIONE calcio 
+ok   msr2002           palo (A)                           DELUSIONE calcio palo 
+ERR  msr2002           gol subito                          | attesi {'DELUSIONE'} vietati set() | errori []
+ok   msr2002           fine 4-0 riuscita                  BOATO TRIPLICE 
+ok   msr2002           fine 2-0 a meta                    APPLAUSO TRIPLICE 
+ok   msr2002           fine 1-2 fallita                   DELUSIONE TRIPLICE 
+TOTALE 7 su 8 falliti [('msr2002', 'gol subito')]
+===== mln2005 {"er":"mln2005","lv":3,"fi":"fN","letto":[1,0.86,0],"shot":false,"te":0.47,"V":[],"mu":null,"X":["tam3"],"B":["3","","fN
+ok   mln2005           serie vinta io: gol                BOATO calcio rete 
+ok   mln2005           serie vinta lui: paro              BOATO calcio fischio guanto 
+ok   mln2005           serie vinta io: gol                BOATO calcio rete 
+ok   mln2005           serie vinta lui: gol               DELUSIONE calcio fischio 
+ok   mln2005           serie vinta io: gol                BOATO calcio rete 
+ok   mln2005           serie vinta lui: fuori             BOATO calcio fischio 
+ok   mln2005           serie vinta io: gol                BOATO calcio rete 
+     finale serie vinta ['BOATO'] [["det","gol"],0.87]
+ok   mln2005           finale serie vinta
+ok   mln2005           serie persa io: parata             DELUSIONE calcio guanto 
+ok   mln2005           serie persa lui: gol               DELUSIONE calcio fischio 
+ok   mln2005           serie persa io: fuori              DELUSIONE calcio 
+ok   mln2005           serie persa lui: gol               DELUSIONE calcio fischio 
+ok   mln2005           serie persa io: palo               DELUSIONE calcio palo 
+ok   mln2005           serie persa lui: gol               DELUSIONE calcio fischio 
+     finale serie persa [] [["no"],0.55]
+ok   mln2005           finale serie persa
+TOTALE 15 su 15 falliti []
+===== ctn2009 {"er":"","lv":3,"fi":"fN","letto":[0.62,0.25,0],"shot":false,"te":0.34,"V":["no"],"mu":null,"X":["tam3"],"B":["3","","fN
+     attesa scaduta: ctn2009 st==='aim' scena
+ok   ctn2009           traversa e gol                     BOATO calcio palo rete 
+TOTALE 1 su 1 falliti []

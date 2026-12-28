@@ -5,3 +5,5 @@
 #ui .zidg button:nth-child(odd):last-child{grid-column:1/-1}
 #ui .zidt p+p{margin-top:9px}
 #ui .zide{padding:4px 18px}#ui .zide>div{display:grid;grid-template-columns:34% 1fr;gap:10px;padding:8px 0;font:500 16px/1.25 var(--B);color:#fff}#ui .zide>div+div{border-top:1px solid var(--line)}#ui .zide b{color:var(--gold);font-weight:700}
+
+#ui .panel{max-width:none!important}

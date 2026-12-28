@@ -1,0 +1,37 @@
+_c="// ---------- prima della partita può succedere qualcosa ----------"
+r(_c,''.join(open('sor/imprevisti%s.js'%n,encoding='utf8').read()+'\n' for n in ('','2','3'))+_c)
+fz('cpPrima',("C.evK=k;","C.evK=k;{const z_=zsQuale(C);if(z_){carSave();zsFai(C,z_,go);return;}}",1))
+fz('carStatusCalc',("if(e<30||b<10)","if(CAR.outM&&CAR.outM===CAR.year+'.'+CAR.round+(CAR.xm?'x':''))return 'non convocato';if(e<30||b<10)",1))
+fz('carPreMatch',("const tired=C.energy<30;if(!tired)C.rel.boss=Math.max(0,C.rel.boss-3);","const tired=C.energy<30,det=!tired&&!!C.outM;C.outM=0;if(!tired&&!det)C.rel.boss=Math.max(0,C.rel.boss-3);",1),
+ ("'Energia sotto il 30%: guardi la partita dalla tribuna.'","'Energia sotto il 30%: guardi la partita dalla tribuna.':det?'Il mister te l\\'aveva detto: guardi la partita dalla tribuna.'",1),
+ ("(tired?'':'zg2')","(tired||det?'':'zg2')",1),("(tired?'':'<div class=\"zstat\">","(tired||det?'':'<div class=\"zstat\">",1))
+# giocare arretrato: quasi tutto nella propria meta' campo, una o due volte in area avversaria su calcio d'angolo
+fz('cpEntra',("C.cur={home,","C.cur={arr:C.arr&&C.arr===C.year+'.'+C.round+(C.xm?'x':'')?1:0,ang:0,home,",1))
+fz('pickType',("function pickType(){","function pickType(){if(CAR&&CAR.cur&&CAR.cur.arr&&!CAR.sfl){const q=CAR.cur;if(q.ang<2&&Math.random()<.2){q.ang++;addLine('Calcio d\\'angolo per '+HOME.name+': salgono i difensori','h');return Math.random()<.7?'E':'G';}return 'F';}",1))
+fz('carHome',("if(C.round>=C.fx.length&&","if(C.mx&&C.round>=C.fx.length){zMxFine(C);return;}if(C.round>=C.fx.length&&",1))
+r("if(cup)C.xmD=0;else C.round++;","if(cup)C.xmD=0;else{C.round++;if(C.mx)C.mx.n++;}")
+r("(CAR&&UI.style.display!=='none'&&ZFN[CAR.sfl])||'';","(CAR&&UI.style.display!=='none'&&ZFN[CAR.sfl])||(CAR&&CAR.mx&&!CAR.sfl&&CAR.cur?'messico':'');")
+# la moglie, sopra la fidanzata
+r("const RLN={boss:'Mister',","const RLN={mo:'Moglie',boss:'Mister',")
+r("const cpRl=C=>['boss','team','fans',...","const cpRl=C=>['boss','team','fans',...(C.rel.mo>0?['mo']:[]),...")
+r("rln=(C,k)=>k==='gf'?","rln=(C,k)=>k==='mo'?(C.fem?'Marito':'Moglie'):k==='gf'?")
+r("const ZACT={boss:","const ZACT={mo:['Una sera per voi due','e',10],boss:")
+r("const ZMSG={boss:","const ZMSG={mo:['Serata perfetta.','Ti sei addormentato sul divano.'],boss:")
+r("const MEMI={boss:","const MEMI={mo:['ragazza','cono','telefono','pedalo'],boss:")
+fz('carRels',("['fans','tifosi'],","['fans','tifosi'],...(C.rel.mo>0?[['mo','ragazza']]:[]),",1))
+fz('zWeekEvents',("  if(hasGf(C)){","  if(C.rel.mo>0){C.rel.mo=Math.max(1,C.rel.mo-5);if(C.rel.mo<8){C.rel.mo=0;Q.push(nx=>{st='hub';frame(zHead('Vi separate','',null)+'<div class=\"zc zak\"><span class=\"zbi\">'+zIco('ragazza',92)+'</span><p class=\"zp1\">Tua moglie se ne va: non ci sei mai.</p></div>'+zBtn('bk','Continua','',true));zOn('bk',nx);});}}\n  if(hasGf(C)){",1))
+_i=b.index('#ui .hxnv{flex:none');b=b[:_i]+"#ui .zsn .zp1+.zp1{margin-top:8px}#ui .zsn{padding:12px 18px 14px}#ui .zsn:empty{display:none}\n"+b[_i:]
+# in Messico parla spagnolo
+r(_c,open('sor/spagnolo.js',encoding='utf8').read()+_c)
+fz('buildTexts',("  'Palla persa':[P+' perde palla','Pallone perso da '+H,'L\\'azione di '+H+' si esaurisce','Palla persa in mezzo al campo']};}","  'Palla persa':[P+' perde palla','Pallone perso da '+H,'L\\'azione di '+H+' si esaurisce','Palla persa in mezzo al campo']};if(P!=='Rossi'||H!=='x'){try{if(zEs())zMxTesti(P,H,A);}catch(e){}}}",1))
+fz('addLine',("function addLine(text,team,min,isGoal){","function addLine(text,team,min,isGoal){try{text=zMxL(text);}catch(e){}",1))
+fz('rc',("function rc(k,arg){","function rc(k,arg){if(zEs()&&ZESB[k])return pick(ZESB[k])(arg);",1))
+fz('cpTitolo',("function cpTitolo(C,r){","function cpTitolo(C,r){if(zEs())return zMxTit(C,r);",1))
+fz('cpAltra',("function cpAltra(C){","function cpAltra(C){if(zEs())return '';",1))
+fz('cpPrima',("const r=Math.random();carSave();","const r=C.mx?1:Math.random();carSave();",1))
+fz('cpAltrove',("function cpAltrove(C){","function cpAltrove(C){if(C.mx)return;",1))
+fz('zTitleCase',("if(CAR&&CAR.sfl&&ZLT[s])return s;","if(CAR&&CAR.sfl&&ZLT[s])return s;if(ZMXN[s])return ZMXN[s];",1))
+r("const XT={};","const ZMXN={'UNION COLIBRI':'Unión Colibrí','ATLETICO MEZQUITE':'Atlético Mezquite','HALCONES DEL CERRO':'Halcones del Cerro','CARPINTEROS DEL RIO':'Carpinteros del Río','ESTRELLA DE BARRO':'Estrella de Barro','OBREROS DEL SUR':'Obreros del Sur'},XT={};")
+fz('zClassi',("po=PZ?PZ[1]:!ko&&u>1;","po=PZ?PZ[1]:!ko&&u>1&&!C.mx;",1),(":C.sfl==='jvn2007'?3:LDN(C.cat)",":C.sfl==='jvn2007'?3:C.mx?0:LDN(C.cat)",1),(":ko?2:nz?0:LUP(C.cat)",":ko?2:nz?0:C.mx?1:LUP(C.cat)",1))
+# ogni fidanzata e' diversa
+r("onYes:()=>{C.gfn=n;C.rel.gf=50;","onYes:()=>{C.gfn=n;C.gfV=(C.gfV||0)%3+1;C.gfw0=C.week;C.rel.gf=50;")

@@ -15,6 +15,6 @@ def fz(nome,*sost):
         if q.count(a)!=n:raise SystemExit('NON TORNA in %s (%d): %s'%(nome,q.count(a),a[:120]))
         q=q.replace(a,c)
     b=b[:i]+q+b[j:]
-for f in ['p_sfondi.py','p_carriera.py','p_bordo.py','p_locandine.py','p_bacheca.py','p_suoni.py','p_varie.py','p_idee.py']:
+for f in ['p_sfondi.py','p_carriera.py','p_bordo.py','p_locandine.py','p_bacheca.py','p_suoni.py','p_varie.py','p_idee.py','p_imprevisti.py']:
     if os.path.exists(f):exec(open(f,encoding='utf8').read())
 open('pub/index.html','w',encoding='utf8').write(b);print(len(b))
