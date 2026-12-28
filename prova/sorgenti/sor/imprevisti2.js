@@ -106,9 +106,9 @@ ZSX.arretrato={I:['b_spogliatoio','indica','urla','bravo','freddo'],async fa(C){
 // entra piano, da diva: passo di fianco, testa inclinata, le chiavi di casa che dondolano sul dito, uno sguardo lungo
 const ZQDITA={1:[.95,.3],2:[.93,.32],3:[.93,.34],4:[.93,.32],mx:[.93,.3]},ZSVEST={1:'#1f8f8c',2:'#e0a526',3:'#1a3a6b',4:'#d55d38',mx:'#1f8f8c'};
 async function zsInvita(v){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt}=Z,n='invita'+v,ft=ZQDITA[v];
-  const G=F(n,{sys:'s',x:1480,h:880,z:5,vivo:1.1}),te={u:.5,v:.2,r:.36,a:0,pu:.5,pv:.44},sp={u:.2,v:.62,r:.34,dx:0,dy:0},bi={u:.9,v:.36,r:.24,a:0,pu:.82,pv:.62};G.pin=[te,sp,bi];
+  const G=F(n,{sys:"s",x:1480,h:905,z:5,vivo:1.1}),te={u:.5,v:.2,r:.36,a:0,pu:.5,pv:.44},sp={u:.2,v:.62,r:.34,dx:0,dy:0},bi={u:.9,v:.36,r:.24,a:0,pu:.82,pv:.62};G.pin=[te,sp,bi];
   const K=zsAppeso(G,'chiavi',{su:ft[0],sv:ft[1],ax:.39,ay:.1,h:190,a:0}),o={pa:1,dn:.9,ti:0};G.zo=o;const prec=S.passo;
-  S.passo=(t,dt)=>{if(prec)prec(t,dt);const w=Math.sin(t*3.1);G.a=w*.022*o.pa;G.y=Math.abs(w)*14*o.pa;te.a=-.05*o.ti+Math.sin(t*1.3)*.02;sp.dx=Math.sin(t*1.55)*.012+.012*o.ti;sp.dy=-.01*o.ti;bi.a=Math.sin(t*2.1)*.05;K.a=Math.sin(t*4.4)*.42*o.dn+bi.a;};
+  S.passo=(t,dt)=>{if(prec)prec(t,dt);const w=Math.sin(t*3.1);G.a=w*.022*o.pa;G.y=Math.abs(w)*14*o.pa-34;te.a=-.05*o.ti+Math.sin(t*1.3)*.02;sp.dx=Math.sin(t*1.55)*.012+.012*o.ti;sp.dy=-.01*o.ti;bi.a=Math.sin(t*2.1)*.05;K.a=Math.sin(t*4.4)*.42*o.dn+bi.a;};
   Z.buio(0);await tw(G,{x:520},1500,'o');tw(o,{pa:0},500);tw(o,{dn:.3},1400);
   // lo sguardo lungo, la testa che si inclina, l'occhiolino che brilla
   tw(S.cam0,{vw:S.cam0.vw*.9,fy:S.cam0.fy-40},1500,'o');await tw(o,{ti:1},700);await att(350);{const p=pt(G,.56,.2);Z.spargi('stella',3,{x:p[0],y:p[1],v:70,s:24,d:.7,c:'#f7f3e3',g:0,w:3});zTin&&zTin(9,.04);}o.dn=.75;tw(o,{dn:.3},900);await att(750);return G;}
@@ -186,7 +186,7 @@ ZSX.mxfilm={I:['b_salottomx','invitamx','figliamx','chocmx','mistermx','b_messic
 const ZSLAMP=[[200,175],[360,162],[495,131],[645,137],[780,119],[910,81]];
 function zsTratt(Z,S){const ta=Z.figura('#tavolo',{z:3});ta.fa=()=>{const a=Z.mP(0,0),b=Z.mP(1000,1250);Z.quad(ta.im,[a,[b[0],a[1]],[a[0],b[1]],b],[1,1,1],1);};const o={fe:1};
   // la candela trema, le lampadine respirano
-  const fi=Z.figura('bagliore',{z:4});fi.fa=t=>{const p=Z.mP(500,722),k=S.W/S.cam.vw,f=.8+.12*Math.sin(t*11)+.08*Math.sin(t*23);Z.segno('bagliore',p[0],p[1],380*k*f,380*k*f,0,'#e0a526',.42,true);for(const [x,y] of ZSLAMP){const q=Z.mP(x,y),g=(.75+.25*Math.sin(t*2.3+x))*o.fe;Z.segno('bagliore',q[0],q[1],140*k*g,140*k*g,0,'#f2cf7a',.5,true);}};return o;}
+  const lu=Z.figura('bagliore',{z:1});lu.fa=()=>{const p=Z.mP(500,610),k=S.W/S.cam.vw;Z.segno('bagliore',p[0],p[1],900*k,820*k,0,'#3f8fa6',.95,true);};const fi=Z.figura('bagliore',{z:4});fi.fa=t=>{const p=Z.mP(500,722),k=S.W/S.cam.vw,f=.8+.12*Math.sin(t*11)+.08*Math.sin(t*23);Z.segno('bagliore',p[0],p[1],380*k*f,380*k*f,0,'#e0a526',.42,true);for(const [x,y] of ZSLAMP){const q=Z.mP(x,y),g=(.75+.25*Math.sin(t*2.3+x))*o.fe;Z.segno('bagliore',q[0],q[1],140*k*g,140*k*g,0,'#f2cf7a',.5,true);}};return o;}
 ZSX.proposta={I:C=>{C.zsG=zsGfId(C);return ['b_trattoria','anello','#tavolo'].concat(zsGI(C.zsG));},async fa(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=Z,id=''+C.zsG,gn=k=>zsGn(id,k);S.cam0={x:500,fy:1160,vw:860};Z.fondoI('b_trattoria');C.prW=C.week;
   const G=F(gn('sogna'),{x:500,y:922,h:445,z:2,vivo:1,al:1,col:[1,.93,.84]}),te={u:.5,v:.28,r:.5,a:0,pu:.5,pv:.55};G.pin=[te];S.passo=t=>{te.a=Math.sin(t*1.1)*.04;};const L=zsTratt(Z,S);
   Z.buio(0,600);await att(800);const s=await zsP({k:esc(rln(C,'gf')),t:'Che bella serata',x:['«C\'è qualcosa che vuoi chiedermi?»'],b:['Tutto regolare','Vuoi sposarmi?']});
