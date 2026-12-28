@@ -4,18 +4,19 @@ const ZSCN=(()=>{let S=null;const IM={},IDENT=x=>x,E={io:u=>u<.5?4*u*u*u:1-Math.
   // disegnini fatti sul momento: bagliore, tondo, cuore, maglia di catena, popcorn, nuvola
   const FAT={bagliore:g=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.35,'rgba(255,255,255,.45)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,128,128);},
     tondo:g=>{g.beginPath();g.arc(64,64,62,0,7);g.fill();},px:g=>g.fillRect(0,0,128,128),
+    buco:g=>{g.fillRect(0,0,128,128);g.globalCompositeOperation='destination-out';g.beginPath();const k=.62,X=v=>64+(v-64)*k,Y=v=>66+(v-60)*k;g.moveTo(X(64),Y(116));g.bezierCurveTo(X(-20),Y(58),X(14),Y(2),X(64),Y(36));g.bezierCurveTo(X(114),Y(2),X(148),Y(58),X(64),Y(116));g.fill();},
     cuore:g=>{g.beginPath();g.moveTo(64,116);g.bezierCurveTo(-20,58,14,2,64,36);g.bezierCurveTo(114,2,148,58,64,116);g.fill();},
     maglia:g=>{g.lineWidth=20;g.strokeStyle='#7d858c';g.beginPath();g.ellipse(64,64,50,27,0,0,7);g.stroke();g.lineWidth=8;g.strokeStyle='#c9d0d5';g.beginPath();g.ellipse(64,60,50,26,0,3.3,6.1);g.stroke();},
     taglio:g=>{g.lineWidth=11;g.strokeStyle='#8d959c';g.beginPath();g.moveTo(12,64);g.lineTo(116,64);g.stroke();g.lineWidth=4;g.strokeStyle='#dfe4e7';g.beginPath();g.moveTo(16,60);g.lineTo(112,60);g.stroke();},
     pop:g=>{g.fillStyle='#e9c97c';for(const [x,y,r] of [[44,56,30],[82,48,28],[70,84,31]]){g.beginPath();g.arc(x+3,y+5,r,0,7);g.fill();}g.fillStyle='#fff6dc';for(const [x,y,r] of [[44,54,28],[82,46,26],[68,80,28]]){g.beginPath();g.arc(x,y,r,0,7);g.fill();}},
     stella:g=>{g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?13:62;g.lineTo(64+Math.cos(a)*r,64+Math.sin(a)*r);}g.fill();},
     nube:g=>{g.fillStyle='#f6efdc';g.beginPath();for(const [x,r] of [[22,14],[44,24],[70,30],[96,22],[112,12]]){g.moveTo(x+r,84);g.arc(x,84,r,Math.PI,0);}g.fill();}};
-  const fatto=n=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#fff';FAT[n](g);return c;};
+  const fatto=n=>{const c=document.createElement('canvas'),k=n==='buco'||n==='cuore'?4:1;c.width=c.height=128*k;const g=c.getContext('2d');g.scale(k,k);g.fillStyle='#fff';FAT[n](g);return c;};
   const NX=26,NY=34,VS='attribute vec2 p;attribute vec2 u;varying vec2 v;void main(){v=u;gl_Position=vec4(p,0.,1.);}',FS='precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec4 c;uniform vec4 k;void main(){vec4 q=texture2D(t,v);q.rgb=mix(q.rgb*c.rgb,k.rgb*q.a,k.a);gl_FragColor=q*c.a;}';
   function gl0(cv){const g=cv.getContext('webgl',{alpha:false,antialias:false,premultipliedAlpha:true,powerPreference:'low-power'});if(!g)return null;const m=(t,s)=>{const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);return h;},P=g.createProgram();g.attachShader(P,m(g.VERTEX_SHADER,VS));g.attachShader(P,m(g.FRAGMENT_SHADER,FS));g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return null;g.useProgram(P);
     const I=[];for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i;I.push(a,a+1,a+NX+1,a+1,a+NX+2,a+NX+1);}const ib=g.createBuffer();g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,ib);g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(I.concat([0,1,2,1,3,2])),g.STATIC_DRAW);
     g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());const p=g.getAttribLocation(P,'p'),u=g.getAttribLocation(P,'u');g.enableVertexAttribArray(p);g.enableVertexAttribArray(u);g.vertexAttribPointer(p,2,g.FLOAT,false,16,0);g.vertexAttribPointer(u,2,g.FLOAT,false,16,8);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
-    return {g,c:g.getUniformLocation(P,'c'),k:g.getUniformLocation(P,'k'),nI:I.length,T:new Map(),A:new Float32Array((NX+1)*(NY+1)*4),Q:new Float32Array(16)};}
+    return {g,ap:p,au:u,c:g.getUniformLocation(P,'c'),k:g.getUniformLocation(P,'k'),nI:I.length,T:new Map(),A:new Float32Array((NX+1)*(NY+1)*4),Q:new Float32Array(16)};}
   function tex(G,im){let t=G.T.get(im);if(t)return t;const g=G.g;t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);for(const [a,b] of [[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b);G.T.set(im,t);return t;}
   const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
   // dove finisce sullo schermo un punto del mondo (m) o del primo piano (s)
@@ -30,6 +31,7 @@ const ZSCN=(()=>{let S=null;const IM={},IDENT=x=>x,E={io:u=>u<.5?4*u*u*u:1-Math.
   function pt(s,u,v){const o=piega(s,u,v,[0,0]);return suSch(s,o[0],o[1],[0,0]);}
   function quad(im,P,col,al,add){const G=S.G,g=G.g,Q=G.Q,W=S.W,H=S.H;[[0,0],[1,0],[0,1],[1,1]].forEach(([u,v],i)=>{Q[i*4]=P[i][0]/W*2-1;Q[i*4+1]=1-P[i][1]/H*2;Q[i*4+2]=u;Q[i*4+3]=v;});
     g.bindTexture(g.TEXTURE_2D,tex(G,im));g.blendFunc(g.ONE,add?g.ONE:g.ONE_MINUS_SRC_ALPHA);g.uniform4f(G.c,col[0],col[1],col[2],al);g.uniform4f(G.k,0,0,0,0);g.bufferData(g.ARRAY_BUFFER,Q,g.STREAM_DRAW);g.drawElements(g.TRIANGLES,6,g.UNSIGNED_SHORT,G.nI*2);}
+  function quadUV(im,P,R,col,al){const G=S.G,g=G.g,Q=G.Q;[[R[0],R[1]],[R[2],R[1]],[R[0],R[3]],[R[2],R[3]]].forEach(([u,v],i)=>{Q[i*4]=P[i][0]/S.W*2-1;Q[i*4+1]=1-P[i][1]/S.H*2;Q[i*4+2]=u;Q[i*4+3]=v;});g.bindTexture(g.TEXTURE_2D,tex(G,im));g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);const c=col||[1,1,1];g.uniform4f(G.c,c[0],c[1],c[2],al==null?1:al);g.uniform4f(G.k,0,0,0,0);g.bufferData(g.ARRAY_BUFFER,Q,g.STREAM_DRAW);g.drawElements(g.TRIANGLES,6,g.UNSIGNED_SHORT,G.nI*2);}
   const ros=(x,y,w,h,a)=>{const c=Math.cos(a||0),n=Math.sin(a||0),f=(X,Y)=>[x+X*c-Y*n,y+X*n+Y*c];return [f(-w/2,-h/2),f(w/2,-h/2),f(-w/2,h/2),f(w/2,h/2)];};
   const segno=(n,x,y,w,h,a,col,al,add)=>quad(S.F[n],ros(x,y,w,h,a),typeof col==='string'?hex(col):col||[1,1,1],al==null?1:al,add);
   function disegna(s){if(s.al<=.003||!s.im)return;const G=S.G,g=G.g,A=G.A,W=S.W,H=S.H;let q=0;const V=[0,0],R=s.uv||[0,0,1,1];
@@ -64,4 +66,4 @@ const ZSCN=(()=>{let S=null;const IM={},IDENT=x=>x,E={io:u=>u<.5?4*u*u*u:1-Math.
     if(subito||ZCALM&&(subito=1)){fermo();za(e,[{opacity:1},{opacity:0}],{duration:300,fill:'both'});setTimeout(()=>{e.remove();via();},ZCALM?0:320);}else{s.chi=1;zsChiude(e,via);}}   // mentre si chiude la scena continua a vivere
   const fondoI=(n,z)=>{const s=figura(n,{x:500,y:1250,h:1250,z:z||0});s.fa=()=>{const a=mP(0,0),b=mP(1000,1250);quad(s.im,[a,[b[0],a[1]],[a[0],b[1]],b],s.col||[1,1,1],s.al);};return s;};
   const buio=(a,ms)=>tw(S,{nero:a},ms||320,'l');
-  return {apri,chiudi,figura,cambia,tw,att,spargi,scossa,segno,quad,pt,mP,sP,fondoI,buio,carica,hex,get S(){return S;}};})();
+  return {tex:im=>tex(S.G,im),quadUV,apri,chiudi,figura,cambia,tw,att,spargi,scossa,segno,quad,pt,mP,sP,fondoI,buio,carica,hex,get S(){return S;}};})();

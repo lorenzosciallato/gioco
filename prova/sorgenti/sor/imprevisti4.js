@@ -9,8 +9,8 @@ function zsGioca(){const q=UI.querySelector('.hx .hxr');if(!q||q.closest('.zghos
 const zsCurva=(P,u)=>{let i=0;while(i<P.length-2&&u>P[i+1][0])i++;const [a,x,m]=P[i],[b,y,n]=P[i+1],h=b-a,t=Math.max(0,Math.min(1,(u-a)/h)),q=t*t,w=q*t;return (2*w-3*q+1)*x+(w-2*q+t)*h*m+(3*q-2*w)*y+(w-q)*h*n;};
 const zsDolce=(a,b,u)=>{const t=Math.max(0,Math.min(1,(u-a)/(b-a)));return t*t*t*(t*(6*t-15)+10);};
 // il cerchio resta fermo a centrocampo. Se c'è il pannello, la scena e il verde sono già al loro posto: si parte da vicino e si allarga, senza su e giù
-function zsMoto(c,P,buco,el,D){const S=ZSCN.S,su=S&&S.pan.v>.5,A=[],B=[],N=72,z0=su?1.12:1,d0=su?Math.max(0,c.y+c.or*.97-(c.y+z0*(c.H-S.ph-c.y))):c.y-c.oy,l0=Math.log(c.or),l1=su?Math.log(c.max*.85):Math.log(c.H-c.y);el.style.transformOrigin=c.x+'px '+c.y+'px';
-  for(let i=0;i<=N;i++){const u=i/N,r=c.r*Math.exp(zsCurva(P,u)),h=r*.945*buco(u),e=zsDolce(l0,l1,Math.log(r)),z=1+(z0-1)*(1-e);let d=d0*(1-e);if(!su)d=Math.max(d,Math.min(0,c.y+Math.max(h,c.or)-c.H));
+function zsMoto(c,P,buco,el,D){const S=ZSCN.S,su=S&&S.pan.v>.5,A=[],B=[],N=72,z0=su?1.12:1,fu=su&&S.fuoco,d0=fu?(c.y-S.fuoco*c.H)*z0:su?Math.max(0,c.y+c.or*.97-(c.y+z0*(c.H-S.ph-c.y))):c.y-c.oy,l0=Math.log(c.or),l1=su?Math.log(c.max*.85):Math.log(c.H-c.y);el.style.transformOrigin=c.x+'px '+c.y+'px';
+  for(let i=0;i<=N;i++){const u=i/N,r=c.r*Math.exp(zsCurva(P,u)),h=r*.945*buco(u),e=zsDolce(l0,l1,Math.log(r)),z=1+(z0-1)*(1-e);let d=d0*(1-e);if(fu)d=Math.min(d,Math.max(0,z*c.y-h-2));if(!su)d=Math.max(d,Math.min(0,c.y+Math.max(h,c.or)-c.H));
     A.push({transform:'scale('+(r/c.r).toFixed(4)+')'});B.push({clipPath:zsTagl(h/z,c.x,c.y-d/z),transform:'translateY('+d.toFixed(2)+'px) scale('+z.toFixed(4)+')'});}
   c.c.animate(A,{duration:D,fill:'both'});el.animate(B,{duration:D,fill:'both'});}
 const zsSfondo=(c,K,D)=>{const h=c.q.closest('.zcol');if(!h)return null;{const a=h.getBoundingClientRect(),b=stage.getBoundingClientRect();h.style.transformOrigin=(c.x-a.left+b.left)/c.z+'px '+(c.y-a.top+b.top)/c.z+'px';}return h.animate(K,{duration:D,fill:'both'});};
@@ -45,7 +45,7 @@ async function zsP(o){await zsPronto();return zsScegli(zsFoglio(o).B);}
 function zsTesto(ms){const p=UI.querySelector('.zvp');if(!p)return Promise.resolve();zsFoglio.t='';for(const x of p.querySelectorAll('.zem,.zh,.zfr,.zp1,.zc,.zcir'))za(x,[{opacity:1},{opacity:0}],{duration:ms||150,fill:'both'});return new Promise(k=>setTimeout(()=>{if(p.isConnected)UI.replaceChildren();k();},ZCALM?0:ms||150));}
 // il pannello se ne va e la scena si prende tutto lo schermo
 async function zsVia(){const S=ZSCN.S;await zsTesto(150);if(S&&S.pan.v>0)await ZSCN.tw(S.pan,{v:0},420,'io');}
-const zsRiga=C=>([k,d])=>{const e=k==='nrg',v=Math.round(e?C.energy:C.rel[k]||0);return zRow({label:e?'Energia':k==='sk'?'Abilità':esc(rln(C,k)),value:d?(d>0?'+':'−')+Math.abs(d)+(k==='sk'?'':'%'):'intatta',valCol:d?(d>0?'var(--green)':'var(--red)'):'',bar:k==='sk'?null:v,barCol:e?zEnergyCol(v):v>=50?'var(--green)':v>=25?'var(--gold)':'var(--red)'});};
+const zsRiga=C=>([k,d])=>{const e=k==='nrg',v=Math.round(e?C.energy:k==='pot'?C.sk.power:C.rel[k]||0);return zRow({label:e?'Energia':k==='pot'?'Potenza':k==='sk'?'Abilità':esc(rln(C,k)),value:d?(d>0?'+':'−')+Math.abs(d)+(k==='sk'||k==='pot'?'':'%'):'intatta',valCol:d?(d>0?'var(--green)':'var(--red)'):'',bar:k==='sk'?null:v,barCol:e?zEnergyCol(v):v>=50?'var(--green)':v>=25?'var(--gold)':'var(--red)'});};
 async function zsE(C,t,R,o){o=o||{};await zsPronto();carSave();await zsScegli(zsFoglio({t,k:o.k,f:o.f,ferma:o.fatta,dopo:o.dopo,x:o.x?[o.x]:[],R:R.map(zsRiga(C)),b:['Continua']}).B);}
 // una frase detta da qualcuno: il pannello è fermo, si legge con calma
 async function zsDice(chi,t,ms){await zsTesto(130);await zsSu();const r=zsFoglio({k:chi,f:t});await ZSCN.att(r.d+(ms||500+t.length*42));}
