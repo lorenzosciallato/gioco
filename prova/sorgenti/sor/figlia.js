@@ -28,17 +28,13 @@ async function zsSalotto(C,becca){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=
     for(const b of CORPI){if(k>.3&&Math.random()<.2){b.sveglia();b.vy-=70*k;b.w+=n()*1.5*k;}b.vai(dt);}for(const e of TEL){e.col=e.chiaro?bg.col.map(w=>w*1.3):bg.col;e.vai(dt);}};
   const luc=F('px',{z:4});luc.fa=()=>{if(lu.tv>.02)segno('bagliore',S.W*.45,S.base,S.W*2,S.H*.95,0,tc,.32*lu.l*lu.tv,true);if(lu.la>.02){const p=Z.mP(778+Math.sin(lam.a)*190,372),k=S.W/S.cam.vw;segno('bagliore',p[0],p[1],900*k,900*k,0,lu.c,.34*lu.la,true);}};
   // ---------- il film: guarda la tele, poi guarda te
-  const PU=ZPU_P[v],G=PU?zpuCrea(PU.d,{sys:'s',x:300,h:760,z:5,vivo:1}):F('film'+v,{sys:'s',x:300,h:760,z:5,vivo:1}),mano=PU?{u:.86,v:.36,r:.21,a:0,pu:.86,pv:.74}:{u:.76,v:.42,r:.2,a:0,pu:.85,pv:.66},te=PU?Object.assign({a:0},PU.td):{u:.5,v:.2,r:.36,a:0,pu:.5,pv:.44},vi=G.vi,cap={u:.2,v:.42,r:.26,dx:0},ms={x:0,v:0};G.pin=PU?[mano,te,cap]:[mano,te];
-  if(PU)Object.assign(vi,{os:'D',od:'D',b:'D'});   // guarda il film
+  const PU=ZPU_P[v],G=PU?zpuCrea(PU.d,{sys:'s',x:300,h:760,z:5,vivo:1}):F('film'+v,{sys:'s',x:300,h:760,z:5,vivo:1}),mano=PU?Object.assign({u:.86,v:.36,r:.21,a:0,pu:.86,pv:.74},PU.md):{u:.76,v:.42,r:.2,a:0,pu:.85,pv:.66},te=PU?Object.assign({a:0},PU.td):{u:.5,v:.2,r:.36,a:0,pu:.5,pv:.44},vi=G.vi,cap=Object.assign({u:.2,v:.42,r:.26,dx:0},PU&&PU.cap),ms={x:0,v:0};G.pin=PU?[mano,te,cap]:[mano,te];
+  if(PU){Object.assign(vi,{os:'B',od:'B',b:'A'});te.a=-.03;}   // quando si apre il cuore ti sta già guardando
   const lg=F('px',{z:4.9});let lt0=0;lg.fa=t=>{const dt=Math.min(.05,t-lt0);lt0=t;if(PU){ms.v+=((te.a-ms.x)*70-ms.v*7)*dt;ms.x+=ms.v*dt;cap.dx=(ms.x-te.a)*.5;}else{const m=Math.max(0,Math.sin(t*3));mano.a=-.3*m*m;}const k=lu.l*lu.tv;G.col=q.fine?[1,.985,.95]:[.62+.36*k+.3*lu.la,.66+.32*k+.2*lu.la,.8+.2*k];};
   return {man,Z,S,G,te,att,tw,pt,lu,q,COP,QD,lam,TEL,CORPI,cadi,vest,F,r,async film(){
       if(!PU){await att(850);Z.cambia(G,'divano'+v);G.pin=[te];zTock(9,.12);tw(te,{a:-.07},300,'o');await att(820);}
-      else{// l'intermezzo sul divano, tutto in faccia e nei tempi. Guarda il film e porta un popcorn alla bocca
-        tw(mano,{a:-.3},240,'io');await att(260);tw(te,{a:.025},90,'o');await att(110);tw(mano,{a:0},280,'io');tw(te,{a:0},110,'io');await att(130);tw(te,{a:.02},90,'o');await att(110);tw(te,{a:0},120,'io');await att(190);
-        // si ferma. Prima gli occhi scivolano su di te, poi la testa, poi il mezzo sorriso
-        vi.os=vi.od='A';await att(170);zTock(9,.12);tw(te,{a:-.075},380,'o');await att(150);vi.b='A';await att(260);
-        // sguardo socchiuso, un attimo di silenzio
-        vi.os=vi.od='B';await att(560);
+      else{// l'intermezzo sul divano, tutto in faccia e nei tempi: è già lì che ti guarda, socchiusa, col popcorn in mano. Inclina piano la testa
+        tw(te,{a:-.085},620,'io');tw(mano,{a:-.05},620,'io');await att(900);
         // la risatina: testa un po' indietro, le spalle che sussultano tre volte
         Object.assign(vi,{os:'E',od:'E',b:'E'});tw(te,{a:-.02},150,'o');zNota(820,1040,.07,.03,'sine');for(let i=0;i<3;i++){tw(G,{ky:1.02-.004*i,kx:.992},75,'o');await att(80);if(i)zNota(760+i*90,980+i*90,.06,.025,'sine');tw(G,{ky:1,kx:1},95,'io');await att(100);}
         Object.assign(vi,{os:'B',od:'B',b:'A'});tw(te,{a:-.085},300,'io');await att(330);
@@ -67,7 +63,7 @@ async function zsSalotto(C,becca){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=
 ZSX.film={I:C=>{C.fgV=((C.fgN=(C.fgN||0)+1)-1)%4+1;const v=C.fgV,P=ZPU_P[v];return ['b_campo','b_sala'].concat(P?[P.c,P.bk.n,P.ab.n,P.as.n,P.nu,P.v,P.d,P.l,ZPU_E[P.c].atl,ZPU_E[P.v].atl,ZPU_E[P.d].atl]:['invita'+v,'guarda'+v,'bacio'+v,'soffio'+v,'volta'+v,'divano'+v,'film'+v,'lenz'+v],['ciabatta','chiavi','scarpa','scarpino','vestito','coppa1','coppa2','coppa3','quadro1','quadro2','quadro3','lampada','maniglia','mobile','polvere']);},async fa(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=Z,v=C.fgV,P=ZPU_P[v];S.cam0={x:500,fy:1150,vw:820};S.fuoco=.25;Z.fondoI('b_campo');
   if(!P)return zsFilmVecchio(C);
   // è già lì che ti guarda con gli occhi socchiusi, le chiavi infilate nel dito: respira, la testa inclinata, i capelli seguono in ritardo
-  const G=zpuCrea(P.c,{sys:'s',x:462,y:-34,h:905,z:5,vivo:1.2}),vi=G.vi,te=Object.assign({a:0},P.te),ca={u:.2,v:.4,r:.26,dx:0,a:0,pu:.3,pv:.2},cd={u:.78,v:.42,r:.2,dx:0};G.pin=[te,ca,cd];Object.assign(vi,{os:'B',od:'B',b:'B'});
+  const G=zpuCrea(P.c,{sys:'s',x:462,y:-34,h:905,z:5,vivo:1.2}),vi=G.vi,te=Object.assign({a:0},P.te),ca=Object.assign({u:.2,v:.4,r:.26,dx:0,a:0,pu:.3,pv:.2},P.ca),cd=Object.assign({u:.78,v:.42,r:.2,dx:0},P.cd);G.pin=[te,ca,cd];Object.assign(vi,{os:'B',od:'B',b:'B'});
   const A=zpuPezzo(G,P.bk,P.gom[0],P.gom[1]),K=zsAppeso(A,'chiavi',{su:P.bk.dito[0],sv:P.bk.dito[1],ax:.41,ay:.27,h:150,a:.4}),ex={te:0,br:0,k:1},mo={x:0,v:0,kx:0,kv:0};{const kp=K.prima;K.prima=()=>{A.prima&&A.prima();kp();};}let vivo=1,tp=0;const su=()=>vivo&&Z.S===S&&!S.fin;
   S.passo=(t,dt)=>{const a=(Math.sin(t*1.25)*.035-.05)*ex.k+ex.te;te.a=a;
     // i capelli e le chiavi sono molle: partono dopo e si assestano dopo
@@ -83,7 +79,7 @@ ZSX.film={I:C=>{C.fgV=((C.fgN=(C.fgN||0)+1)-1)%4+1;const v=C.fgV,P=ZPU_P[v];retu
   if(!s){// ci resta male (occhi aperti un attimo, poi socchiusi), abbassa il braccio. Anticipo, giro stretto su se stessa, ed è di spalle che ti guarda da sopra la spalla
     zsTesto(140);
     G.fila([[260,{os:'A',od:'A',b:'A'}],[0,{os:'B',od:'B',b:'A'}]]);tw(ex,{k:0,te:.03,br:.12},260,'io');zTock(6,.1);await att(400);
-    tw(ex,{te:-.09},150,'o');tw(G,{kx:1.04,a:-.03},150,'o');tw(ex,{br:.5},260,'i');await att(150);tw(ex,{te:.16},130,'i');tw(ca,{dx:-.07},130,'i');await tw(G,{kx:.86,a:.035,x:G.x+14},120,'i');A.vis=0;K.al=0;K.prima=null;G.metti(P.nu);Object.assign(te,P.tv);const cv={u:.2,v:.45,r:.3,dx:.09};G.pin=[te,cv];G.fila([[0,{os:'A',od:'A',b:'A'}]]);
+    tw(ex,{te:-.09},150,'o');tw(G,{kx:1.04,a:-.03},150,'o');tw(ex,{br:.5},260,'i');await att(150);tw(ex,{te:.16},130,'i');tw(ca,{dx:-.07},130,'i');await tw(G,{kx:.86,a:.035,x:G.x+14},120,'i');A.vis=0;K.al=0;K.prima=null;G.metti(P.nu);Object.assign(te,P.tv);const cv=Object.assign({u:.2,v:.45,r:.3,dx:.09},P.cv);G.pin=[te,cv];G.fila([[0,{os:'A',od:'A',b:'A'}]]);
     S.passo=(t,dt)=>{const a=ex.te;te.a=a;G.y=-34-Math.abs(Math.sin((t-ex.t0)*7.5))*13*ex.br;cv.dx=ex.cv+Math.sin((t-ex.t0)*7.5)*.012*ex.br;};ex.te=-.1;ex.br=0;ex.cv=.15;ex.t0=S.t;
     // ti volta proprio le spalle e i capelli frustano; un attimo, poi gira la testa e ti guarda
     tw(G,{kx:1.02,a:-.012},260,'b');tw(ex,{te:.03},300,'b');tw(ex,{cv:-.05},300,'io');await att(330);tw(ex,{te:-.13},110,'i');tw(ex,{cv:.05},130,'i');await att(110);G.metti(P.v);ex.te=.13;zTock(5,.06);
