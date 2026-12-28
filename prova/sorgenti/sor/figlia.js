@@ -51,7 +51,7 @@ async function zsSalotto(C,becca){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=
       {const s=F('scarpa',{x:610,y:1230,h:66,ax:.5,ay:.5,z:2.7});OG.push(s);const T=.48,b=zsDuro(s,{rx:32,ry:28,vx:(730-610)/T,vy:(372-1230-1500*T*T)/T,w:13,e:.42,piani:()=>!b.dopo?[]:s.y<TOP+4&&!b.giu?[[TOP,SX[0],SX[1]]]:[[706,SX[0],SX[1]]],tocco:(f,x,y)=>{if(y<TOP+9){b.giu=1;b.vx-=60;}zTonf(.3*f);zTock(5,.12);}});CORPI.push(b);zNota(340,1000,.12,.05,'sine');att(T*1000).then(()=>{b.dopo=1;b.vx=-250;b.vy=-140;b.w=-7;lam.w+=4.4;zTock(4,.3);zTonf(.3);});}
       tw(q,{k:.42},1300);await att(420);
       // il vestito: leggero, sale appallottolato, si apre in cima, oltre lo schienale, e cade dietro il divano: da lì in giù non si vede più
-      const ve=zsStoffa(zsTinta(S.I.vestito,v===3?'#3f74c9':ZSVEST[v]),{h:270,posa:-.05,apri:.022,z:2.45,aria:3.4,g:1700,gira:-2,rig:.02,nascosto:(x,y)=>ve.dietro&&y>TOP+22});ve.chiaro=1;TEL.push(ve);zNota(200,520,.4,.05,'sine');
+      const ve=zsStoffa(zsTinta(S.I.vestito,v===3?'#1d4f9c':ZSVEST[v]),{h:270,posa:-.05,apri:.022,z:2.45,aria:3.4,g:1700,gira:-2,rig:.02,nascosto:(x,y)=>ve.dietro&&y>TOP+22});ve.chiaro=1;TEL.push(ve);zNota(200,520,.4,.05,'sine');
       ve.lancia([480,1230,240],[600,815,-50],{T:1.5,fr:3.4,peso:2600,onda:34},.7).then(()=>{for(const L of [TEL,S.L]){const i=L.indexOf(ve);if(i>=0)L.splice(i,1);}zTonf(.16);});att(ve.volo.cima*1000+40).then(()=>{ve.dietro=1;ve.z=1.6;});await att(1300);},
     async terremoto(){await tw(q,{k:1},1500,'i');cade2();await att(1150);},
     ferma(ms){return tw(q,{k:0},ms||160,'o');},
