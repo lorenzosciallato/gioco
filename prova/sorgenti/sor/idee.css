@@ -1,0 +1,7 @@
+#ui .zid h3{margin:9px 0 5px;font:600 15px/1 var(--B);color:var(--gold)}
+#ui .zidg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#ui .hx .zidg button{box-sizing:border-box;min-height:40px;padding:5px 8px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font:600 15px/1.1 var(--B);text-align:center;touch-action:pan-x}
+#ui .hx .zidg button:active{background:rgba(255,255,255,.26)}
+#ui .zidg button:nth-child(odd):last-child{grid-column:1/-1}
+#ui .zidt p+p{margin-top:9px}
+#ui .zide{padding:4px 18px}#ui .zide>div{display:grid;grid-template-columns:34% 1fr;gap:10px;padding:8px 0;font:500 16px/1.25 var(--B);color:#fff}#ui .zide>div+div{border-top:1px solid var(--line)}#ui .zide b{color:var(--gold);font-weight:700}
