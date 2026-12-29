@@ -1,6 +1,6 @@
 // ---------- IL PICCIONE IN SCENA: arriva di corsa, si stampa sullo schermo, scivola, torna su seduto sul pannello e dà la notizia ----------
 const zPcI={};function zPcCarica(){return Promise.race([Promise.all(['pic_va','pic_vb','pic_vc','pic_sp','pic_st','pic_ur','pic_so','pic_p','pic_al','pic_f'].map(n=>{let m=zPcI[n];if(!m){m=zPcI[n]=new Image();m.src='i_'+n+'.webp';}return m.decode().then(()=>1,()=>0);})).then(a=>a.every(q=>q)),new Promise(r=>setTimeout(()=>r(false),6000))]);}
-function zPiccione(){const W=stage.clientWidth,H=stage.clientHeight,d=Math.min(2,window.devicePixelRatio||1),cv=document.createElement('canvas');cv.id='zPic';cv.setAttribute('aria-hidden','true');cv.width=Math.round(W*d);cv.height=Math.round(H*d);stage.appendChild(cv);const g=cv.getContext('2d'),I=zPcI,Q=ZPIC,ss=zVo.ss;
+function zPiccione(){const W=stage.clientWidth,H=stage.clientHeight,d=Math.min(3,window.devicePixelRatio||1),cv=document.createElement('canvas');cv.id='zPic';cv.setAttribute('aria-hidden','true');cv.width=Math.round(W*d);cv.height=Math.round(H*d);stage.appendChild(cv);const g=cv.getContext('2d'),I=zPcI,Q=ZPIC,ss=zVo.ss;
   const P={W,H,via:0,f:null,pose:'',o:'A',b:'0',al:0,alv:0,alt:0,base:H,x:W/2,k:1,jy:0,jv:0,sx:1,sy:1,r:0,t:0,PI:[]};let ul=0;
   const im=(n,x,y,w,h)=>g.drawImage(I[n],x,y,w,h);
   // piume: poche, disegnate, che scendono dondolando

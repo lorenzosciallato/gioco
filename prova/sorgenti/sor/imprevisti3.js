@@ -50,7 +50,7 @@ let zsCal='';async function zsScalda(){const C=CAR;if(!C||C.sfl)return;const mx=
   if(!mx&&C.inc||mx&&(!C.mx.v||C.mx.n>11))L.push('mappa.json','t_volomx.webp','t_voloit.webp');   // il volo
   for(const n of L){try{await (await fetch(n)).blob();}catch(e){zsCal='';return;}if(zsCal!==k)return;}}
 let zsIn=0,zsMorta=false;
-async function zsFai(C,id,go){const Z=ZSCN,I_=ZSX[id].I,fn=C.fgN,dalla=!!UI.querySelector('.hx .hxr');zsIn=1;zsMorta=false;let ok=false,g=0;
+async function zsFai(C,id,go){const Z=ZSCN,I_=ZSX[id].I,fn=C.fgN,dalla=!!UI.querySelector('.hx .hxr');zsIn=1;zsMorta=false;let ok=false,g=0;if(id!=='incinta'&&zVPr){try{const v=await Promise.race([zVPr,new Promise(k=>setTimeout(k,300))]);if(v)v.fine();}catch(_){}}
   try{const L=typeof I_==='function'?I_(C):I_;await Promise.race([Promise.all(L.map(Z.carica)),new Promise((_,n)=>{g=setTimeout(()=>n(new Error('immagine lenta')),6000);})]);clearTimeout(g);   // se internet dorme si gioca senza scena
     if(dalla&&!UI.querySelector('.hx .hxr')){if(fn==null)delete C.fgN;else C.fgN=fn;zsIn=0;carSave();return;}   // nel frattempo sei andato in un'altra schermata
     ok=await Z.apri(L,{su:!ZSX[id].piena});if(ok){C.zsL=id;C.zsN=(C.zsN||0)+1;let v=performance.now();

@@ -21,12 +21,13 @@ function zsApre(el){const c=ZCALM?null:zsGioca();if(!c){el.style.clipPath='';if(
   zsMoto(c,[[0,0,0],[.1,-.085,0],[.4,m-.05,.42],[.62,m+.075,.85],[1,f,(f-m)*3.1]],u=>zsDolce(.13,.43,u),el,D);zsScritta(c,0,50,170);
   zsSfondo(c,[{scale:1,opacity:1,easing:'cubic-bezier(.4,0,.3,1)'},{scale:1.12,opacity:0,offset:.55},{scale:1.16,opacity:0}],D);
   zNota(260,620,.24,.07,'sine');zVib(12);return new Promise(ok=>setTimeout(()=>{for(const q of el.getAnimations())q.cancel();el.style.clipPath='';el.style.zIndex=1;c.c.remove();ok();},D));}
-function zsChiude(el,fine){if(ZCALM){fine();el.remove();return;}el.style.zIndex=5;requestAnimationFrame(()=>{const c=zsGioca();
-  if(!c){const v=za(el,[{opacity:1},{opacity:0}],{duration:300,fill:'both'});setTimeout(()=>{fine();el.remove();},300);return;}
+function zsChiude(el,fine){if(ZCALM){fine();el.remove();return;}el.style.zIndex=5;el.style.pointerEvents='none';const via=()=>{el.style.display='none';el.remove();fine();};   // la scena sparisce davvero prima di essere smontata: sul telefono un ritaglio a zero puo' lasciar rivedere l'ultimo fotogramma
+  requestAnimationFrame(()=>{const c=zsGioca();
+  if(!c){za(el,[{opacity:1},{opacity:0}],{duration:300,fill:'both'});el.style.opacity=0;setTimeout(via,300);return;}
   const D=1080,m=Math.log(c.or/c.r),f=Math.log(c.max*1.3/c.r);
   zsMoto(c,[[0,f,-(f-m)*3.6],[.34,m+.075,-.75],[.52,m-.03,-.5],[.82,-.05,-.35],[.91,.03,0],[1,0,0]],u=>1-zsDolce(.5,.8,u),el,D);zsScritta(c,1,D*.72,190);
   const h=zsSfondo(c,[{scale:1.12,opacity:0},{scale:1.1,opacity:0,offset:.38,easing:'cubic-bezier(.3,0,.2,1)'},{scale:1,opacity:1,offset:.86},{scale:1,opacity:1}],D);
-  zNota(560,230,.24,.06,'sine');setTimeout(()=>zTock(6,.14),D*.82);setTimeout(()=>{c.q.style.visibility='';c.c.remove();if(h)h.cancel();fine();el.remove();},D);});}
+  zNota(560,230,.24,.06,'sine');setTimeout(()=>zTock(6,.14),D*.82);el.style.clipPath=zsTagl(0,c.x,c.y);setTimeout(via,D*.812);setTimeout(()=>{c.q.style.visibility='';c.c.remove();if(h)h.cancel();},D);});}
 // i pulsanti: due cerchi come Gioca. Quello che tocchi si riempie, l'altro sparisce
 const zsLet=t=>{const w=t.split(/\s+/),m=Math.max(...w.map(x=>x.length),w.length===3&&(w[1]+w[2]).length<9?(w[1]+w[2]).length+1:0);return Math.min(w.length>2?16.5:w.length>1?(m>4?17:20):29,118/m).toFixed(1);};   // la scritta sta sempre dentro il cerchio
 const zsTasto=(id,t,si)=>'<button class="zsct '+(si?'si':'')+'" id="'+id+'" style="--g:'+zsLet(zEs()?zMxT(t):t)+'cqw"><svg viewBox="0 0 100 100"><circle class="f" cx="50" cy="50" r="47"/><circle class="a" cx="50" cy="50" r="47"/></svg><i></i><b>'+t+'</b></button>';

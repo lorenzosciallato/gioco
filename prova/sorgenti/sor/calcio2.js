@@ -30,7 +30,7 @@ async function zsCalcio(C,d){const Z=ZSCN,S=Z.S,{figura:F,tw,att,segno}=Z;await 
 let zChiIO=null;
 // il colore della maglia: se e' chiara si confonde con le mutande, allora si prende il secondo colore della squadra
 const zChiCol=n=>{const q=(ZMXK[n]||[]).slice(2,5).filter(c=>/^#/.test(c));return q.find(c=>lum(c)<.72)||q[0]||'#d22a1d';};
-function zChiappe(club){const W=stage.clientWidth,H=stage.clientHeight,d=Math.min(2.5,window.devicePixelRatio||1),I={},P_=[],col=zChiCol(club);
+function zChiappe(club){const W=stage.clientWidth,H=stage.clientHeight,d=Math.min(3,window.devicePixelRatio||1),I={},P_=[],col=zChiCol(club);
   for(const n of ['volo'])for(const k of ['d2','d1','a2','a1','c','m']){const m=new Image();m.src='i_'+n[0]+'l_'+k+'.webp';I[n+k]=m;P_.push(m.decode().catch(()=>0));}
   const tinta=m=>{const c=document.createElement('canvas');c.width=m.naturalWidth||1;c.height=m.naturalHeight||1;const g=c.getContext('2d');g.drawImage(m,0,0);g.globalCompositeOperation='multiply';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(m,0,0);return c;};
   const pronto=Promise.race([Promise.all(P_).then(()=>{for(const n of ['volo'])I[n+'m']=tinta(I[n+'m']);}),zPcPausa(3000)]);
