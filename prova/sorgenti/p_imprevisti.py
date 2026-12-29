@@ -12,7 +12,7 @@ fz('carPreMatch',("const tired=C.energy<30;if(!tired)C.rel.boss=Math.max(0,C.rel
 # giocare arretrato: quasi tutto nella propria meta' campo, una o due volte in area avversaria su calcio d'angolo
 fz('cpEntra',("C.cur={home,","C.cur={arr:C.arr&&C.arr===C.year+'.'+C.round+(C.xm?'x':'')?1:0,ang:0,home,",1))
 fz('pickType',("function pickType(){","function pickType(){if(CAR&&CAR.cur&&CAR.cur.arr&&!CAR.sfl){const q=CAR.cur;if(q.ang<2&&Math.random()<.2){q.ang++;addLine('Calcio d\\'angolo per '+HOME.name+': salgono i difensori','h');return Math.random()<.7?'E':'G';}return 'F';}",1))
-fz('carHome',("if(C.round>=C.fx.length&&","if(C.mx&&C.round>=C.fx.length){zMxFine(C);return;}if(C.round>=C.fx.length&&",1))
+fz('carHome',("function carHome(){","function carHome(){setTimeout(zsScalda,2500);",1),("if(C.round>=C.fx.length&&","if(C.mx&&C.round>=C.fx.length){zMxFine(C);return;}if(C.round>=C.fx.length&&",1))
 r("if(cup)C.xmD=0;else C.round++;","if(cup)C.xmD=0;else{C.round++;if(C.mx)C.mx.n++;}")
 r("(CAR&&UI.style.display!=='none'&&ZFN[CAR.sfl])||'';","(CAR&&UI.style.display!=='none'&&ZFN[CAR.sfl])||(CAR&&CAR.mx&&!CAR.sfl&&CAR.cur?'messico':'');")
 # la moglie, sopra la fidanzata

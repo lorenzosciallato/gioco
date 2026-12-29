@@ -50,7 +50,7 @@ ZSX.cane={I:['b_cortile','moglie','saluta','snob','trascina','contenta','seduto'
   const cat={on:1,A:()=>pt(Mo,.93,.985),t:0,n:15};const ca=F('px',{z:4});ca.fa=()=>{if(!cat.on)return;const cc=COL[ch(D.n)],a=cat.A(),b=pt(D,cc[0],cc[1]),L=Math.hypot(b[0]-a[0],b[1]-a[1]),k=S.W/S.cam.vw,n=cat.n,T=cat.t,fl=Math.max(0,1-T)*70*k,vb=T>.9?(T-.8)*5*k:0,ang=Math.atan2(b[1]-a[1],b[0]-a[0]),c=T>1.05?[1,.7,.62]:TT[0].col;let px=a[0],py=a[1];
     for(let i=1;i<=n;i++){const u=i/n,x=a[0]+(b[0]-a[0])*u-Math.sin(ang)*Math.sin(u*Math.PI*3+S.t*70)*vb,y=a[1]+(b[1]-a[1])*u+Math.sin(u*Math.PI)*fl+Math.cos(ang)*Math.sin(u*Math.PI*3+S.t*70)*vb,l=Math.hypot(x-px,y-py);segno(i%2?'maglia':'taglio',(x+px)/2,(y+py)/2,l*1.5,Math.min(l*1.35,17*k*1.35)/(T>1?1+(T-1)*1.2:1),Math.atan2(y-py,x-px),c,1);px=x;py=y;}};
   S.oy=.77;
-  const s=await zsP({k:'Imprevisto',t:'È buonissimo',x:['La moglie del mister ti chiede di tenerle il cane fino a stasera.'],b:['No','Va bene']});S.oy=.7;if(s)zsVia();
+  const s=await zsP({k:'Imprevisto',t:'È buono buono',x:['La moglie del mister ti chiede di tenerle il cane fino a stasera.'],b:['No','Va bene']});S.oy=.7;if(s)zsVia();
   // le tre pose di passaggio: gira la testa con gli occhi a fessura, si abbassa pronto, parte
   const occhiata=async d=>{posa('girata');D.fx=d;pop(.9,1.1,220);zTock(6,.12);await att(330);},pronto=async d=>{posa('pronto',[{u:.25,v:.25,r:.4,a:0,pu:.35,pv:.7}]);D.fx=d;const cu=D.pin[0],f=t=>{cu.a=Math.sin(t*34)*.09;};U.add(f);D.kx=1.18;D.ky=.8;tw(D,{kx:1.06,ky:.92},240,'o');await tw(D,{x:D.x-d*26},240,'o');U.delete(f);};
   if(!s){ // ---------- NO: lei fa la snob, lui le distrugge la borsetta e se la porta via

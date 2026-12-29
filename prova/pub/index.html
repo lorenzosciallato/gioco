@@ -4355,7 +4355,7 @@ function carNews(text,next){st='hub';
 // ================= PAGINA DEL GIOCATORE: il campo visto dall'alto, l'energia è il cerchio di centrocampo =================
 const ZST={titolare:['Titolare','#7fe08a'],panchina:['In panchina','#ffc94a'],'non convocato':['Non convocato','#ff6b5b']};
 const zECol=e=>e>=50?'#7fe08a':e>=30?'#ffc94a':'#ff6b5b';let ZE0=null,ZC0=null;
-function carHome(){if(CAR&&CAR.sfl){zLgHome();return;}st='hub';const C=zPro(zFix(CAR));if(C.live||C.cur){if(cpRipresa())return;}if(C.fine){showCareerMenu();return;}if(C.mx&&C.round>=C.fx.length){zMxFine(C);return;}if(C.round>=C.fx.length&&!C.xm&&!cpPoff(C)){carSeasonEnd();return;}
+function carHome(){setTimeout(zsScalda,2500);if(CAR&&CAR.sfl){zLgHome();return;}st='hub';const C=zPro(zFix(CAR));if(C.live||C.cur){if(cpRipresa())return;}if(C.fine){showCareerMenu();return;}if(C.mx&&C.round>=C.fx.length){zMxFine(C);return;}if(C.round>=C.fx.length&&!C.xm&&!cpPoff(C)){carSeasonEnd();return;}
   C.cat=C.cat||'Terza Categoria';C.status=carStatusCalc();PLAYER=zCogn(C);const g=carMyGame(),S_=ZST[C.status],e=Math.round(C.energy),RL=289.03;
   const gh=zGhost(),cam=ZMODE!=='pitch',e0=ZE0==null||cam?0:ZE0,c0=ZC0==null?C.stars:ZC0;ZE0=e;ZC0=C.stars;
   const act=(id,ico,lab,val)=>'<button class="hxa" id="'+id+'">'+ZL[ico]+lab+'<small>'+(val||'')+'</small></button>';
@@ -9151,7 +9151,7 @@ ZSX.cane={I:['b_cortile','moglie','saluta','snob','trascina','contenta','seduto'
   const cat={on:1,A:()=>pt(Mo,.93,.985),t:0,n:15};const ca=F('px',{z:4});ca.fa=()=>{if(!cat.on)return;const cc=COL[ch(D.n)],a=cat.A(),b=pt(D,cc[0],cc[1]),L=Math.hypot(b[0]-a[0],b[1]-a[1]),k=S.W/S.cam.vw,n=cat.n,T=cat.t,fl=Math.max(0,1-T)*70*k,vb=T>.9?(T-.8)*5*k:0,ang=Math.atan2(b[1]-a[1],b[0]-a[0]),c=T>1.05?[1,.7,.62]:TT[0].col;let px=a[0],py=a[1];
     for(let i=1;i<=n;i++){const u=i/n,x=a[0]+(b[0]-a[0])*u-Math.sin(ang)*Math.sin(u*Math.PI*3+S.t*70)*vb,y=a[1]+(b[1]-a[1])*u+Math.sin(u*Math.PI)*fl+Math.cos(ang)*Math.sin(u*Math.PI*3+S.t*70)*vb,l=Math.hypot(x-px,y-py);segno(i%2?'maglia':'taglio',(x+px)/2,(y+py)/2,l*1.5,Math.min(l*1.35,17*k*1.35)/(T>1?1+(T-1)*1.2:1),Math.atan2(y-py,x-px),c,1);px=x;py=y;}};
   S.oy=.77;
-  const s=await zsP({k:'Imprevisto',t:'È buonissimo',x:['La moglie del mister ti chiede di tenerle il cane fino a stasera.'],b:['No','Va bene']});S.oy=.7;if(s)zsVia();
+  const s=await zsP({k:'Imprevisto',t:'È buono buono',x:['La moglie del mister ti chiede di tenerle il cane fino a stasera.'],b:['No','Va bene']});S.oy=.7;if(s)zsVia();
   // le tre pose di passaggio: gira la testa con gli occhi a fessura, si abbassa pronto, parte
   const occhiata=async d=>{posa('girata');D.fx=d;pop(.9,1.1,220);zTock(6,.12);await att(330);},pronto=async d=>{posa('pronto',[{u:.25,v:.25,r:.4,a:0,pu:.35,pv:.7}]);D.fx=d;const cu=D.pin[0],f=t=>{cu.a=Math.sin(t*34)*.09;};U.add(f);D.kx=1.18;D.ky=.8;tw(D,{kx:1.06,ky:.92},240,'o');await tw(D,{x:D.x-d*26},240,'o');U.delete(f);};
   if(!s){ // ---------- NO: lei fa la snob, lui le distrugge la borsetta e se la porta via
@@ -9376,7 +9376,11 @@ async function zMxTorna(C){const M=C.mx,it=M.it,pass=Math.max(0,C.week-M.w);awai
   const c=await new Promise(ok=>{st='hub';frame(zHead('Bentornato','Al '+esc(zTitleCase(it.club))+' non ti vogliono più',null)+'<div class="zc tight">'+L.map((n,i)=>{const p=R.findIndex(r=>r.name===n)+1;return '<button class="zr" data-mx="'+i+'"><span class="zri"><canvas data-ck="'+esc(n)+'" style="width:40px;height:44px"></canvas></span><span class="zrt"><b>'+cpNm(n)+'</b><small>'+esc(C.cat)+'</small></span><span class="zrv">'+p+'º</span>'+ZI.chev+'</button>';}).join('')+'</div>');cpCrs();for(const e of UI.querySelectorAll('[data-mx]'))e.onclick=()=>ok(L[+e.dataset.mx]);});
   C.club=c;C.rel.boss=55;C.rel.team=35;C.rel.fans=35;C.cap=0;C.evK=C.year+'.'+C.round+'.0';C.status='titolare';carSave();await zsVia();Z.chiudi();carHome();}
 // ================= QUANDO SUCCEDONO =================
-function zsQuale(C){if(C.mx)return C.mx.n>=7&&!C.mx.v?'mxfilm':Math.random()<.14?'arretrato':null;if(C.inc&&C.week>=C.inc)return 'incinta';const W=C.week,L=[['cane',3],['dito',3],['arretrato',C.xm?0:3],['lombrico',hasGf(C)||C.rel.mo>0?3:0],['film',W>=8&&W-(C.filmW||-99)>24&&!(C.gfn==='fm'&&hasGf(C))?2:0],['proposta',hasGf(C)&&!(C.rel.mo>0)&&C.rel.gf>=60&&W-(C.gfw0==null?(C.gfw0=W):C.gfw0)>=8&&W-(C.prW||-99)>10?4:0],['amante',hasGf(C)&&C.rel.mo>0?4:0]].filter(q=>q[1]&&q[0]!==C.zsL);if(Math.random()>.17)return null;let r=Math.random()*L.reduce((a,q)=>a+q[1],0);for(const q of L)if((r-=q[1])<0)return q[0];return null;}
+// solo le scene approvate: le altre restano spente finché non sono rifatte
+const ZSOK=['cane','film'];
+function zsQuale(C){if(C.sfl)return null;if(C.mx)return C.mx.n>=7&&!C.mx.v?'mxfilm':Math.random()<.14?'arretrato':null;if(C.inc&&C.week>=C.inc&&ZSOK.includes('incinta'))return 'incinta';const W=C.week,L=[['cane',3],['dito',3],['arretrato',C.xm?0:3],['lombrico',hasGf(C)||C.rel.mo>0?3:0],['film',W>=8&&W-(C.filmW||-99)>24&&!(C.gfn==='fm'&&hasGf(C))?2:0],['proposta',hasGf(C)&&!(C.rel.mo>0)&&C.rel.gf>=60&&W-(C.gfw0==null?(C.gfw0=W):C.gfw0)>=8&&W-(C.prW||-99)>10?4:0],['amante',hasGf(C)&&C.rel.mo>0?4:0]].filter(q=>q[1]&&q[0]!==C.zsL&&ZSOK.includes(q[0]));if(Math.random()>.17)return null;let r=Math.random()*L.reduce((a,q)=>a+q[1],0);for(const q of L)if((r-=q[1])<0)return q[0];return null;}
+// i disegni delle prossime scene si scaricano con calma mentre sei alla home, uno alla volta, così la scena parte subito
+let zsCal='';async function zsScalda(){const C=CAR;if(!C||C.sfl||C.mx)return;const k='g'+(C.fgN||0)%4;if(zsCal===k)return;zsCal=k;for(const id of ZSOK){const I_=ZSX[id].I;for(const n of typeof I_==='function'?I_({fgN:C.fgN||0}):I_){try{await (await fetch((n[0]==='#'?n.slice(1):n.startsWith('b_')?'ib_'+n.slice(2):'i_'+n)+'.webp')).blob();}catch(e){zsCal='';return;}if(zsCal!==k)return;}}}
 async function zsFai(C,id,go){const Z=ZSCN;C.zsL=id;C.zsN=(C.zsN||0)+1;let ok=false;try{const I_=ZSX[id].I;ok=await Z.apri(typeof I_==='function'?I_(C):I_,{su:!ZSX[id].piena});if(ok)await ZSX[id].fa(C);}catch(e){if(!/^immagine /.test(e.message)){showErr('imprevisto',e);}}   // se un disegno non si carica, niente scena e si gioca lo stesso
   if(!ok){carSave();go();return;}  if(C.zsMx){C.zsMx=0;try{await zMxVai(C);}catch(e){showErr('messico',e);}await zsVia();Z.chiudi();carSave();carHome();return;}if(C.mxR){C.mxR=0;await zMxTorna(C);return;}await zsTesto(170);Z.chiudi();carSave();carHome();}   // si torna al pulsante Gioca, da dove si era partiti
 
@@ -9641,7 +9645,7 @@ async function zsFilmVecchio(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=Z,
   S.fuoco=0;zsTesto(140);posa('bacio');tw(te,{a:-.08},260,'o');await att(620);posa('soffio');zNota(900,500,.3,.04,'sine');await att(160);const b=pt(G,.62,.32),be=C.zsR!=null?!!C.zsR:Math.random()<.45;let X=null;await zsCuore(b[0],b[1],()=>{X=null;S.pan.v=0;zsSalotto(C,be).then(x=>{X=x;});});while(!X)await att(16);
   return zsFilmDopo(C,X,be);}
 async function zsFilmDopo(C,X,be){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=Z,v=C.fgV,P=ZPU_P[v];
-  const {lu,q,COP,lam,man:man_}=X;await X.film();await X.vestiti();if(Math.random()<(C.zsI!=null?C.zsI:.4)){C.inc=C.week+12;C.incV=v;}
+  const {lu,q,COP,lam,man:man_}=X;await X.film();await X.vestiti();if(ZSOK.includes('incinta')&&Math.random()<(C.zsI!=null?C.zsI:.4)){C.inc=C.week+12;C.incV=v;}
   if(!be){await X.terremoto();await X.ferma(180);await att(520);await X.ultima();
     // il finale buono: silenzio sulla stanza a soqquadro, poi la lampada si spegne con un clic. La camera fa un movimento solo, in verticale, insieme al pannello che sale
     await att(380);zTock(12,.28);zVib(10);await tw(lu,{la:0},110,'o');await att(700);

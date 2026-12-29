@@ -113,7 +113,7 @@ async function zsFilmVecchio(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=Z,
   S.fuoco=0;zsTesto(140);posa('bacio');tw(te,{a:-.08},260,'o');await att(620);posa('soffio');zNota(900,500,.3,.04,'sine');await att(160);const b=pt(G,.62,.32),be=C.zsR!=null?!!C.zsR:Math.random()<.45;let X=null;await zsCuore(b[0],b[1],()=>{X=null;S.pan.v=0;zsSalotto(C,be).then(x=>{X=x;});});while(!X)await att(16);
   return zsFilmDopo(C,X,be);}
 async function zsFilmDopo(C,X,be){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=Z,v=C.fgV,P=ZPU_P[v];
-  const {lu,q,COP,lam,man:man_}=X;await X.film();await X.vestiti();if(Math.random()<(C.zsI!=null?C.zsI:.4)){C.inc=C.week+12;C.incV=v;}
+  const {lu,q,COP,lam,man:man_}=X;await X.film();await X.vestiti();if(ZSOK.includes('incinta')&&Math.random()<(C.zsI!=null?C.zsI:.4)){C.inc=C.week+12;C.incV=v;}
   if(!be){await X.terremoto();await X.ferma(180);await att(520);await X.ultima();
     // il finale buono: silenzio sulla stanza a soqquadro, poi la lampada si spegne con un clic. La camera fa un movimento solo, in verticale, insieme al pannello che sale
     await att(380);zTock(12,.28);zVib(10);await tw(lu,{la:0},110,'o');await att(700);
