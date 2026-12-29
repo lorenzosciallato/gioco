@@ -1,0 +1,10 @@
+// IL PICCIONE VIAGGIATORE — solo dati (scritto da imp/z/pic.py + in fondo a questo commento; non toccare a mano)
+// Pose intere (i_<n>.webp, trasparenti, tutte alla stessa scala): va/vb/vc = volo di tre quarti verso di noi con ali su / a meta' / giu' (STESSO riquadro e corpo
+// identico al pixel: si alternano senza spostarle; volo.corpo = centro del corpo in frazioni del riquadro), sp = spiaccicato sul vetro, st = seduto stordito,
+// ur = "ha mentito!", so = contento col sombrerino.
+// p = in piedi A PEZZI: corpo senza ala vicina, senza occhio e senza becco; al = ala separata, perno (pu,pv) sulla spalla, da appendere al corpo in p.spalla
+// (frazioni di larghezza/altezza del corpo), SOPRA il corpo; ruotarla sul perno: 0 = aperta come nel foglio; angolo in senso orario (+) la alza, antiorario (-) la abbassa. Regge bene tra -0.5 e +0.6.
+// E.pic_p = atlante della faccia nello stesso formato di ZPU_E (r = riquadro in px dentro i_pic_p, s = angolo in alto a sinistra della cella dentro i_pic_f),
+// ma l'atlante HA L'ALFA (il becco esce dalla sagoma): le celle vanno disegnate sopra il corpo cosi' come sono. o = occhio: A aperto, M a meta', C chiuso,
+// S spalancato, K occhiolino. b = becco: 0 chiuso, 1 aperto poco, 2 spalancato.
+const ZPIC={"scala":"tutte le pose sono alla stessa scala (px): per tenerle in proporzione disegnarle con altezza proporzionale a h","va":{"n":"pic_va","w":848,"h":727},"vb":{"n":"pic_vb","w":848,"h":727},"vc":{"n":"pic_vc","w":848,"h":727},"volo":{"corpo":[0.5121,0.7052]},"sp":{"n":"pic_sp","w":783,"h":721},"st":{"n":"pic_st","w":519,"h":547},"ur":{"n":"pic_ur","w":862,"h":840},"so":{"n":"pic_so","w":676,"h":881},"p":{"n":"pic_p","w":671,"h":889,"spalla":[0.5799,0.3869],"al":{"n":"pic_al","w":445,"h":399,"pu":0.9025,"pv":0.5358}},"E":{"pic_p":{"atl":"pic_f","w":802,"h":134,"alfa":1,"z":{"o":{"s":{"A":[0,0],"M":[89,0],"C":[178,0],"S":[267,0],"K":[356,0]},"r":[402,79,489,162]},"b":{"s":{"0":[445,0],"1":[564,0],"2":[683,0]},"r":[488,93,605,227]}}}}};

@@ -71,4 +71,4 @@ const ZSCN=(()=>{let S=null;let ZDPR=2,ZLEN=0;const IM={},IDENT=x=>x,E={io:u=>u<
     if(subito||ZCALM&&(subito=1)){fermo();za(e,[{opacity:1},{opacity:0}],{duration:300,fill:'both'});setTimeout(()=>{e.remove();via();},ZCALM?0:320);}else{s.chi=1;zsChiude(e,via);}}   // mentre si chiude la scena continua a vivere
   const fondoI=(n,z)=>{const s=figura(n,{x:500,y:1250,h:1250,z:z||0});s.fa=()=>{const a=mP(0,0),b=mP(1000,1250);quad(s.im,[a,[b[0],a[1]],[a[0],b[1]],b],s.col||[1,1,1],s.al);};return s;};
   const buio=(a,ms)=>tw(S,{nero:a},ms||320,'l');
-  return {tex:im=>tex(S.G,im),quadUV,apri,chiudi,figura,cambia,tw,att,spargi,scossa,segno,quad,pt,mP,sP,fondoI,buio,carica,hex,get S(){return S;},set lento(v){ZLEN=v;}};})();
+  return {tex:im=>tex(S.G,im),quadUV,apri,chiudi,figura,cambia,tw,att,spargi,scossa,segno,quad,pt,mP,sP,fondoI,buio,carica,hex,get S(){return S;},set lento(v){ZLEN=v;},get dpr(){return ZDPR;}};})();

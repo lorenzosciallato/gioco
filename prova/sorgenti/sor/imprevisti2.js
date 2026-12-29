@@ -155,7 +155,7 @@ ZSX.arretrato={I:['b_spogliatoio','indica','urla','bravo','freddo'],async fa(C){
   Z.cambia(G,'bravo',{h:800});G.pin=[{u:.3,v:.6,r:.25,k:1.1}];{const p=pt(G,.3,.5);Z.spargi('stella',9,{x:p[0],y:p[1],v:300,s:28,d:.8,c:'#e0a526',g:0});}zTin(7,.02);await att(800);return zsE(C,'«Bravo, che carattere»',[zsK(C,'boss',10),zsK(C,'team',8)],{k:'Il mister'});}};
 // ---------- la figlia del mister ----------
 // entra piano, da diva: passo di fianco, testa inclinata, le chiavi di casa che dondolano sul dito, uno sguardo lungo
-const ZQDITA={1:[.95,.3],2:[.93,.32],3:[.93,.34],4:[.93,.32],mx:[.93,.3]},ZSVEST={1:'#1f8f8c',2:'#e0a526',3:'#1a3a6b',4:'#d55d38',mx:'#1f8f8c'};
+const ZQDITA={1:[.95,.3],2:[.93,.32],3:[.93,.34],4:[.93,.32],mx:[.93,.3]},ZSVEST={1:'#1f8f8c',2:'#e0a526',3:'#1a3a6b',4:'#d55d38',mx:'#1f8f8c',5:'#f0e6cf'};
 async function zsInvita(v){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt}=Z,n='invita'+v,ft=ZQDITA[v];
   const G=F(n,{sys:"s",x:1480,h:905,z:5,vivo:1.1}),te={u:.5,v:.2,r:.36,a:0,pu:.5,pv:.44},sp={u:.2,v:.62,r:.34,dx:0,dy:0},bi={u:.9,v:.36,r:.24,a:0,pu:.82,pv:.62};G.pin=[te,sp,bi];
   const K=zsAppeso(G,'chiavi',{su:ft[0],sv:ft[1],ax:.39,ay:.1,h:190,a:0}),o={pa:1,dn:.9,ti:0};G.zo=o;const prec=S.passo;
@@ -228,11 +228,7 @@ async function zsVolo(ritorno){const Z=ZSCN;await Z.apri(['aereo','#t_voloit','#
   const rom=setInterval(()=>{if(Z.S===S)zNota(92,88,.42,.05,'sawtooth');else clearInterval(rom);},380);Z.buio(0,400);await tw(A,{x:500},900,'o');tw(S,{aa:0},900);await tw(q,{v:ritorno?0:1},ritorno?3300:4600);tw(S,{ay:ritorno?900:820,aa:-.09},900);await tw(A,{x:ritorno?1300:-350},1000,'i');clearInterval(rom);}
 // la gente a bordo campo si muove, i festoni ondeggiano, il banchetto fuma
 function zMxPosto(S){const Z=ZSCN;S.cam0={x:500,fy:1130,vw:880};const b=Z.fondoI('b_messico');b.fa=null;Object.assign(b,{ax:.5,ay:1,x:500,y:1250,h:1250});const P=[];for(let i=0;i<9;i++)P.push({u:.035+i*.088,v:.635,r:.06,dy:0,f:i*1.7});const fe=[{u:.14,v:.37,r:.16,dy:0,a:0},{u:.38,v:.37,r:.16,dy:0,a:0},{u:.62,v:.37,r:.16,dy:0,a:0},{u:.86,v:.37,r:.16,dy:0,a:0}];b.pin=P.concat(fe);let k=0;S.passo=(t,dt)=>{for(const p of P)p.dy=-Math.max(0,Math.sin(t*4+p.f))*.006;fe.forEach((p,i)=>{p.dy=Math.sin(t*1.7+i*1.3)*.004;p.a=Math.sin(t*1.3+i)*.012;});k+=dt;if(k>.16){k=0;const z=Z.mP(890,700);Z.spargi('tondo',1,{x:z[0],y:z[1],v:20,s:10,d:1.6,c:'#f7f3e3',g:-30,a:-1.4,da:.3,al:.55,cr:2.2});}};}
-ZSX.mxfilm={I:['b_salottomx','invitamx','figliamx','chocmx','mistermx','b_messico'].concat(ZSSALA),async fa(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att}=Z;zMxPosto(S);const G=await zsInvita('mx');C.mx.v=1;
-  await zsP({k:'La hija del míster',t:'¿Una película en mi casa?',x:['Esta noche. Sus papás no están.'],b:['Voy']});await zsVia();zsBacio(G);await att(950);G.zo.pa=.8;await tw(G,{x:1500},900,'i');await Z.buio(1,350);await zsSala(C,1,true);
-  const s=await zsP({k:'El míster',t:'Otra vez',x:['Te cachó. ¿Qué haces?'],b:['Regreso a Italia','Me quedo']});
-  if(s)return zsE(C,'Te quedas',[zsK(C,'boss',-Math.min(22,Math.max(0,Math.round(C.rel.boss)-28)))]);
-  await zsVia();await Z.buio(1,300);C.mxR=1;}};
+ZSX.mxfilm={I:C=>{C.fgV=5;const P=ZPU_P[5];return ['b_campomx','b_salamx',P.c,P.bk.n,P.ab.n,P.as.n,P.nu,P.v,P.d,P.l,ZPU_E[P.c].atl,ZPU_E[P.v].atl,ZPU_E[P.d].atl,'mistermx','vestito5','b_casamx','cal_a','cal_b','cal_c','cal_d','chiappe','chiamaglia','chiavi','scarpa','scarpino','coppa1','coppa2','coppa3','quadro1','quadro2','quadro3','lampada','maniglia','mobile','polvere'];},async fa(C){const I=ZSCN.S.I;zMxPronte([C.club]);I.b_campo=I.b_campomx;I.b_sala=I.b_salamx;I.ciabatta=I.mistermx;if(C.mx)C.mx.v=1;const r=C.zsR;C.zsR=1;try{return await ZSX.film.fa(C);}finally{if(r==null)delete C.zsR;else C.zsR=r;}}};
 // ---------- la proposta ----------
 const ZSLAMP=[[200,175],[360,162],[495,131],[645,137],[780,119],[910,81]];
 function zsTratt(Z,S){const ta=Z.figura('#tavolo',{z:3});ta.fa=()=>{const a=Z.mP(0,0),b=Z.mP(1000,1250);Z.quad(ta.im,[a,[b[0],a[1]],[a[0],b[1]],b],[1,1,1],1);};const o={fe:1};
