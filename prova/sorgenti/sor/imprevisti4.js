@@ -40,7 +40,7 @@ function zsFoglio(o){const S=ZSCN.S,z=parseFloat(UI.style.zoom)||1,giu=!!S&&S.pa
   const B=[...p.querySelectorAll('.zsct')];if(!gia)B.forEach((b,i)=>e(b,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'none'}],{delay:d+80+i*90,duration:480,easing:ESP}));if(!gia&&!ZCALM){for(const b of B)b.disabled=true;setTimeout(()=>{for(const b of B)if(!b.classList.contains('ok'))b.disabled=false;},d+200);}   // finché non si vedono non si possono premere
   return {p,B,d};}
 function zsScegli(B){return new Promise(ok=>B.forEach((b,i)=>{b.onclick=()=>{for(const q of B)q.disabled=true;zVib(14);zTock(8,.2);b.classList.add('ok');for(const q of B)if(q!==b)za(q,[{transform:'none',opacity:1},{transform:'scale(.3)',opacity:0}],{duration:210,easing:'cubic-bezier(.5,-.3,.7,.4)',fill:'both'});za(b,[{transform:'none'},{transform:'scale(.9)',offset:.3},{transform:'scale(1.07)',offset:.75},{transform:'none'}],{duration:330});setTimeout(()=>ok(i),ZCALM?0:330);};}));}
-const zsPronto=async()=>{const S=ZSCN.S;if(S&&S.iris)await S.iris;if(S&&S.pan.v>=.02&&S.pan.v<1)await zsSu();};
+const zsPronto=async()=>{if(zsMorta)await new Promise(()=>{});const S=ZSCN.S;if(S&&S.iris)await S.iris;if(S&&S.pan.v>=.02&&S.pan.v<1)await zsSu();};
 async function zsP(o){await zsPronto();return zsScegli(zsFoglio(o).B);}
 function zsTesto(ms){const p=UI.querySelector('.zvp');if(!p)return Promise.resolve();zsFoglio.t='';for(const x of p.querySelectorAll('.zem,.zh,.zfr,.zp1,.zc,.zcir'))za(x,[{opacity:1},{opacity:0}],{duration:ms||150,fill:'both'});return new Promise(k=>setTimeout(()=>{if(p.isConnected)UI.replaceChildren();k();},ZCALM?0:ms||150));}
 // il pannello se ne va e la scena si prende tutto lo schermo
@@ -48,4 +48,4 @@ async function zsVia(){const S=ZSCN.S;await zsTesto(150);if(S&&S.pan.v>0)await Z
 const zsRiga=C=>([k,d])=>{const e=k==='nrg',v=Math.round(e?C.energy:k==='pot'?C.sk.power:C.rel[k]||0);return zRow({label:e?'Energia':k==='pot'?'Potenza':k==='sk'?'Abilità':esc(rln(C,k)),value:d?(d>0?'+':'−')+Math.abs(d)+(k==='sk'||k==='pot'?'':'%'):'intatta',valCol:d?(d>0?'var(--green)':'var(--red)'):'',bar:k==='sk'?null:v,barCol:e?zEnergyCol(v):v>=50?'var(--green)':v>=25?'var(--gold)':'var(--red)'});};
 async function zsE(C,t,R,o){o=o||{};await zsPronto();carSave();await zsScegli(zsFoglio({t,k:o.k,f:o.f,ferma:o.fatta,dopo:o.dopo,x:o.x?[o.x]:[],R:R.map(zsRiga(C)),b:['Continua']}).B);}
 // una frase detta da qualcuno: il pannello è fermo, si legge con calma
-async function zsDice(chi,t,ms){await zsTesto(130);await zsSu();const r=zsFoglio({k:chi,f:t});await ZSCN.att(r.d+(ms||500+t.length*42));}
+async function zsDice(chi,t,ms){if(zsMorta)await new Promise(()=>{});await zsTesto(130);await zsSu();const r=zsFoglio({k:chi,f:t});await ZSCN.att(r.d+(ms||500+t.length*42));}

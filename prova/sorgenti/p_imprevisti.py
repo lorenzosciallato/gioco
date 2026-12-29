@@ -4,7 +4,7 @@ _t='\n'.join(q for q in _t.split('\n') if not q.startswith(('function zsP(','fun
 _t+=''.join(open('sor/%s.js'%n,encoding='utf8').read()+'\n' for n in ('imprevisti4','tessuto','viso','figlia'))
 r(_c,_t+_c)
 i_=b.index('#ui .hxnv{flex:none');b=b[:i_]+open('sor/imprevisti.css',encoding='utf8').read()+b[i_:]
-fz('cpPrima',("C.evK=k;","C.evK=k;{const z_=zsQuale(C);if(z_){carSave();zsFai(C,z_,go);return;}}",1))
+fz('cpPrima',("function cpPrima(C,go){","function cpPrima(C,go){if(zsIn)return;",1),("C.evK=k;","C.evK=k;{const z_=zsQuale(C);if(z_){carSave();zsFai(C,z_,go);return;}}",1))
 fz('carStatusCalc',("if(e<30||b<10)","if(CAR.outM&&CAR.outM===CAR.year+'.'+CAR.round+(CAR.xm?'x':''))return 'non convocato';if(e<30||b<10)",1))
 fz('carPreMatch',("const tired=C.energy<30;if(!tired)C.rel.boss=Math.max(0,C.rel.boss-3);","const tired=C.energy<30,det=!tired&&!!C.outM;C.outM=0;if(!tired&&!det)C.rel.boss=Math.max(0,C.rel.boss-3);",1),
  ("'Energia sotto il 30%: guardi la partita dalla tribuna.'","'Energia sotto il 30%: guardi la partita dalla tribuna.':det?'Il mister te l\\'aveva detto: guardi la partita dalla tribuna.'",1),
