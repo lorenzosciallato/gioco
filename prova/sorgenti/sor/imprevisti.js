@@ -1,6 +1,6 @@
 // ================= SCENE DEGLI IMPREVISTI: disegni che si muovono davvero, su un foglio solo =================
 const ZSCN=(()=>{let S=null;let ZDPR=3,ZLEN=0,ZGIU=0,ZMEM=1,ZVIA=[];const IM={},IDENT=x=>x,E={io:u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,o:u=>1-Math.pow(1-u,3),i:u=>u*u*u,l:IDENT,b:u=>{const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2);}};
-  const carica=n=>IM[n]||(IM[n]=new Promise((ok,ko)=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>{delete IM[n];ko(new Error('immagine '+n));};i.src=(n[0]==='#'?n.slice(1):n.startsWith('b_')?'ib_'+n.slice(2):'i_'+n)+'.webp';}));
+  const carica=n=>IM[n]||(IM[n]=new Promise((ok,ko)=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>{delete IM[n];ko(new Error('immagine '+n));};i.src=n[0]==='@'?ZIC[n.slice(1)]:(n[0]==='#'?n.slice(1):n.startsWith('b_')?'ib_'+n.slice(2):'i_'+n)+'.webp';}));
   // disegnini fatti sul momento: bagliore, tondo, cuore, maglia di catena, popcorn, nuvola
   const FAT={bagliore:g=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.35,'rgba(255,255,255,.45)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,128,128);},
     tondo:g=>{g.beginPath();g.arc(64,64,62,0,7);g.fill();},px:g=>g.fillRect(0,0,128,128),

@@ -26,7 +26,7 @@ ZSX.incinta={I:C=>{const v=ZPU_IN.P[C.incV]?C.incV:1,P=ZPU_IN.P[v];return ['b_ca
   (async()=>{await att(620);if(!su())return;zNota(420,760,.16,.04,'sine');tw(ex,{te:.03},260,'io');await tw(ex,{fo:.12},430,'o');tw(ex,{fo:0},260,'io');zTock(8,.08);tw(ex,{te:-.02},420,'io');
     while(su()){await att(1500);if(!su())break;G.fila([[420,{os:'A',od:'A',b:'A'}],[0,{os:'B',od:'B',b:'B'}]]);await att(2300);if(!su())break;await batti();await att(1100);if(!su())break;await batti();}})();
   await zsPronto();const f=zsFoglio({k:'La figlia del mister',t:'È incinta',x:['Il padre sei tu.'],b:['Vai in Messico','Rimani']});f.B[0].classList.add('zmx');f.B[0].insertAdjacentHTML('afterbegin',ZMXB);const s=await zsScegli(f.B);vivo=0;S.fuoco=0;
-  if(s){tw(ex,{te:.06},380,'io');await att(160);G.fila([[70,{os:'B',od:'B',b:'B'}],[520,{os:'C',od:'B',b:'B'}],[0,{os:'B',od:'B',b:'B'}]]);await att(620);tw(ex,{te:0},420,'io');C.gfn='fm';C.rel.gf=Math.max(60,C.rel.gf||0);C.gfw0=C.week;return zsE(C,'Rimani con lei',[zsK(C,'boss',20),zsK(C,'team',10),zsK(C,'fans',10)],{x:'Adesso è la tua fidanzata.'});}
+  if(s){tw(ex,{te:.06},380,'io');await att(160);G.fila([[70,{os:'B',od:'B',b:'B'}],[520,{os:'C',od:'B',b:'B'}],[0,{os:'B',od:'B',b:'B'}]]);await att(620);tw(ex,{te:0},420,'io');const mg=C.rel.mo>0?[zsK(C,'mo',-C.rel.mo)]:[];if(mg.length)C.dv=1;if(C.gfn!=='fm')C.rel.gf=0;C.gfn='fm';C.rel.gf=Math.max(60,C.rel.gf||0);C.gfw0=C.week;return zsE(C,'Rimani con lei',[...mg,zsK(C,'boss',20),zsK(C,'team',10),zsK(C,'fans',10)],{x:'Adesso è la tua fidanzata.'});}
   // ---------- via: il decollo dal campetto ----------
   zsQui=true;await zsVia();const vo=await VO;if(!vo){await Z.buio(1,300);return zMxArrivo(C,null);}
   const {W,H}=vo;stage.appendChild(vo.cv);const u=W/390;
