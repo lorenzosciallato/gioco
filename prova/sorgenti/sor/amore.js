@@ -49,7 +49,7 @@ ZSX.amante={I:C=>{const n=zsFidN(C),m=((C.moV||1)-1)%4+1;return ['b_trattoria','
   const R=ZFID[M],W=zpuCrea('fid'+M,{sys:'s',x:800,y:-900,h:780,z:1.2,fx:-1,col:ZCNOTTE}),wt=Object.assign({a:0},R.te),wy={k:0,a:0};W.pin=[wt];Object.assign(W.vi,{os:'A',od:'A',b:'P'});W.fx=-1;const cima=()=>zsInv(S,...Z.mP(500,779))[1];
   S.passo=(t,dt)=>{q.passo(t);V.passo(t,dt);W.y=cima()-780*(1.03-.56*wy.k);wt.a=wy.a+Math.sin(t*1.6)*.015;};Z.buio(0);if(S.iris)await S.iris;await zsPronto();zcCuori(Z,S,pt(G,.5,0),5,70);await att(1250);
   zTonf(.5);zVib([40,30,70]);await tw(wy,{k:1},300,'b');Z.scossa(7,.35);sfx('oh');await att(420);for(const a of [.07,-.05,.05,0]){await tw(wy,{a},110,'io');}q.sta=0;G.vi.os='C';await att(100);G.vi.os='A';await att(420);await zcOffesa(Z,S,q,V);
-  const g=C.rel.gf,m=Math.max(0,C.rel.mo-15);const L=[zsK(C,'mo',-m),zsK(C,'gf',-g)];C.gfw=C.week+10;await zsE(C,pick(['Che marpione! Adesso rimani con un pugno di mosche','Volevi tenere due piedi in una scarpa, vero?']),L,{k:'Sgamato!',x:'La moglie comincia a pensare al divorzio e la fidanzata ti lascia.'});}};
+  const g=C.rel.gf,m=Math.max(0,C.rel.mo-15);const L=[zsK(C,'mo',-m),zsK(C,'gf',-g)];C.gfw=C.week+10;await zsE(C,'Che marpione! Tua moglie ti ha beccato',L);}};
 // ---------- il divorzio: tutto a meta' ----------
 // le cose che hai, dalla piu' cara: una si' e una no se le porta via lei
 const zcRoba=C=>Object.keys(C.own||{}).filter(k=>zItem(k)).sort((a,b)=>zItem(b)[2]-zItem(a)[2]);
@@ -68,3 +68,24 @@ function zsAmore(C){if(C.sfl||C.mx)return null;if(C.dv)return 'divorzio';const W
   if(sp&&f&&W-(C.gfw0||0)>3&&Math.min(C.rel.mo,C.rel.gf)<40&&r<.35)return 'amante';
   if(f&&!sp&&C.gfn!=='fm'&&zAmGrande(C)){if(C.gfw0==null)C.gfw0=W;if(W-C.gfw0>=30&&(!C.prW||W-C.prW>=15)&&C.rel.gf>=40&&r<.25)return 'proposta';}
   if(!f&&zAmPronto(C)&&W>=(C.gfw||0)&&r<(sp?.08:.12))return 'nota';return null;}
+// ---------- i compagni che ti prendono in giro: non compri mai niente ----------
+// la maglia si colora sul momento con i colori della squadra dove giochi: base + maglia + bordi, sommati
+function zcVesti(Z,S,n,K){const A=S.I[n],W=A.naturalWidth,H=A.naturalHeight,c=document.createElement('canvas'),d=document.createElement('canvas');c.width=d.width=W;c.height=d.height=H;const g=c.getContext('2d'),q=d.getContext('2d');g.drawImage(A,0,0);g.globalCompositeOperation='lighter';
+  for(const [k,col] of [['m',K[0]],['b',K[1]]]){const M=S.I[n+k];q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);q.drawImage(M,0,0);q.globalCompositeOperation='multiply';q.fillStyle=col;q.fillRect(0,0,W,H);q.globalCompositeOperation='destination-in';q.drawImage(M,0,0);g.drawImage(d,0,0);}c.naturalWidth=W;c.naturalHeight=H;S.I[n+'v']=c;d.width=d.height=0;return n+'v';}
+// le maglie appese al muro: stesso rosso mattone, cambiato con il colore della squadra tenendo le ombre
+function zcAppese(Z,S,col){const A=S.I.b_spogliatoio,W=A.naturalWidth,H=A.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(A,0,0);const x=0,y=Math.round(H*.24),w=Math.round(W*.52),h=Math.round(H*.24),D=g.getImageData(x,y,w,h),p=D.data,t=hexToRgb(col);
+  for(let i=0;i<p.length;i+=4){const r=p[i],a=p[i+1],b=p[i+2],s=r-(a+b)/2;if(s<70||b>110)continue;const k=Math.min(1,s/135),o=Math.min(1,r/214),f=k<.97?k:1;p[i]=t[0]*o*f+247*(1-f);p[i+1]=t[1]*o*f+240*(1-f);p[i+2]=t[2]*o*f+226*(1-f);}g.putImageData(D,x,y);c.naturalWidth=W;c.naturalHeight=H;S.I.b_spogliatoio=c;}
+const zcKit=C=>{const K=kitOf(carTeam(C.club)||CAR_TEAMS[0],null),c2=cdist(K.shirt,K.shorts)<70?(lum(K.shirt)>.55?'#27507c':'#f3ead6'):K.shorts;return [zCaldo(K.shirt),zCaldo(c2)];};
+// dopo un po' di partite, se non hai comprato abbastanza cose: ogni stagione ci si aspetta di piu'
+const zPresaOra=C=>(C.apps||0)>=8&&C.week-(C.prU==null?-99:C.prU)>=12&&zStyle(C)<Math.min(45,8+8*(C.year||1));
+const ZPRESA=['Il tuo stile di vita è troppo basso!','Sei un tirchio!','Sei vestito come uno straccione!','È arrivato braccino corto!'];
+ZSX.presa={I:['b_spogliatoio','pr1','pr1m','pr1b','pr2','pr2m','pr2b','pr3','pr3m','pr3b'],async fa(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att}=Z,K=zcKit(C);S.cam0={x:700,fy:1010,vw:900};try{zcAppese(Z,S,K[0]);}catch(e){}Z.fondoI('b_spogliatoio');
+  // [disegno, x, y, altezza, da dove entra, ritmo della risata, testa, braccio che indica (verso x, y, quanto cresce)]
+  const L=[['pr2',500,-284,1074,[500,-1200],8.6,{u:.5,v:.133,r:.19,pu:.5,pv:.25},{u:.17,v:.31,r:.155},[0,-.01,.13]],['pr1',168,-486,996,[-420,-520],7.4,{u:.42,v:.12,r:.166,pu:.4,pv:.25},{u:.84,v:.398,r:.158},[.022,.004,0]],['pr3',838,-482,952,[1420,-520],9.6,{u:.48,v:.129,r:.18,pu:.56,pv:.255},{u:.14,v:.28,r:.148},[-.022,.006,0]]].map(([n,x,y,h,da,w,te,br,ve],i)=>{const G=F(zcVesti(Z,S,n,K),{sys:'s',x:da[0],y:da[1],h,z:i?6:5,al:0}),q={G,x,y,w,te:Object.assign({a:0},te),br:Object.assign({dx:0,dy:0,k:1},br),ve,b:{x:da[0],y:da[1],r:0,j:0},f:i*1.7};G.pin=[q.te,q.br];return q;});
+  S.passo=t=>{for(const q of L){const u=t*q.w+q.f,s=Math.abs(Math.sin(u)),o=.72+.28*Math.sin(t*1.1+q.f*2),r=q.b.r*o;q.G.x=q.b.x;q.G.y=q.b.y+s*15*r;q.G.ky=1+(s-.5)*.026*r;q.G.kx=1/Math.sqrt(q.G.ky);q.G.a=Math.sin(u*.5)*.012*r;q.te.a=(Math.sin(u)*.03+Math.sin(t*1.7+q.f)*.045)*r;
+    const j=q.b.j+Math.max(0,Math.sin(t*q.w*.5+q.f))*.45*q.b.r;q.br.dx=q.ve[0]*j;q.br.dy=q.ve[1]*j;q.br.k=1+q.ve[2]*j;}};
+  Z.buio(0);if(S.iris)await S.iris;await att(420);
+  const su=async(q,ms)=>{q.G.al=1;tw(q.b,{x:q.x,y:q.y},ms,'b');zTonf(.3);zVib(16);await att(ms*.55);tw(q.b,{r:1},260,'o');tw(q.b,{j:1.6},130,'o').then(()=>tw(q.b,{j:0},420,'b'));zTock(-4,.2);};
+  await su(L[0],460);await att(380);await su(L[1],420);await att(170);await su(L[2],420);tw(S.cam0,{vw:840,fy:985},1400,'io');await att(620);
+  // le frasi girano a mazzo: nessuna torna prima che siano uscite tutte
+  if(!C.prB||!C.prB.length)C.prB=ZPRESA.map((_,k)=>k).filter(k=>k!==C.prF);const i=C.prB.splice(Math.random()*C.prB.length|0,1)[0];C.prF=i;C.prU=C.week;await zsE(C,ZPRESA[i],[zsK(C,'team',-10)],{k:'I compagni',x:'Compra qualcosa al Negozio per alzare il tuo stile di vita.'});}};

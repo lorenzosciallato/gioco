@@ -1,5 +1,5 @@
 // ================= GLI IMPREVISTI, UNO PER UNO =================
-const zsK=(C,k,d)=>{C.rel[k]=Math.max(0,Math.min(100,(C.rel[k]||0)+d));return [k,d];};
+const zsK=(C,k,d)=>{C.rel[k]=Math.max(0,Math.min(100,(C.rel[k]||0)+d));if(k==='mo'&&d<0&&C.rel.mo<10)C.dv=1;return [k,d];};
 function zsP(o){return new Promise(ok=>{st='hub';ZDIR='';frame(zHead(o.t,o.k||'',null)+'<div class="zc zak zsn">'+(o.x||[]).map(t=>'<p class="zp1">'+t+'</p>').join('')+'</div>'+(o.b.length===2?'<div class="zg2">'+zBtn('zs0',o.b[0],'')+zBtn('zs1',o.b[1],'',true)+'</div>':zBtn('zs0',o.b[0],'',true)));o.b.forEach((_,i)=>zOn('zs'+i,()=>{for(const b of UI.querySelectorAll('.zsheet button'))b.disabled=true;ok(i);}));});}
 // il pannello se ne va e resta solo la scena
 function zsVia(){const p=UI.querySelector('.zsheet');if(!p)return Promise.resolve();za(p,[{transform:'none'},{transform:'translateY(105%)'}],{duration:300,easing:'cubic-bezier(.5,0,.75,.2)',fill:'both'});return new Promise(k=>setTimeout(()=>{if(p.isConnected)UI.replaceChildren();k();},ZCALM?0:290));}

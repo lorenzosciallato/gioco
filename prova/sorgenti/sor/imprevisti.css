@@ -23,3 +23,7 @@
 #ui .zsct:active i{transform:scale(.94)}
 #ui .zsct b{position:relative;width:78%;text-align:center;font:400 var(--g)/1.04 var(--T);letter-spacing:.04em;text-transform:uppercase;text-wrap:balance}
 @media(max-height:600px){#ui .zsheet.zvp{gap:3px;padding-bottom:6px}#ui .zvp .zht small{margin-bottom:6px}#ui .zsheet.zvp{padding-top:14px}#ui .zsheet.zvp .zp1{font-size:18px!important;line-height:1.35!important}#ui .zsheet.zvp .zfr{font-size:25px!important}#ui .zsct{width:100px}}
+/* la pozione: il bonus sta dentro il messaggio, piccolo e giallo, con accanto quanto dura */
+#ui .zmgb{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:600}#ui .zmgb b{font-weight:700}#ui .zmgb i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55}
+/* il giorno dopo la pozione: al posto di Gioca c'e' KO con la faccina che sta male */
+#ui .hx .hxgo.ko{background:#33473c;gap:4px;color:#ffd35a!important;transition:transform .15s}#ui .zkoy{color:#ffd35a}#ui .hx .hxgo.ko svg{width:clamp(46px,8.4vh,60px);height:auto;overflow:visible}#ui .hxgo.ko .g{animation:zkog 2.6s ease-in-out infinite}@keyframes zkog{0%,45%{transform:translateY(-3px);opacity:0}55%{opacity:1}100%{transform:translateY(9px);opacity:0}}#stage.zcalm #ui .hxgo.ko .g{animation:none}
