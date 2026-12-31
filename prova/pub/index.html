@@ -4385,14 +4385,14 @@ function showModePicker(){if(CAR&&CAR.sfl)CAR=null;st='hub';const sv=chLoad(),cv
       // la frase sale da sotto, ancora sul fondo neutro
       setTimeout(()=>{zTg.style.opacity='';zTagEntra(0);},ZCALM?30:bt(9.25));
       // dal basso sale il verde del campo, con la riga di gesso, e copre tutto
-      if(CM){ZLY=zStrati(ZSCENE);ZLY.style.visibility='hidden';zst.insertBefore(ZLY,zLg);
+      if(CM){ZLY=zStrati(ZSCENE);ZLY.style.transform='scale(1.5)';[...ZLY.children].forEach((d,i)=>{d.style.transform='translateY(-'+[3,14,25,36,47,69][i]+'%)';d.style.opacity='0';setTimeout(()=>{if(d.style.opacity==='0')d.style.opacity='.004';},bt(9.3)+i*75);});zst.insertBefore(ZLY,zLg);
 }
       setTimeout(()=>{if(ZMODE!=='scene'||!N.isConnected){Ne&&Ne.remove();ZLY&&ZLY.remove();return;}
         // il logo va al suo posto e dietro si alza il paesaggio
         const D=900;zPose('hero',D);
         if(Ne){const sm=CM&&Ne.querySelector('.zsm');if(sm){sm.style.cssText='position:absolute;inset:0;pointer-events:none';zst.insertBefore(sm,zLg);const q=za(sm,[{opacity:1},{opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'});if(q)q.onfinish=()=>sm.remove();else sm.remove();}Ne.remove();}
         if(CM&&ZLY){// siamo dentro il prato: la telecamera si rialza e ogni strato scende alla sua velocita'
-          const Y=ZLY,V=[3,14,25,36,47,69];Y.style.visibility='';let fin=null;
+          const Y=ZLY,V=[3,14,25,36,47,69];for(const d of Y.children)d.style.opacity='';let fin=null;
           [...Y.children].forEach((d,i)=>{fin=za(d,[{transform:'translateY(-'+V[i]+'%)'},{transform:'none'}],{duration:1450,easing:'cubic-bezier(.42,0,.12,1)',fill:'both'});});
           za(Y,[{transform:'scale(1.5)'},{transform:'none'}],{duration:1450,easing:'cubic-bezier(.36,0,.12,1)',fill:'both'});
           fin.onfinish=()=>{Y.remove();ZLY=null;};}
@@ -8829,7 +8829,7 @@ function zSfCorso(id){if(!ZLS[id])return null;const C=zLgLeggi(id);if(!C)return 
 function zTrMeta(c,spento,f){return Promise.all([spento,ZIC[c]].map(u=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(i);i.src=u;}))).then(([a,b])=>{const k=document.createElement('canvas');k.width=k.height=230;const g=k.getContext('2d',{willReadFrequently:true});g.drawImage(b,0,0,230,230);const D=g.getImageData(0,0,230,230).data;let y0=230,y1=0;for(let y=0;y<230;y++)for(let x=0;x<230;x+=3)if(D[(y*230+x)*4+3]>90){if(y<y0)y0=y;y1=y;break;}
   const y=y1-(y1-y0)*(f<=0?0:Math.max(.08,f));g.clearRect(0,0,230,230);g.drawImage(a,0,0,230,230);g.save();g.beginPath();g.rect(0,y,230,230-y);g.clip();g.clearRect(0,y,230,230-y);g.drawImage(b,0,0,230,230);g.restore();return k.toDataURL('image/webp',.92);});}
 let ZTRB=null;
-async function zTrSpenti(){if(ZTRB)return ZTRB;const R={};await Promise.all(['coppa','coppa1','coppa2','coppa3','premio','platino'].map(k=>new Promise(ok=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=230;const g=c.getContext('2d');g.drawImage(im,0,0,230,230);g.globalCompositeOperation='saturation';g.fillStyle='#000';g.fillRect(0,0,230,230);g.globalCompositeOperation='multiply';g.fillStyle='#7c8f84';g.fillRect(0,0,230,230);g.globalCompositeOperation='destination-in';g.drawImage(im,0,0,230,230);R[k]=c.toDataURL('image/webp',.9);ok();};im.onerror=ok;im.src=ZIC[k];})));return ZTRB=R;}
+async function zTrSpenti(){if(ZTRB)return ZTRB;const R={};for(const k of ['coppa','coppa1','coppa2','coppa3','premio','platino']){if(!ZBA.aperta)await new Promise(ok=>(window.requestIdleCallback||setTimeout)(ok,{timeout:400}));await new Promise(ok=>{const im=new Image();im.src=ZIC[k];(im.decode?im.decode():new Promise(y=>{im.onload=im.onerror=y;})).catch(()=>{}).then(()=>{try{const c=document.createElement('canvas');c.width=c.height=230;const g=c.getContext('2d');g.drawImage(im,0,0,230,230);g.globalCompositeOperation='saturation';g.fillStyle='#000';g.fillRect(0,0,230,230);g.globalCompositeOperation='multiply';g.fillStyle='#7c8f84';g.fillRect(0,0,230,230);g.globalCompositeOperation='destination-in';g.drawImage(im,0,0,230,230);c.toBlob(B=>{R[k]=B?URL.createObjectURL(B):ZIC[k];ok();},'image/webp',.9);}catch(e){R[k]=ZIC[k];ok();}});});}return ZTRB=ZTRB||R;}
 // rumori fatti sul momento: vento, fischio, schianto, cigolio
 let ZRUM=null;
 function zRumore(tipo,t0,v){try{const A=SND.ctx;if(!A||A.state!=='running')return;const n=A.currentTime+(t0||0),out=SND.efx||A.destination;if(!ZRUM){ZRUM=A.createBuffer(1,A.sampleRate*2,A.sampleRate);const d=ZRUM.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
