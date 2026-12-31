@@ -4,7 +4,7 @@ fz('zStad',("zEp()?(CAR&&CAR.sfl||'')+zBn():''].join()","zEp()?(CAR&&CAR.sfl||''
 i_=b.index('#ui .hxnv{flex:none');b=b[:i_]+open('sor/messico.css',encoding='utf8').read()+b[i_:]
 # la scena finisce da sola nella plancia messicana
 r("  if(zsMorta){UI.replaceChildren();","  if(zsQui===2){zsQui=false;return;}if(zsMorta){UI.replaceChildren();")
-r("zsQui=true;await zsVia();const vo=await VO;","zsQui=true;await zsVia();const vo=await VO;")
+r("zsQui=true;await zsVia(1);const vo=await VO;","zsQui=true;await zsVia(1);const vo=await VO;")
 fz('cpPrima',("if(zsIn)return;","if(zsIn||zsQui)return;if(C.mx&&C.mx.sc){zMxScelta(C).then(carHome);return;}",1))
 # plancia: Torna in Italia al posto del contratto
 r("<section class=\"hxpg\">'+zPgCt(C)+'</section>","<section class=\"hxpg\">'+(C.mx?zPgTorna(C):zPgCt(C))+'</section>")

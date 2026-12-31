@@ -1,7 +1,8 @@
 _c="// ---------- prima della partita può succedere qualcosa ----------"
-_t=''.join(open('sor/imprevisti%s.js'%n,encoding='utf8').read()+'\n' for n in ('','2','3'))
+import sys as _sy;_sy.path.insert(0,'.');import pacchi as _pk
+_t=_pk.JS+''.join(open('sor/imprevisti%s.js'%n,encoding='utf8').read()+'\n' for n in ('','2','3'))
 _t='\n'.join(q for q in _t.split('\n') if not q.startswith(('function zsP(','function zsVia(','function zsE(','  frame(zHead(t,o.k||')))   # quelle nuove stanno in imprevisti4
-_t+=''.join(open('sor/%s.js'%n,encoding='utf8').read()+'\n' for n in ('imprevisti4','tessuto','viso','figlia','amore','nonna','minghioni','ko'))
+_t+=''.join(open('sor/%s.js'%n,encoding='utf8').read()+'\n' for n in ('imprevisti4','tessuto','viso','figlia','amore','nonna','minghioni','ko','bimbi','trasloco','sagra','radio','poker','losco'))
 r(_c,_t+_c)
 # le carte dei rapporti: tolta la versione che si ammucchiava al centro
 _i=b.index('// ---------- le coppie: scoperte, girate, ammucchiate');_j=b.index('// ---------- procuratore e preparatore: tre livelli');b=b[:_i]+open('sor/carte.js',encoding='utf8').read()+b[_j:]
@@ -51,3 +52,12 @@ fz('carApplySkills',("c=v=>Math.max(0,Math.min(100,Math.round(v)));","la=!CAR.sf
 _ko='\'<button class="hxgo ko" id="hPlay" aria-label="KO"><svg viewBox="0 0 64 60"><circle cx="32" cy="30" r="27" style="fill:#f7f3e3;stroke:none"/><path d="M13 22l12-5M51 22l-12-5" style="fill:none;stroke:#0a2442;stroke-width:4;stroke-linecap:round"/><circle cx="22" cy="30" r="3.6" style="fill:#0a2442;stroke:none"/><circle cx="42" cy="30" r="3.6" style="fill:#0a2442;stroke:none"/><path d="M21 46q11-10 22 0" style="fill:none;stroke:#0a2442;stroke-width:4;stroke-linecap:round"/><path class="g" d="M54 14c4 6 5 8 5 11a5 5 0 0 1-10 0c0-3 1-5 5-11z" style="fill:#7ba7d3;stroke:none"/></svg>KO</button>\''
 fz('carHome',("<button class=\"hxgo\" id=\"hPlay\">'+ZL.play+'Gioca</button></div>'","'+(C.mgS?"+_ko+":'<button class=\"hxgo\" id=\"hPlay\">'+ZL.play+'Gioca</button>')+'</div>'",1),("why=e<50?","why=C.mgS?'Stai male':e<50?",1))
 fz('cpPrima',("if(zsIn)return;","if(zsIn)return;if(C.mgS&&!C.sfl){zsFai(C,'ko',go);return;}",1))
+
+# questi inviti adesso sono scene animate: via dalla lista vecchia
+import re as _re
+_e0=b.index('const EVN=[');_e1=b.index('const DLM=',_e0);_ev=b[_e0:_e1]
+for _n in ('briscola','sagra','pallone','radio','mister','trasloco'):
+    _ev,_k=_re.subn(r"\n\['%s','.*"%_n,'',_ev,count=1);assert _k==1,_n
+b=b[:_e0]+_ev+b[_e1:]
+
+fz('cpPrima',('!C.xm)cpBusta(C,go)',"!C.xm)zsFai(C,'losco',go)",1))

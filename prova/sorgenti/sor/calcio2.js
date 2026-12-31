@@ -1,7 +1,7 @@
 // ---------- VI HA BECCATO: o torni in Italia, e il biglietto lo paga lui con una pedata, o resti ----------
 async function zsCalcio(C,d){const Z=ZSCN,S=Z.S,{figura:F,tw,att,segno}=Z;await zsPronto();const f=zsFoglio({k:'El míster',t:'Il mister è tornato a casa',b:['Torna in Italia','Rimani']});zMxPizza(f.B[0]);const s=await zsScegli(f.B);
   if(s)return zsE(C,'Te quedas',[zsNrg(C,-40),zsK(C,'boss',-d),zsK(C,'team',d)]);
-  zVolPronto();const io=zChiappe(C.club),EX=Promise.all([Z.carica('cal_0'),Z.carica('cal_g')]).catch(()=>null);await zsTesto(150);await Z.buio(1,170);UI.replaceChildren();S.pan.v=0;S.L.length=0;S.P.length=0;S.passo=S.sopra=null;S.sx=S.sy=0;S.fuoco=0;S.hmin=0;
+  zVolPronto();const io=zChiappe(C.club),EX=Promise.all([Z.carica('cal_0'),Z.carica('cal_g')]).catch(()=>null);await zsLetta(700);await zsTesto(150,1);await Z.buio(1,170);UI.replaceChildren();S.pan.v=0;S.L.length=0;S.P.length=0;S.passo=S.sopra=null;S.sx=S.sy=0;S.fuoco=0;S.hmin=0;
   const ex=await EX;if(ex){S.I.cal_0=ex[0];S.I.cal_g=ex[1];}
   // mister e chiappe insieme dal primo fotogramma, telecamera ferma: lui e' gia' furioso e gia' sbilanciato in avanti, l'altro non sa niente
   S.cam0={vw:572,x:590,fy:1205};Z.fondoI('b_casamx');const H_=405,X0=520,Y0=1045,A=ZCAL,G=F('cal_d',{x:X0,y:Y0,h:H_,z:3,ax:A.d.piede[0],ay:A.d.piede[1]}),w=H_*A.w/A.h,PU=[X0+(A.b.punta[0]-A.b.piede[0])*w,Y0-(A.b.piede[1]-A.b.punta[1])*H_];

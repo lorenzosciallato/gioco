@@ -92,12 +92,12 @@ ZSX.cane={I:['b_cortile','moglie','saluta','snob','trascina','contenta','seduto'
   botto(eL()+10,GY-110,80);Z.scossa(5,.25);zTonf(.4);vola('ciabatta2',{x0:eL()-40,y0:GY-200,x1:560,y1:GY-30,alt:300,giri:-2,h:66,ms:520});
   await sfreccia(eL()-M,eR()+M,260);botto(eR()-10,GY-120,90);Z.scossa(8,.3);zTonf(.55);
   // rientra da sinistra, frena, scivola, si siede con gli occhioni
-  await corri(eL()-M,430,230);posa('frena',[]);D.fx=1;D.kx=1.2;D.ky=.86;zNota(900,300,.3,.09,'sawtooth');tw(S.cam0,{x:640,fy:1190,vw:430},700,'o');await tw(D,{x:640,kx:1,ky:1},330,'o');
+  await corri(eL()-M,430,230);posa('frena',[]);D.fx=1;D.kx=1.2;D.ky=.86;zNota(900,300,.3,.09,'sawtooth');tw(S.cam0,{x:640,fy:1190,vw:500},700,'o');await tw(D,{x:640,kx:1,ky:1},330,'o');
   const o1={u:.365,v:.24,r:.08,ky:1},o2={u:.635,v:.24,r:.08,ky:1},tt={u:.5,v:.25,r:.42,a:0,pu:.5,pv:.5};posa('sdraiato',[o1,o2,tt]);D.fx=1;D.vivo=.8;pop(1.22,.76,420);zTock(9,.2);const dolce=t=>{tt.a=Math.sin(t*2.2)*.08;};U.add(dolce);
   const t0=S.t;S.sopra=()=>{const e=S.t-t0-.25;if(e<0)return;for(const [u,v] of [[.385,.222],[.655,.222]]){const p=pt(D,u,v),k=Math.max(0,Math.sin(e*3.1))*S.W*.055;segno('stella',p[0],p[1],k,k,e*1.2,'#ffffff',.95);}};zTin&&zTin(12,.05);
   await att(620);o1.ky=o2.ky=.1;await att(110);o1.ky=o2.ky=1;await att(380);
   // torna lei, contenta
-  Z.cambia(Mo,'contenta',{ax:.5});Mo.pin=[tm];tm.u=.5;tm.pu=.5;Mo.al=1;Mo.col=[.8,.82,.98];Mo.h=640;Mo.y=0;Mo.x=-400;const F_='Grazie tesoro, sapevo che potevo contare su di te.';tw(S.cam0,{x:D.x-95,fy:1195,vw:570},460,'io');tw(Mo,{x:225},520,'o');
+  Z.cambia(Mo,'contenta',{ax:.5});Mo.pin=[tm];tm.u=.5;tm.pu=.5;Mo.al=1;Mo.col=[.8,.82,.98];Mo.h=640;Mo.y=0;Mo.x=-400;const F_='Grazie tesoro, sapevo che potevo contare su di te.';tw(S.cam0,{x:D.x-95,fy:1195,vw:590},460,'io');tw(Mo,{x:225},520,'o');
   (async()=>{for(let i=0;i<6;i++){await att(1900);o1.ky=o2.ky=.1;await att(110);o1.ky=o2.ky=1;}})();
   await zsE(C,'',[zsK(C,'boss',10),zsNrg(C,-30)],{k:LEI,f:F_});}};
 // ---------- il dito gonfio ----------
