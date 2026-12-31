@@ -61,3 +61,15 @@ for _n in ('briscola','sagra','pallone','radio','mister','trasloco'):
 b=b[:_e0]+_ev+b[_e1:]
 
 fz('cpPrima',('!C.xm)cpBusta(C,go)',"!C.xm)zsFai(C,'losco',go)",1))
+# la fascia: solo dai 22 anni e coi tre rapporti dall'80% in su (contano anche appena prima della partita, che puo' abbassarli)
+r("function carFinish(int_){","// capitano: almeno 22 anni, e mister, compagni e tifosi almeno all'80%\nconst zFascia=C=>C.age>=22&&['boss','team','fans'].every(k=>Math.round(C.rel[k]||0)>=80);\nfunction carFinish(int_){")
+fz('carFinish',("nat=x&&x.c==='n';","nat=x&&x.c==='n',fas=zFascia(C);",1),("C.rel.boss>=80&&C.rel.team>=65&&C.clubA[C.club]>=8","(fas||zFascia(C))&&C.clubA[C.club]>=8",1),("C.cap&&C.rel.boss<50","C.cap&&C.rel.boss<60",1))
+r("/dribbling|intervist/i.test(OBJ[i][1])","/dribbling|intervist|prima dei 18 anni/i.test(OBJ[i][1])")
+# via gli imprevisti segnaposto (solo icona): inviti, dilemmi, sfortune. Restano le scene e le scarpe usate del vecchio compagno
+i0=b.index("if(r<.24)cpEvento(C,go);");i1=b.index("else go();}",i0);b=b[:i0]+"if(r<.025&&C.srLvl>=4&&!C.bst&&!C.xm)zsFai(C,'losco',go);else if(r<.055&&!cpBoot(C))cpExScarpe(C,go);"+b[i1:]
+for _n in ('cpEvento','cpDilemma','cpSfiga'):
+    _i=b.index('function %s('%_n);_j=b.index('\n',_i)
+    while not _re.match(r'\n(function|const|let|async|//)',b[_j:_j+10]):_j=b.index('\n',_j+1)
+    b=b[:_i]+b[_j+1:]
+for _a,_z in (('const EVN=[','const DLM='),('const DLM=','const SFG='),('const SFG=','\n')):
+    _i=b.index(_a);_j=b.index(_z,_i);b=b[:_i]+b[_j:]

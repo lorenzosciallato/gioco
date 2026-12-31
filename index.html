@@ -6478,17 +6478,7 @@ const BIC=['sc0','sc1','sc2','sc3','sc4','sc5','sc6','sc7'];
 // ---------- coppe vere ----------
 const CPN=c=>{const i=lgi(c);return i<4?'Coppa Marche':i===4?'Coppa Italia Dilettanti':i===5?'Coppa Italia Serie D':i===6?'Coppa Italia Serie C':'Coppa Italia';};
 // ---------- in settimana: ti invitano, tu scegli ----------
-const EVN=[
-['biliardino','Finale di biliardino','La squadra ti ha già iscritto. Si gioca per l\'onore.','team',8,15,1,'team',4],
-['bici','Una gomma a terra','Un ragazzo con la tua maglia ha bucato la bici. Ti fermi ad aiutarlo?','fans',10,25,0,'fans',2],
-['tifosi','Foto con i tifosi','I tifosi preparano il calendario della squadra e ti vogliono in copertina.','fans',8,15,0,'fans',4],
-['trattore','Trattore in panne','Il trattore che taglia l\'erba del campo è fermo in salita. Spingi?','boss',7,20,0,'boss',2],
-['sponsor','Taglio del nastro','Il tuo sponsor inaugura un negozio nuovo e ti vuole in prima fila.','spons',10,20,0,'spons',8,C=>C.sp.length],
-['spot','Uno spot','Devi dire «che bontà» quaranta volte davanti a una telecamera.','spons',12,25,0,'spons',8,C=>C.sp.length],
-['ragazza','Pranzo dai suoi','Dodici portate, e il padre tifa per l\'altra squadra.','gf',12,25,0,'gf',12,C=>hasGf(C)],
-['pedalo','Gita al lago','Due ore di pedalò. Pedali tu.','gf',10,25,2,'gf',9,C=>hasGf(C)]];
-const DLM=[['mister','Allenamento extra','boss','pizza','Pizza con la squadra','team','Stasera, stessa ora.'],['tifosi','Festa dei tifosi','fans','mister','Riunione tecnica','boss','Due inviti, una sera sola.'],['squadra','Difendi il compagno','team','fischietto','Dai ragione al mister','boss','In spogliatoio si litiga.'],['spot','Spot con lo sponsor','spons','squadra','Partitella con i compagni','team','Il telefono squilla mentre ti allacci le scarpe.',C=>C.sp.length],['ragazza','Cinema insieme','gf','pallone','Tiri extra al campo','boss','Il film è promesso da un mese.',C=>hasGf(C)],['ragazza','Il suo compleanno','gf','tifosi','Cena con i tifosi','fans','Sono la stessa sera.',C=>hasGf(C)],['giornale','Parli al giornale','fans','squadra','Tieni il segreto','team','Vogliono sapere cosa succede in spogliatoio.'],['diamante','Compleanno in famiglia','fans','mister','Rifinitura','boss','C\'è anche la torta.']].slice(0,7);
-const SFG=[['pedalo','Giù dal pedalò','Sei caduto dal pedalò. Era ancora legato al molo.','tech'],['pizza','Pizza piccante','Tre fette di troppo e una notte in bianco.','pace'],['biliardino','Polso gonfio','Hai perso la finale di biliardino, e anche il polso ha perso.','fk'],['trasloco','Il divano','Hai aiutato un amico a portare il divano al quarto piano.','power'],['telefono','Notte al telefono','Hai guardato video fino alle quattro.','vision']];
+
 // ---------- obiettivi: cosa devi fare, detto come si deve ----------
 const OBJ=[['Si comincia','Gioca la tua prima partita',C=>C.tot.apps>=1],['Il primo non si scorda','Segna il tuo primo gol',C=>C.tot.gol>=1],['Prego, segna tu','Servi il tuo primo assist',C=>C.tot.ass>=1],['Il pallone lo porto a casa','Segna tre gol nella stessa partita',C=>C.tot.tri>=1],['Tre inviti a nozze','Servi tre assist nella stessa partita',C=>C.as3],['Doppia cifra','Segna 10 gol in carriera',C=>C.tot.gol>=10],['Bomber','Segna 50 gol in carriera',C=>C.tot.gol>=50],['Cento di questi gol','Segna 100 gol in carriera',C=>C.tot.gol>=100],['Trecento volte sì','Segna 300 gol in carriera',C=>C.tot.gol>=300],['Generoso','Servi 25 assist in carriera',C=>C.tot.ass>=25],['Meglio un assist di un gol','Servi 100 assist in carriera',C=>C.tot.ass>=100],['La palla gira','Completa 200 passaggi in carriera',C=>C.tot.pas>=200],['Il regista','Completa 1000 passaggi in carriera',C=>C.tot.pas>=1000],['Annata buona','Segna 20 gol in una stagione',C=>C.ss.gol>=20],['Annata da raccontare','Segna 40 gol in una stagione',C=>C.ss.gol>=40],['Al servizio degli altri','Servi 20 assist in una stagione',C=>C.ss.ass>=20],['Applausi','Uomo partita per 10 volte',C=>C.tot.best>=10],['Abbonato agli applausi','Uomo partita per 50 volte',C=>C.tot.best>=50],['Che momento','Prendi 9 o più per cinque partite di fila',C=>C.form.length>=5&&C.form.every(v=>v>=9)],['Dieci e lode','Prendi 10 in pagella',C=>C.form.includes(10)],
 ['Uno di casa','Gioca 50 partite',C=>C.tot.apps>=50],['Una vita in campo','Gioca 200 partite',C=>C.tot.apps>=200],['Non smette mai','Gioca 500 partite',C=>C.tot.apps>=500],['Beniamino','Gioca 60 partite con lo stesso club',C=>Object.values(C.clubA||{}).some(v=>v>=60)],['Bandiera','Gioca 150 partite con lo stesso club',C=>Object.values(C.clubA||{}).some(v=>v>=150)],['Statua in piazza','Gioca 300 partite con lo stesso club',C=>Object.values(C.clubA||{}).some(v=>v>=300)],
@@ -6496,7 +6486,7 @@ const OBJ=[['Si comincia','Gioca la tua prima partita',C=>C.tot.apps>=1],['Il pr
 ['La fascia','Diventa capitano',C=>C.cap],['Capitan ragazzino','Diventa capitano prima dei 18 anni',C=>C.cap&&C.age<18],['Si fa sul serio','Arriva al livello 10',C=>C.srLvl>=10],['Campione','Arriva al livello 25',C=>C.srLvl>=25],['Specialista','Porta un\'abilità a 50',C=>Object.values(C.sk).some(v=>v>=50)],['Non c\'è più niente da imparare','Porta un\'abilità a 100',C=>Object.values(C.sk).some(v=>v>=100)],['Il primo ad arrivare','Supera dieci allenamenti',C=>C.trN>=10],['Scarpe nuove','Compra un paio di scarpe',C=>C.btN>=1],['Squadra alle spalle','Ingaggia procuratore e coach insieme',C=>C.ag&&C.pr],
 ['Ci mettono il nome','Firma con il primo sponsor',C=>C.sp.length>=1],['Uomo sandwich','Riempi tutti i posti degli sponsor',C=>C.sp.length>=SPN.length],['Chiavi in mano','Compra la tua prima casa',C=>ZSHOP.Case.some(x=>C.own[x[0]]!=null)],['Re del castello','Compra il castello',C=>C.own.castello!=null],['Garage pieno','Compra cinque mezzi',C=>ZSHOP.Mezzi.filter(x=>C.own[x[0]]!=null).length>=5],['Non manca niente','Possiedi quindici cose',C=>Object.keys(C.own).length>=15],['La bella vita','Porta lo stile di vita al 75%',C=>zStyle(C)>=75],['In due','Fidanzati',C=>hasGf(C)],['Amico di tutti','Mister, squadra e tifosi sopra l\'80%',C=>['boss','team','fans'].every(k=>C.rel[k]>=80)],['Il cocco del mister','Porta il rapporto col mister al 100%',C=>C.rel.boss>=100],['Uno che dice sì','Accetta dieci inviti',C=>C.evN>=10],['Bravo a parlare','Fai cinque interviste perfette',C=>C.itN>=5],['Non in vendita','Rifiuta i soldi per perdere',C=>C.bstN>=1],['Tredici','Vinci una schedina',C=>C.schN>=1],['Cavallo vincente','Vinci una corsa con un tuo cavallo',C=>C.hWin>=1],['Formica','Metti da parte 100 monete',C=>C.stars>=100],['Cassaforte','Metti da parte 5000 monete',C=>C.stars>=5000],
 ['Da casa sua','Segna da oltre 30 metri',C=>C.rec.gol>=30],['Col contagiri','Riesci in un passaggio di oltre 40 metri',C=>C.rec.pas>=40],['All\'ultimo respiro','Segna negli ultimi due minuti',C=>C.lastM],['Direttamente dalla bandierina','Segna su calcio d\'angolo senza che la tocchi nessuno',C=>C.olim],['Imprendibile','Riesci in tre dribbling nella stessa partita',C=>C.drb3]];
-for(let i=OBJ.length;i--;)if(/dribbling|intervist/i.test(OBJ[i][1]))OBJ.splice(i,1);   // obiettivi non piu' raggiungibili
+for(let i=OBJ.length;i--;)if(/dribbling|intervist|prima dei 18 anni/i.test(OBJ[i][1]))OBJ.splice(i,1);   // obiettivi non piu' raggiungibili
 function cpObj(C){if(!C||!C.tot)return;C.obj=C.obj||{};for(const [n,,f] of OBJ)if(!C.obj[n]){let ok=false;try{ok=!!f(C);}catch(e){}if(ok){C.obj[n]=C.year;C.stars+=1;(C.objN=C.objN||[]).push(n);}}}
 function cpObiettivi(){st='hub';const C=zPro(zFix(CAR)),n=OBJ.filter(o=>C.obj[o[0]]).length;frame(zHead('Obiettivi',n+' su '+OBJ.length+' · una moneta ciascuno','zBack')+'<div class="zc tight">'+OBJ.slice().sort((a,b)=>!!C.obj[b[0]]-!!C.obj[a[0]]).map(o=>'<div class="zcl2 ob'+(C.obj[o[0]]?' ok':'')+'"><b>'+o[0]+'<small>'+o[1]+'</small></b><em>'+(C.obj[o[0]]?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.500L19 7.500"/></svg>':zLock)+'</em></div>').join('')+'</div>');zOn('zBack',carRels);}
 // ---------- carriere già iniziate: si tolgono le cose che non ci sono più e si rimborsa la roba non più in vendita ----------
@@ -9089,16 +9079,8 @@ function cpTratta(C,v,fn,old){const X=[[0,0,0],[0,0,0],[1,0,0],[1,1,0],[2,1,1]],
     zOn('tA',()=>go(true));zOn('tB',()=>go(false));zOn('tF',()=>fn(X[k]));zOn('tN',old||(()=>fn(X[0])));zOn('tR',()=>{fresh();draw('');});};draw('');}
 // ---------- eventi: ti invitano, tu scegli ----------
 // [icona, titolo, testo, chi guadagna, quanto, energia, monete, chi si offende se dici no, quanto, solo se]
-function cpEvento(C,nx){const L=EVN.map((e,i)=>i).filter(i=>i!==C.evL&&(!EVN[i][9]||EVN[i][9](C))),i=pick(L),e=EVN[i];C.evL=i;const eff=(k,v)=>'<div class="zln"><span>'+esc(rln(C,k))+'</span><b style="color:var(--'+(v>0?'green':'red')+')">'+(v>0?'+':'−')+Math.abs(v)+'%</b></div>';
-  zAsk({ico:e[0],kicker:'In settimana',title:e[1],text:e[2],extra:eff(e[3],e[4])+'<div class="zln" style="margin-top:2px"><span>Energia (hai il '+Math.round(C.energy)+'%)</span><b style="color:var(--red)">−'+e[5]+'%'+(e[6]?' e '+plur(e[6],'moneta','monete'):'')+'</b></div>',yes:'Ci sto',no:'No, grazie',
-    onYes:()=>{if(C.stars<e[6]){toastUI('Non hai abbastanza monete.');return;}if(C.energy<e[5]){toastUI('Serve il '+e[5]+'% di energia, hai il '+Math.round(C.energy)+'%.');return;}C.stars-=e[6];C.energy=Math.max(0,C.energy-e[5]);C.rel[e[3]]=Math.min(100,C.rel[e[3]]+e[4]);C.evN=(C.evN||0)+1;cpObj(C);carSave();cpEsito(C,e[3],e[4],nx);},
-    onNo:()=>{C.rel[e[7]]=Math.max(0,C.rel[e[7]]-e[8]);carSave();cpEsito(C,e[7],-e[8],nx);}});}
 function cpEsito(C,k,d,nx){st='hub';const v=Math.round(C.rel[k]);frame(zHead(d>0?pick(['Bella mossa','Ne parlano tutti','Ben fatto']):pick(['Ci sono rimasti male','Occasione persa','Musi lunghi']),'',null)+'<div class="zc tight">'+zRow({label:esc(rln(C,k)),value:(d>0?'+':'−')+Math.abs(d)+'%',valCol:d>0?'var(--green)':'var(--red)',bar:v,barCol:v>=50?'var(--green)':v>=25?'var(--gold)':'var(--red)'})+zRow({label:'Energia',value:Math.round(C.energy)+'%',bar:C.energy,barCol:zEnergyCol(C.energy)})+'</div>'+zBtn('bk','Continua','',true));zOn('bk',nx);}
 // ---------- dilemmi: due strade, una sola ----------
-function cpDilemma(C,nx){const L=DLM.filter((d,i)=>i!==C.dlL&&(!d[7]||d[7](C))),d=pick(L);C.dlL=DLM.indexOf(d);st='hub';
-  frame(zHead('Dilemma',d[6],null)+'<div class="zdl">'+[0,3].map(o=>'<button data-d="'+o+'">'+zIco(d[o],96)+'<b>'+d[o+1]+'</b><small>'+esc(rln(C,d[o+2]))+' +9%</small></button>').join('<i>oppure</i>')+'</div>');
-  const B=UI.querySelectorAll('.zdl button');za(B[0],[{transform:'translateX(-110%)'},{transform:'none'}],{delay:120,duration:520,easing:ESP});za(B[1],[{transform:'translateX(110%)'},{transform:'none'}],{delay:220,duration:520,easing:ESP});
-  for(const b of B)b.onclick=()=>{const o=+b.dataset.d,a=d[o+2],z=d[(o?0:3)+2];C.rel[a]=Math.min(100,C.rel[a]+9);C.rel[z]=Math.max(0,C.rel[z]-4);C.dlN=(C.dlN||0)+1;carSave();cpEsito(C,a,9,nx);};}
 // ---------- qualcuno ti offre soldi per perdere ----------
 function cpBusta(C,nx){const v=8+C.srLvl*3;zAsk({ico:'busta',kicker:'Parcheggio, ore 23',title:'Una busta',text:'Un tizio col cappello ti offre '+v+' monete se domenica non vincete.',yes:'Prendo',no:'Vada via',onNo:()=>{C.bstN=(C.bstN||0)+1;C.rel.boss=Math.min(100,C.rel.boss+3);cpObj(C);carSave();nx();},onYes:()=>{C.bst={v,g:Math.random()<.22};carSave();nx();}});}
 function cpBustaFine(C,won,Q){const b=C.bst;if(!b)return;C.bst=null;if(b.g){for(const k of ['boss','team','fans','spons'])C.rel[k]=Math.max(3,C.rel[k]-45);C.cap=0;Q.push(['giornale','Scandalo','Era un giornalista','Il tizio col cappello scriveva per il giornale. In paese lo sanno tutti: la fiducia è a pezzi.']);}
@@ -10104,7 +10086,7 @@ ZSX.bimbi={I:['b_campo','bia0','biar','biao','biat','bia3','bia1','biac','bib0',
   await att(330);vol(b,'1');botto(b);zTin(3,.06);await att(320);
   // ridono tutti
   vol(c,'r');c.rid=1;tw(c,{sal:1},200);zNota(520,700,.12,.08,'triangle');await att(90);vol(a,'r');a.rid=1;tw(a,{sal:1},200);zNota(600,800,.12,.08,'triangle');await att(180);vol(b,'r');b.rid=1;tw(b,{sal:1},200);zNota(460,640,.12,.08,'triangle');await att(360);
-  await zsE(C,'Che giornata',[zsK(C,'fans',10),zsNrg(C,-25)],{k:'Scuola calcio'});}};
+  C.evN=(C.evN||0)+1;await zsE(C,'Che giornata',[zsK(C,'fans',10),zsNrg(C,-25)],{k:'Scuola calcio'});}};
 
 // ================= IL MISTER TRASLOCA =================
 // si': gli scatoloni gli piovono davanti uno alla volta finche' di lui restano solo gli occhi e i baffi. no: si arrabbia
@@ -10129,7 +10111,7 @@ ZSX.trasloco={I:['b_cortile','indica','bravo','urla','tr1','tr2','tr3','tr4','tr
     const L=[['tr1',135,-4,222,340],['tr2',455,-4,222,300],['tr3',735,-4,222,260],['tr4',965,-4,222,200],['tr3',95,218,222,260],['tr1',385,218,222,320],['tr2',690,218,222,290],['tr1',995,218,222,320],['tr2',215,440,246,300],['tr4',868,440,246,212],['tr3',-20,440,246,170],['tr2',1070,440,246,190],['tr5',560,686,180,520],['tr6',150,686,172,300],['tr3',905,686,180,170],['tr6',470,866,150,300],['tr1',790,866,190,330],['tr2',175,858,190,280]];
     const T=[];for(let i=0;i<L.length;i++){const [n,x,y,h,w]=L[i];T.push(cade(n,x,y,h,w,6+i*.02,i<3?300:240));await att(i<2?120:i<6?75:i<12?50:40);if(i===5)te.a=0;}
     await Promise.all(T);Z.scossa(3,.3);zVib(30);await att(260);
-    return zsE(C,'Quarantasette scatoloni',[zsK(C,'boss',10),zsNrg(C,-25)],{k:'Il mister'});}
+    C.evN=(C.evN||0)+1;return zsE(C,'Quarantasette scatoloni',[zsK(C,'boss',10),zsNrg(C,-25)],{k:'Il mister'});}
   // ---------- NO: si arrabbia, e basta
   no=1;for(const d of due)tw(d,{x:d.x+760},260,'i');Z.cambia(G,'urla',{ax:.5,h:760});G.x=480;G.vivo=0;const bo={u:.57,v:.43,r:.16,k:1},p1={u:.2,v:.2,r:.28,a:0,pu:.2,pv:.5},p2={u:.87,v:.2,r:.28,a:0,pu:.85,pv:.5},ir={v:1};G.pin=[bo,p1,p2];zVib([60,30,60]);sfx('oh');
   S.passo=t=>{bo.k=1+(.04+.12*Math.sin(t*24))*ir.v;p1.a=Math.sin(t*27)*.1*ir.v;p2.a=-Math.sin(t*25)*.1*ir.v;G.a=Math.sin(t*61)*.006*ir.v;};await att(1050);tw(ir,{v:.12},350);await att(120);
@@ -10146,7 +10128,7 @@ ZSX.sagra={I:['b_sagra','sg1','sg4','sg5'],async fa(C){const Z=ZSCN,S=Z.S,{figur
   Z.buio(0);if(S.iris)await S.iris;tw(o,{y:0},480,'b');zTock(2,.1);
   const s=await zsP({k:'La squadra',t:'Alla sagra '+zsSagra(C),x:['La squadra ti tiene il posto.'],b:['No','Sì']});
   if(s){for(let i=0;i<2;i++){await tw(o,{ky:.95,kx:1.025},100,'o');tw(o,{ky:1.02,kx:.99,a:i?-.05:.05},140,'o');zNota(420+i*110,560+i*110,.16,.08,'triangle');await tw(o,{j:75},190,'o');await tw(o,{j:0},170,'i');zTonf(.3);zVib(14);}tw(o,{ky:1,kx:1,a:0,b:1.2},240,'b');await att(150);
-    C.money=Math.max(0,C.money-2);return zsE(C,'Che mangiata',[zsK(C,'team',8),zsNrg(C,-20),zRow({label:'Monete',value:'−2',valCol:'var(--red)'})],{k:'La squadra'});}
+    C.money=Math.max(0,C.money-2);C.evN=(C.evN||0)+1;return zsE(C,'Che mangiata',[zsK(C,'team',8),zsNrg(C,-20),zRow({label:'Monete',value:'−2',valCol:'var(--red)'})],{k:'La squadra'});}
   // no: ci resta male il giusto, si gira e se ne va
   const posa=n=>{B.n=n;B.im=S.I[n];B.asp=B.im.width/B.im.height;};tw(o,{b:0},120);await tw(o,{ky:.97},110,'io');posa('sg4');o.ky=.985;tw(o,{ky:1},220,'o');await att(420);await tw(o,{ky:.98,a:-.012},110,'io');posa('sg5');tw(o,{ky:1,a:0},180,'o');await att(60);
   o.p=1;for(let i=0;i<3;i++)setTimeout(()=>{if(Z.S===S&&!S.fin)zTonf(.16);},i*230);await tw(o,{x:-480},850,'i');
@@ -10165,7 +10147,7 @@ ZSX.radio={I:['b_radio','ra1','ra3','radesk','mic'],async fa(C){const Z=ZSCN,S=Z
   if(s){lu.l=0;lu.v=1;tw(lu,{g:1},140,'o').then(()=>tw(lu,{g:.45},700,'io'));zTin(2,.1);zVib(20);await att(60);
     for(let i=0;i<2;i++){await tw(o,{ky:.93,kx:1.035},110,'o');tw(o,{ky:1.05,kx:.98,a:i%2?-.07:.07},150,'o');await tw(o,{j:56-i*6},210,'o');for(const n of [0,4,7])setTimeout(()=>{if(qui())zNota(392*Math.pow(2,(n+i*2)/12),392*Math.pow(2,(n+i*2)/12),.16,.07,'triangle');},n*14);await tw(o,{j:0},190,'i');zTonf(.35);zVib(14);Z.scossa(3,.18);tw(mc,{a:i%2?-.09:.09},70,'o').then(()=>tw(mc,{a:0},420,'b'));}
     tw(o,{ky:1,kx:1,a:0,b:1.2},260,'b');await att(180);
-    return zsE(C,'In diretta',[zsK(C,'fans',10),zsNrg(C,-20)],{k:'Ore 6:00'});}
+    C.evN=(C.evN||0)+1;return zsE(C,'In diretta',[zsK(C,'fans',10),zsNrg(C,-20)],{k:'Ore 6:00'});}
   tw(o,{b:0},240);lu.l=0;lu.v=.75;await att(120);lu.v=.1;zTock(-9,.3);await att(110);lu.v=.7;await att(130);lu.v=0;zTock(-12,.35);await att(160);
   await tw(o,{ky:.93},130,'o');G.n='ra3';G.im=S.I.ra3;G.asp=G.im.width/G.im.height;G.h=523;G.vivo=.35;G.pin=[];o.ky=1.08;tw(o,{ky:1},460,'b');zTonf(.3);zNota(260,150,.6,.12,'sine');await att(620);
   return zsE(C,'Niente diretta',[zsK(C,'fans',-2)],{k:'Ore 6:00'});}};
@@ -10180,7 +10162,7 @@ ZSX.poker={I:['b_poker','pm1','pm2','pm3','pn1','pn2','pn3','pktav','fic'],async
   Z.buio(0);if(S.iris)await S.iris;
   const s=await zsP({k:'I compagni',t:'Poker con i compagni',x:['I compagni ti invitano a giocare a poker fino a tardi.'],b:['No','Sì']});
   if(s){for(const o of L){tw(o,{ky:.97},90,'o').then(()=>tw(o,{d:30,ky:1.01},170,'o')).then(()=>tw(o,{d:0,ky:1},200,'i'));await att(90);}zTin(2,.08);zVib(12);await att(620);
-    return zsE(C,'',[zsK(C,'team',10),zsNrg(C,-25)],{k:'I compagni'});}
+    C.evN=(C.evN||0)+1;return zsE(C,'',[zsK(C,'team',10),zsNrg(C,-25)],{k:'I compagni'});}
   tw(vi,{v:.25},200);for(const o of L){const B=o.B;tw(o,{ky:.98},80,'io').then(()=>{B.n='pn'+o.k;B.im=S.I[B.n];return tw(o,{ky:1},200,'o');});await att(110);}zNota(210,150,.4,.1,'sine');await att(900);
   return zsE(C,'',[zsK(C,'team',-4)],{k:'I compagni'});}};
 
@@ -10897,9 +10879,8 @@ function zAtterra(W,H,d,col,campo,lv,bx,by,va){
     if(vg>=0&&vg<GF&&RB){const q=vg/GF,h=1.15*(1-q*q);g.fillStyle=OM+(.34-.12*h).toFixed(3)+')';g.beginPath();g.arc(cx+RB*h*.50,cy-DY+su+RB*h*.64,RB*(1+.10*h),0,7);g.fill();}}};}
 // ---------- prima della partita può succedere qualcosa ----------
 function cpPrima(C,go){if(zsIn||zsQui)return;if(C.mx&&C.mx.sc){zMxScelta(C).then(carHome);return;}if(C.mgS&&!C.sfl){zsFai(C,'ko',go);return;}const k=C.year+'.'+C.round+'.'+(C.xm?1:0);if(C.evK===k||C.apps+C.week<3){go();return;}C.evK=k;{const z_=zsQuale(C);if(z_){carSave();zsFai(C,z_,go);return;}}const r=C.mx?1:Math.random();carSave();
-  if(r<.24)cpEvento(C,go);else if(r<.36)cpDilemma(C,go);else if(r<.385&&C.srLvl>=4&&!C.bst&&!C.xm)zsFai(C,'losco',go);else if(r<.415)cpSfiga(C,go);else if(r<.445&&!cpBoot(C))cpExScarpe(C,go);else go();}
+  if(r<.025&&C.srLvl>=4&&!C.bst&&!C.xm)zsFai(C,'losco',go);else if(r<.055&&!cpBoot(C))cpExScarpe(C,go);else go();}
 // ---------- piccole disgrazie: capitano, e non puoi farci niente ----------
-function cpSfiga(C,nx){const f=pick(SFG),l=(CAR_SK.find(s=>s[0]===f[3])||[])[1];C.sk[f[3]]=Math.max(3,C.sk[f[3]]-2);carSave();st='hub';sfx('oh');frame(zHead(f[1],'Che disgrazia',null)+'<div class="zc zak"><span class="zbi">'+zIco(f[0],96)+'</span><p class="zp1">'+f[2]+'</p><div class="zln"><span>'+l+'</span><b style="color:var(--red)">−2</b></div></div>'+zBtn('bk','Pazienza','',true));zOn('bk',nx);}
 function cpExScarpe(C,nx){const i=Math.min(4,1+(C.srLvl/6|0)),s=SCP[i];zAsk({ico:BIC[i],kicker:'Nello spogliatoio',title:'Scarpe usate',text:'Un vecchio giocatore smette e ti lascia le sue «'+s[0]+'». Reggono ancora 5 partite.',yes:'Le prendo',no:'No, grazie',onNo:nx,onYes:()=>{C.bt={k:i,m:5};C.btN=(C.btN||0)+1;cpObj(C);carSave();nx();}});}
 // ---------- notizie dagli altri campi: chi si arricchisce e chi viene penalizzato ----------
 function cpAltrove(C){if(C.mx)return;const L=carLg().filter(n=>n!==C.club&&!(C.ric||{})[n]&&!(C.pena||{})[n]);if(!L.length||C.round<3||C.xmD||Math.random()>.05)return;const n=pick(L),N=zTitleCase(n);if(Math.random()<.55){(C.ric=C.ric||{})[n]=14;C.nq.push(['forziere','Dagli altri campi','Arrivano i soldi','Il '+N+' è stato comprato da un re dei divani. Ha già promesso tre attaccanti e uno stadio col tetto.']);}else{(C.pena=C.pena||{})[n]=3;C.nq.push(['fischietto','Dagli altri campi','Meno 3 punti','Il '+N+' ha schierato il cugino del portiere al posto del portiere. Penalizzato.']);}}
@@ -10949,7 +10930,9 @@ function cpEntra(C,g,home,opp){const me=carTeam(cpMe()),op=carTeam(opp),ht=carTe
 function cpLive(){const C=CAR;if(!C||!C.cur||!MATCH||!MATCH.started||MATCH.over)return;if(C.sfl){zLgLive(C);return;}C.live={m:MATCH.min,s:[score.h,score.a],g:gol,a:assist,e:MATCH.energy};carSave();}
 const srNeed=C=>100+Math.min(200,C.srLvl*10);
 function cpRipresa(){const C=CAR,L=C.live;C.live=null;if(!C.cur||!carMyGame()){C.cur=null;return false;}if(!L){C.cur=null;return false;}const f=Math.max(0,90-L.m)/90;score={h:L.s[0]+chPois(.9*f),a:L.s[1]+chPois(1.25*f)};gol=L.g;assist=L.a;MATCH={energy:L.e,min:90,lines:[],speed:1};if(cpKO()&&cpEven())MATCH.pen=Math.random()<.5?1:-1;carFinish(true);return true;}
-function carFinish(int_){if(CAR.sfl){zLgFine();return;}const C=zPro(zFix(CAR)),c=C.cur,g=carMyGame(),x=C.xm,mg=score.h,og=score.a,op=c.home?g.a:g.h,pen=MATCH.pen||0,nat=x&&x.c==='n';
+// capitano: almeno 22 anni, e mister, compagni e tifosi almeno all'80%
+const zFascia=C=>C.age>=22&&['boss','team','fans'].every(k=>Math.round(C.rel[k]||0)>=80);
+function carFinish(int_){if(CAR.sfl){zLgFine();return;}const C=zPro(zFix(CAR)),c=C.cur,g=carMyGame(),x=C.xm,mg=score.h,og=score.a,op=c.home?g.a:g.h,pen=MATCH.pen||0,nat=x&&x.c==='n',fas=zFascia(C);
   if(x)cpXmEnd(mg,og,pen);else{if(c.home){g.hg=mg;g.ag=og;}else{g.hg=og;g.ag=mg;}carSimRound(g);}
   const goals=gol,ass=assist,passes=c.passes,rating=carRating(goals,ass,passes,c.fails),won=mg>og||pen===1,cl=v=>Math.max(-5,Math.min(5,Math.round(v)));
   const dB=cl((rating>=9.5?4.5:rating>=8?2:rating>=7?1:rating>=6?0:-1)+(c.lg||0)*.5-Math.max(0,(c.sh||0)-2)*.4),dT=cl(0.45*passes+1.4*ass-Math.max(0,goals-ass-passes*0.5)*1.2-(rating<5.5?1:0)),dF=cl(goals>=2?5:goals===1?3:ass>0?2:rating<5.5?-1:0);
@@ -10959,8 +10942,8 @@ function carFinish(int_){if(CAR.sfl){zLgFine();return;}const C=zPro(zFix(CAR)),c
   const k=C.hard?.8:1;C.srPts+=rating<5.5?-6:(Math.max(0,(rating-5)*6)+goals*4+ass*3+(won?4:0))*k;C.srPts=Math.max(0,C.srPts);let up=false;const need=srNeed(C);while(C.srPts>=need){C.srPts-=need;C.srLvl++;up=true;}
   if(C.bt&&C.bt.m>0&&--C.bt.m===0)C.nq.push([BIC[C.bt.k],'Spogliatoio','Scarpe finite','Si è staccata la suola. Il magazziniere le ha salutate con una preghiera.']);
   for(const t of ['ag','pr'])if(C[t]&&--C[t].m<=0){C.nq.push([SIC[t][C[t].k],STN[t],'Contratto finito','Il tuo '+STN[t].toLowerCase()+' ha finito le partite previste. Se lo vuoi ancora, ingaggialo di nuovo.']);C[t]=null;}
-  if(!C.cap&&!nat&&C.rel.boss>=80&&C.rel.team>=65&&C.clubA[C.club]>=8){C.cap=1;C.nq.push(['fascia','Spogliatoio','La fascia è tua','Il mister ti fa capitano: una moneta in più a partita, e prima di calciare puoi toccare un compagno e trascinarlo dove vuoi.']);}
-  else if(C.cap&&C.rel.boss<50){C.cap=0;C.nq.push(['fischietto','Spogliatoio','Fascia tolta','Il mister ha dato la fascia a un altro. Per riaverla serve la sua fiducia.']);}
+  if(!C.cap&&!nat&&(fas||zFascia(C))&&C.clubA[C.club]>=8){C.cap=1;C.nq.push(['fascia','Spogliatoio','La fascia è tua','Il mister ti fa capitano: una moneta in più a partita, e prima di calciare puoi toccare un compagno e trascinarlo dove vuoi.']);}
+  else if(C.cap&&C.rel.boss<60){C.cap=0;C.nq.push(['fischietto','Spogliatoio','Fascia tolta','Il mister ha dato la fascia a un altro. Per riaverla serve la sua fiducia.']);}
   const Q=[];cpBustaFine(C,won,Q);C.nq.push(...Q);cpObj(C);C.cur=null;C.live=null;carSave();carMatchStats({goals,ass,passes,rating,dB,dT,dF,chances:c.chances,up,mg,og,op,g,pen});}
 function carCount(r){if(!CAR||!CAR.cur||!r)return;const C=CAR,c=C.cur,d=M&&M.dist||0;c.chances++;const pass=r.kind==='pass'||r.assist;if(pass)c.passes++;if(r.kind==='fail'||r.counter)c.fails++;if(r.dribble)c.dr++;
   if(pass&&!r.dribble){if(d>=20)c.lg++;else if(d>0&&d<10)c.sh++;if(d<80){const z=C.xm&&C.xm.c==='n'?[C.rec,C.ss,C.nz]:[C.rec,C.ss];z.push(zScO(C,C.xm?C.xm.c:'l'));z.forEach((o,i)=>{const k=i?'rp':'pas';if(d>(o[k]||0))o[k]=d;});}}

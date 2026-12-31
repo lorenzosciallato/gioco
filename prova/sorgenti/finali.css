@@ -1,0 +1,59 @@
+/* ================= IL FISCHIO FINALE: la locandina torna, cambiata da quello che e' successo ================= */
+#zZa.zfz{display:block;padding:0;gap:0;overflow:hidden;background:#101418;--B:"Barlow Condensed","Arial Narrow",sans-serif;--A:Anton,"Barlow Condensed","Arial Narrow",sans-serif;user-select:none;-webkit-user-select:none;contain:layout paint}
+#zZa.zfz>*{position:absolute}
+#zZa.zfz .zf-h{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#zZa.zfz .zl-sc{inset:0}
+#zZa.zfz.pe .zl-sc{filter:grayscale(.65) brightness(.62)}
+#zZa.zfz .zf-bu{inset:0;pointer-events:none;background:linear-gradient(rgba(6,10,16,.5),rgba(6,10,16,.25) 45%,rgba(6,10,16,.6))}
+#zZa.zfz.pe .zl-ti .tt{opacity:.8}
+/* il punteggio: l'oggetto di quel mondo, piu' grande */
+#zZa.zfz .zf-g{z-index:2}
+#zZa.zfz .zf-g .ta{position:static;font:inherit;font-size:1em;line-height:1;color:inherit;white-space:nowrap;font-weight:400}
+#zZa.zfz[data-gs="assi"] .zf-g .ta{font-family:"Pirata One",var(--A);text-shadow:0 1.5px 0 rgba(255,255,255,.45),0 -1px 0 rgba(0,0,0,.5)}
+#zZa.zfz[data-gs="ott"] .zf-g .ta{font-family:Limelight,var(--A)}
+#zZa.zfz[data-gs="t74"] .zf-g .ta{font-family:Chango,var(--A);text-shadow:0 .06em 0 #1b1208,.04em .1em 0 #1b1208}
+#zZa.zfz:is([data-gs="t82"],[data-gs="led"]) .zf-g .ta{font-family:VT323,var(--A);font-size:1.15em}
+#zZa.zfz[data-gs="led"] .zf-g .ta{text-shadow:0 0 .22em rgba(255,170,30,.55)}
+#zZa.zfz[data-gs="t92"] .zf-g .ta{font:italic 700 1.05em/1 var(--B)}
+#zZa.zfz[data-gs="bhu"] .zf-g .ta{font-family:Shrikhand,var(--A);font-size:.86em}
+#zZa.zfz[data-gs="lav"] .zf-g .ta{font-family:Gloock,var(--A)}
+#zZa.zfz:is([data-gs="l62"],[data-gs="t70"],[data-gs="cas"]) .zf-g{background:rgba(10,10,10,.82);color:#f4f3ee;border-top:3px solid #f4f3ee;border-bottom:3px solid #f4f3ee;--r:0deg}
+#zZa.zfz[data-gs="t70"] .zf-g{background:#1f4a38;border:5px solid #6b4526;color:#f3ecd6}
+#zZa.zfz[data-gs="cas"] .zf-g .ta{font-family:"Stardos Stencil",var(--A);font-weight:700}
+#zZa.zfz:is([data-gs="l62"],[data-gs="t70"],[data-gs="cas"]) .zf-g::before,#zZa.zfz:is([data-gs="l62"],[data-gs="t70"],[data-gs="cas"]) .zf-g::after{display:none}
+#zZa.zfz .zl-p{z-index:2}#zZa.zfz .zl-n{z-index:3}
+/* sotto: traguardi, numeri, tasti. Gli stessi di prima */
+#zZa.zfz .zf-b{left:var(--pad);right:var(--pad);bottom:max(12px,env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;gap:8px}
+#zZa.zfz .zf-o{position:static;margin:0;padding:0;border:0;list-style:none;display:grid;gap:3px;align-self:center;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+#zZa.zfz .zf-o li{all:unset;display:flex;align-items:center;gap:8px;font:400 17px/1.1 var(--A);letter-spacing:.025em;text-transform:uppercase;animation:none}
+#zZa.zfz .zf-o li i{flex:none;width:17px;height:17px;border-radius:50%;box-sizing:border-box;border:2px solid currentColor;display:grid;place-items:center;opacity:.75;background:none;box-shadow:none}
+#zZa.zfz .zf-o li i svg{width:11px;height:11px;opacity:0}
+#zZa.zfz .zf-o li.si i{background:#f1bd4a;border-color:#f1bd4a;color:#3a2210;opacity:1}#zZa.zfz .zf-o li.si i svg{opacity:1}
+#zZa.zfz .nu{position:static;margin:0;gap:0;justify-content:center;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+#zZa.zfz .nu span{display:flex;align-items:baseline;gap:6px;padding:0 13px}#zZa.zfz .nu span+span{border-left:2px solid rgba(255,255,255,.35)}
+#zZa.zfz .nu b{font:400 24px/1 var(--A)}#zZa.zfz .nu small{font:700 13px/1 var(--B);letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+#zZa.zfz .bt{display:flex;gap:8px}
+#zZa.zfz .bt button.zi-b{all:unset;box-sizing:border-box;flex:1.7;height:var(--bh);display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;-webkit-tap-highlight-color:transparent;font:400 25px/1 var(--A);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);background:linear-gradient(var(--ac) 0 calc(100% - 5px),rgba(0,0,0,.3) calc(100% - 5px)),var(--ac);color:var(--at);border:0;border-radius:0;box-shadow:none;transition:transform .09s}
+#zZa.zfz .bt button.zi-b~.zi-b{flex:1;font-size:18px;background:linear-gradient(#111a26 0 calc(100% - 5px),#05090f calc(100% - 5px));color:#f7f3e3}
+#zZa.zfz .bt button.zi-b svg{width:18px;height:18px;stroke:currentColor}
+#zZa.zfz .bt button.zi-b:active{transform:translateY(3px) scale(.98)}
+#zZa.zfz .bt button.zi-b:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+#zZa.zfz.pe .bt .zi-b:first-child{flex:2.4;height:calc(var(--bh) + 8px);font-size:28px}
+#zZa.zfz.pe .bt{align-items:flex-end}
+#zZa.zfz:is([data-e="13"],[data-e="14"],[data-e="34"],[data-e="62"]) .bt .zi-b:first-child{background:linear-gradient(#f3f2ee,#f3f2ee) 50% 50%/calc(100% - 22px) calc(100% - 10px) no-repeat,#0d0d0d;color:#0d0d0d}
+#zZa.zfz[data-e="44"]{--ac:#b3201d;--at:#fff}
+/* i pezzi della scena: nascono, si spostano, spariscono */
+#zZa.zfz .zf-x{position:absolute;display:block;pointer-events:none;border-radius:50%;will-change:transform,opacity}
+#zZa.zfz .zf-x.ne_{border-radius:0;height:46%;background:radial-gradient(40% 50% at 30% 50%,rgba(226,232,236,.95),transparent),radial-gradient(40% 46% at 70% 46%,rgba(214,222,227,.9),transparent)}
+#zZa.zfz .zf-x.fa_{border-radius:0;transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,248,214,.85),rgba(255,248,214,0));clip-path:polygon(0 46%,100% 0,100% 100%,0 54%)}
+#zZa.zfz .zf-x.li_{border-radius:0;background:#f4f8f6}
+#zZa.zfz .zf-x.ir_{box-shadow:0 0 0 200vmax #0b0b0b;background:none}
+#zZa.zfz .zf-x.fl_{background:radial-gradient(closest-side,#fff,rgba(255,255,255,.5) 40%,transparent)}
+#zZa.zfz .zf-x.co_{border-radius:0;background:linear-gradient(rgba(255,244,214,.75),rgba(255,244,214,.08));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+#zZa.zfz .zf-x.st_{border-radius:1px;height:16px!important}
+#zZa.zfz .zf-x.an_{background:none;border:3px solid #fff;box-sizing:border-box;border-radius:10px}
+#zZa.zfz img{margin:0;height:auto}#zZa.zfz .zvv .qd>img:first-child{height:100%}
+#zZa.zfz .zl-tg{margin:0;padding:3px 0 2px 9px;font:700 14px/1.15 var(--B);letter-spacing:.09em;color:var(--ik);right:var(--pad)}
+.zfz.pe .zl-tg{color:#f7f3e3!important;text-shadow:none}
+.zfz #zzB.zi-b{padding:0 15px 0 11px!important;font-size:min(23px,5.7vw)!important}.zfz #zzB.zi-b svg{flex:none;margin-right:-2px}
+#zZa.zfz .bt{width:100%}#zZa.zfz #zzB svg,#zZa.zfz #zzB span{color:#f7f3e3}
