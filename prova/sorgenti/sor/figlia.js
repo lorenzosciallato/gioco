@@ -75,7 +75,7 @@ ZSX.film={I:C=>{C.fgV=((C.fgN=(C.fgN||0)+1)-1)%4+1;const v=C.fgV,P=ZPU_P[v];retu
   // l'occhiolino lento e sicuro: la testa si inclina un filo prima, l'occhio vicino si chiude, tiene, riapre
   const occhiolino=async()=>{tw(ex,{te:-.04},200,'o');await att(120);if(!su())return;if(!await G.fila([[470,{os:'C',od:'B',b:'A'}],[0,{os:'B',b:'B'}]]))return;zTin&&zTin(9,.03);tw(ex,{te:0},360,'io');await att(360);};
   (async()=>{await att(1000);while(su()){await occhiolino();if(!su())break;await att(1500);if(!su())break;await batti();await att(1300);if(!su())break;await apre();await att(1200);if(!su())break;await batti();await att(900);}})();
-  const s=await zsP({k:'La figlia del mister',t:'Un film da me?',x:['Stasera. I suoi non ci sono.'],b:['Meglio di no','Certo']});C.filmW=C.week;vivo=0;S.fuoco=0;
+  const s=await zsP({k:'La figlia del mister',t:'Un film da me?',x:['Stasera. I suoi non ci sono.'],b:['Meglio di no','Certo']});if(!C.mx)C.filmT=zFilmN(C)+1;C.filmW=C.week;vivo=0;S.fuoco=0;
   if(!s){// ci resta male (occhi aperti un attimo, poi socchiusi), abbassa il braccio. Anticipo, giro stretto su se stessa, ed è di spalle che ti guarda da sopra la spalla
     zsTesto(140);
     G.fila([[260,{os:'A',od:'A',b:'A'}],[0,{os:'B',od:'B',b:'A'}]]);tw(ex,{k:0,te:.03,br:.12},260,'io');zTock(6,.1);await att(400);
@@ -107,7 +107,7 @@ async function zsFilmVecchio(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=Z,
   // è già lì che ti guarda: respira, inclina la testa, ogni tanto l'occhiolino
   const G=F('guarda'+v,{sys:'s',x:490,y:-34,h:905,z:5,vivo:1.2}),te={u:.5,v:.2,r:.36,a:0,pu:.5,pv:.44},fi={u:.35,v:.62,r:.36,dx:0},ca={u:.18,v:.3,r:.24,dx:0},br={u:.9,v:.36,r:.24,a:0,pu:.82,pv:.62};G.pin=[te,fi,ca,br];const ft=ZQDITA[v],K=zsAppeso(G,'chiavi',{su:ft[0],sv:ft[1],ax:.39,ay:.1,h:190,a:0});let oc=1.5,di=1;
   S.passo=t=>{te.a=Math.sin(t*1.25)*.05-.02;fi.dx=Math.sin(t*1.7)*.018;ca.dx=-Math.sin(t*1.25-.5)*.02;br.a=Math.sin(t*2.1)*.05;K.a=Math.sin(t*4.4)*.4+br.a;if(di&&t>oc){const chi=t<oc+.34;const n=(chi?'invita':'guarda')+v;if(G.n!==n){G.n=n;G.im=S.I[n];G.asp=G.im.width/G.im.height;if(chi){const p=pt(G,.56,.2);Z.spargi('stella',3,{x:p[0],y:p[1],v:80,s:22,d:.6,c:'#f7f3e3',g:0,w:3});zTin&&zTin(9,.03);}else oc=t+2.6;}}};
-  const s=await zsP({k:'La figlia del mister',t:'Un film da me?',x:['Stasera. I suoi non ci sono.'],b:['Meglio di no','Certo']});C.filmW=C.week;di=0;K.al=0;const posa=(n,p)=>{Z.cambia(G,n+v);G.pin=p||[te];};
+  const s=await zsP({k:'La figlia del mister',t:'Un film da me?',x:['Stasera. I suoi non ci sono.'],b:['Meglio di no','Certo']});if(!C.mx)C.filmT=zFilmN(C)+1;C.filmW=C.week;di=0;K.al=0;const posa=(n,p)=>{Z.cambia(G,n+v);G.pin=p||[te];};
   if(!s){S.fuoco=0;posa('volta');G.ky=.96;const f=zsE(C,'Me lo guardo da sola',[zsK(C,'team',-20)],{x:'I compagni non ci credono',dopo:900});await att(420);await tw(G,{x:1500,a:.05},760,'i');return f;}
   // il bacio
   S.fuoco=0;zsTesto(140);posa('bacio');tw(te,{a:-.08},260,'o');await att(620);posa('soffio');zNota(900,500,.3,.04,'sine');await att(160);const b=pt(G,.62,.32),be=C.zsR!=null?!!C.zsR:Math.random()<.45;let X=null;await zsCuore(b[0],b[1],()=>{X=null;zsSalotto(C,be).then(x=>{X=x;});});while(!X)await att(16);
