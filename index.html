@@ -655,6 +655,8 @@
 #ui .zsheet.zvp .zp1{margin:0!important;font:600 20px/1.45 var(--B)!important;color:#fff;text-align:center;text-wrap:balance}
 #ui .zsheet.zvp .zfr{margin:0!important;font:700 clamp(27px,8.2vw,35px)/1.28 var(--B)!important;color:#fff!important;text-align:center;text-wrap:balance;letter-spacing:.005em}
 #ui .zvp .zc.tight{margin:8px -22px 0}#ui .zvp .zbd{gap:8px}
+/* la scelta fatta: resta scritta al centro del riquadro per tutta la scena */
+#ui .zsheet.zvp .zsce{position:absolute;left:24px;right:24px;top:50%;margin:0!important;translate:0 -50%;font:400 clamp(30px,9.2vw,40px)/1.2 var(--T)!important;letter-spacing:.045em;word-spacing:.1em;text-transform:uppercase;text-align:center;text-wrap:balance;color:#fff!important}
 .zpan{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;will-change:transform;background:linear-gradient(180deg,rgba(14,58,34,0) 0,rgba(14,58,34,.9) 58px,#0f3d25 130px,#0b2f1c)}
 #ui .zvp .zcir{display:flex!important;justify-content:center;gap:clamp(18px,8vw,40px);padding:6px 0 2px}
 #ui .zsct{all:unset;box-sizing:border-box;position:relative;flex:none;width:clamp(112px,17vh,138px);aspect-ratio:1;container-type:inline-size;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;color:#fff}
@@ -672,6 +674,11 @@
 #ui .zmgb{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:600}#ui .zmgb b{font-weight:700}#ui .zmgb i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55}
 /* il giorno dopo la pozione: al posto di Gioca c'e' KO con la faccina che sta male */
 #ui .hx .hxgo.ko{background:#33473c;gap:4px;color:#ffd35a!important;transition:transform .15s}#ui .zkoy{color:#ffd35a}#ui .hx .hxgo.ko svg{width:clamp(46px,8.4vh,60px);height:auto;overflow:visible}#ui .hxgo.ko .g{animation:zkog 2.6s ease-in-out infinite}@keyframes zkog{0%,45%{transform:translateY(-3px);opacity:0}55%{opacity:1}100%{transform:translateY(9px);opacity:0}}#stage.zcalm #ui .hxgo.ko .g{animation:none}
+
+/* quattro righe di numeri: tutto un filo piu' stretto, cosi' la scena sopra non si rimpicciolisce */
+#ui .zsheet.zvp.q4 .zr{min-height:52px;padding-top:4px;padding-bottom:4px}#ui .zsheet.zvp.q4 .zsct{width:94px}#ui .zsheet.zvp.q4 .zbd{gap:4px}#ui .zsheet.zvp.q4 .zc.tight{gap:4px;margin-top:2px}
+/* le sfumature del corpo contano su uno spazio di 12: qui lo spazio e' 8 (o 4), senno' l'ultima riga esce di qualche punto */
+#ui .zsheet.zvp .zbd::before{margin-bottom:-34px}#ui .zsheet.zvp .zbd::after{margin-top:-48px}#ui .zsheet.zvp.q4 .zbd::before{margin-bottom:-30px}#ui .zsheet.zvp.q4 .zbd::after{margin-top:-44px}
 #ui .zsn .zp1+.zp1{margin-top:8px}#ui .zsn{padding:12px 18px 14px}#ui .zsn:empty{display:none}
 #zVol{position:absolute;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
 #ui .zsct.zmx{overflow:visible}
@@ -6472,15 +6479,9 @@ const BIC=['sc0','sc1','sc2','sc3','sc4','sc5','sc6','sc7'];
 const CPN=c=>{const i=lgi(c);return i<4?'Coppa Marche':i===4?'Coppa Italia Dilettanti':i===5?'Coppa Italia Serie D':i===6?'Coppa Italia Serie C':'Coppa Italia';};
 // ---------- in settimana: ti invitano, tu scegli ----------
 const EVN=[
-['briscola','Carte con i compagni','I compagni ti invitano a giocare a carte fino a tardi.','team',10,25,0,'team',4],
-['sagra','Alla sagra','La squadra va alla sagra della porchetta e ti tiene il posto.','team',8,20,2,'team',4],
 ['biliardino','Finale di biliardino','La squadra ti ha già iscritto. Si gioca per l\'onore.','team',8,15,1,'team',4],
 ['bici','Una gomma a terra','Un ragazzo con la tua maglia ha bucato la bici. Ti fermi ad aiutarlo?','fans',10,25,0,'fans',2],
 ['tifosi','Foto con i tifosi','I tifosi preparano il calendario della squadra e ti vogliono in copertina.','fans',8,15,0,'fans',4],
-['pallone','Scuola calcio','Venti bambini di sei anni e un solo pallone. Ti vogliono come allenatore per un giorno.','fans',10,25,0,'fans',4],
-['radio','Alla radio','La radio locale ti vuole in diretta alle sei del mattino.','fans',10,20,0,'fans',2],
-['mister','Allenare i più piccoli','Il mister ti chiede di dare una mano con la squadra dei ragazzi.','boss',10,25,0,'boss',5],
-['trasloco','Il mister trasloca','Ha detto «solo due scatoloni». Sono quarantasette.','boss',10,25,0,'boss',6],
 ['trattore','Trattore in panne','Il trattore che taglia l\'erba del campo è fermo in salita. Spingi?','boss',7,20,0,'boss',2],
 ['sponsor','Taglio del nastro','Il tuo sponsor inaugura un negozio nuovo e ti vuole in prima fila.','spons',10,20,0,'spons',8,C=>C.sp.length],
 ['spot','Uno spot','Devi dire «che bontà» quaranta volte davanti a una telecamera.','spons',12,25,0,'spons',8,C=>C.sp.length],
@@ -9109,9 +9110,11 @@ function cpIntervista(C,r,nx){const P=FRS.slice().sort(()=>Math.random()-.5).sli
   S.forEach((s,i)=>setTimeout(()=>{const b=B[P.indexOf(s)];if(!b.isConnected)return;b.classList.add('lt');b.dataset.n=i+1;setTimeout(()=>b.classList.remove('lt'),620);},700+i*760));setTimeout(()=>{on=true;msg('Adesso tocca a te');},900+n*760);
   const end=ok=>{on=false;C.itN=(C.itN||0)+(ok?1:0);const d=ok?6:-3;C.rel.fans=Math.max(0,Math.min(100,C.rel.fans+d));cpObj(C);carSave();setTimeout(()=>{if(B[0].isConnected)cpEsito(C,'fans',d,nx);},900);};
   B.forEach((b,i)=>b.onclick=()=>{if(!on)return;if(P[i]===S[k]){b.classList.add('ok');k++;if(k===n){msg('Un professionista');end(true);}}else{b.classList.add('ko');msg('Hai detto una cosa sincera. Silenzio in sala.');end(false);}});}
+const ZPK_={},ZPQ_={};for(const [k,l] of [["bimbi","bia0 biar biao biat bia3 bia1 biac bib0 bibr bibo bibt bib3 bib1 bibc bic0 bicr bico bict bic3 bic1 bicc bielica"],["trasloco","tr1 tr2 tr3 tr4 tr5 tr6"],["sagra","b_sagra sg1 sg4 sg5"],["radio","b_radio ra1 ra3 radesk mic"],["poker","b_poker pm1 pm2 pm3 pn1 pn2 pn3 pktav fic"],["losco","b_losco lol lob loc lou los lod loz"],["mingh","b_infermeria mg1 mg2 mg3 mg4 mg5 mg7 mgc mga mgh mgo mge mgn mgl"],["ko","b_strada kv kao kd kdg kh0 ka kag kab kaf kagf"]])for(const n of l.split(" "))ZPK_[n]=k;
+const zPac=k=>ZPQ_[k]||(setTimeout(()=>{delete ZPQ_[k];},2e4),ZPQ_[k]=fetch('k_'+k+'.json').then(r=>{if(!r.ok)throw new Error('immagine '+k);return r.json();}).catch(e=>{delete ZPQ_[k];throw new Error('immagine '+k);}));
 // ================= SCENE DEGLI IMPREVISTI: disegni che si muovono davvero, su un foglio solo =================
 const ZSCN=(()=>{let S=null;let ZDPR=3,ZLEN=0,ZGIU=0,ZMEM=1,ZVIA=[];const IM={},IDENT=x=>x,E={io:u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,o:u=>1-Math.pow(1-u,3),i:u=>u*u*u,l:IDENT,b:u=>{const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2);}};
-  const carica=n=>IM[n]||(IM[n]=new Promise((ok,ko)=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>{delete IM[n];ko(new Error('immagine '+n));};i.src=n[0]==='@'?ZIC[n.slice(1)]:(n[0]==='#'?n.slice(1):n.startsWith('b_')?'ib_'+n.slice(2):'i_'+n)+'.webp';}));
+  const carica=n=>IM[n]||(IM[n]=new Promise((ok,ko)=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>{delete IM[n];ko(new Error('immagine '+n));};if(ZPK_[n]){zPac(ZPK_[n]).then(d=>{i.src='data:image/webp;base64,'+d[n];},e=>{delete IM[n];ko(e);});return;}i.src=n[0]==='@'?ZIC[n.slice(1)]:(n[0]==='#'?n.slice(1):n.startsWith('b_')?'ib_'+n.slice(2):'i_'+n)+'.webp';}));
   // disegnini fatti sul momento: bagliore, tondo, cuore, maglia di catena, popcorn, nuvola
   const FAT={bagliore:g=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.35,'rgba(255,255,255,.45)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,128,128);},
     tondo:g=>{g.beginPath();g.arc(64,64,62,0,7);g.fill();},px:g=>g.fillRect(0,0,128,128),
@@ -9191,7 +9194,7 @@ const ZSCN=(()=>{let S=null;let ZDPR=3,ZLEN=0,ZGIU=0,ZMEM=1,ZVIA=[];const IM={},
   async function apri(N,o){o=o||{};const imgs={};await Promise.all(N.map(async n=>{imgs[n]=await carica(n);}));const S_=!!S,V_=[...UI.children].filter(x=>!x.classList.contains('zghost'));if(S)chiudi(1);
     const el=document.createElement('div');el.id='zSn';el.style.cssText='position:absolute;inset:0;z-index:1;overflow:hidden;background:#0c1f15';const cv=document.createElement('canvas');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';el.appendChild(cv);const zp=document.createElement('div');zp.className='zpan';el.appendChild(zp);const prima=!S_&&V_.length>0;if(prima&&!ZCALM)el.style.clipPath='circle(0px at 50% 50%)';stage.insertBefore(el,UI);UI.style.display='flex';if(!prima)zHubSync();
     const W=el.clientWidth||stage.clientWidth,H=el.clientHeight||stage.clientHeight,d=Math.min(3,ZDPR=ZGIU?Math.min(3,ZDPR*1.28):ZDPR,window.devicePixelRatio||1);ZGIU=0;ZLEN=0;cv.width=Math.round(W*d);cv.height=Math.round(H*d);for(const f of ZVIA.splice(0))f();const G=gl0(cv);if(!G){el.remove();return null;}taglia(G,cv.width);
-    const F={};for(const n in FAT)F[n]=fatto(n);const ph=Math.round(Math.min(H*.58,Math.max(300,H*.42)));S={el,cv,G,W,H,zp,ph,pan:{v:o.su&&prima?1:0},I:imgs,F,L:[],P:[],Tw:[],t:0,t0:performance.now(),d,v:ZCALM?6:1,sx:0,sy:0,base:H,ks:1,b0:null,nero:o.nero==null?(prima?0:1):o.nero,cam:{x:500,fy:1250,vw:700},cam0:{x:500,fy:1100,vw:820}};
+    const F={};for(const n in FAT)F[n]=fatto(n);const ph=Math.round(o.ph||Math.min(H*.58,Math.max(300,H*.42)));S={el,cv,G,W,H,zp,ph,pan:{v:o.su&&prima?1:0},I:imgs,F,L:[],P:[],Tw:[],t:0,t0:performance.now(),d,v:ZCALM?6:1,sx:0,sy:0,base:H,ks:1,b0:null,nero:o.nero==null?(prima?0:1):o.nero,cam:{x:500,fy:1250,vw:700},cam0:{x:500,fy:1100,vw:820}};
     for(const n in F)tex(G,F[n]);S.coda=[];for(const n in imgs)if(G.mem<G.max*.8)tex(G,imgs[n]);else S.coda.push(imgs[n]);const s=S;s.rs=()=>{if(S!==s)return;const w=el.clientWidth,h=el.clientHeight;if(!w)return;s.W=w;s.H=h;s.cv.width=Math.round(w*s.d);s.cv.height=Math.round(h*s.d);};addEventListener('resize',s.rs);
     lega(s,cv);s.raf=requestAnimationFrame(giro);if(prima)s.iris=new Promise(k=>requestAnimationFrame(()=>requestAnimationFrame(k))).then(()=>zsApre(el)).then(()=>{for(const v of V_)v.remove();zHubSync();s.iris=null;});return S;}
   function chiudi(subito){const s=S;if(!s||s.chi&&!subito)return;const e=s.el,fermo=()=>{if(s.fin)return;s.fin=true;if(S===s)S=null;cancelAnimationFrame(s.raf);removeEventListener('resize',s.rs);for(const w of s.Tw)w.k();for(const n in s.I)delete IM[n];},via=()=>{fermo();const spegni=()=>{const x=s.G.g.getExtension('WEBGL_lose_context');if(x&&!s.G.g.isContextLost())x.loseContext();s.cv.width=s.cv.height=1;},t=setTimeout(()=>{ZVIA=ZVIA.filter(f=>f!==ora);spegni();},700),ora=()=>{clearTimeout(t);spegni();};ZVIA.push(ora);};
@@ -9290,12 +9293,12 @@ ZSX.cane={I:['b_cortile','moglie','saluta','snob','trascina','contenta','seduto'
   botto(eL()+10,GY-110,80);Z.scossa(5,.25);zTonf(.4);vola('ciabatta2',{x0:eL()-40,y0:GY-200,x1:560,y1:GY-30,alt:300,giri:-2,h:66,ms:520});
   await sfreccia(eL()-M,eR()+M,260);botto(eR()-10,GY-120,90);Z.scossa(8,.3);zTonf(.55);
   // rientra da sinistra, frena, scivola, si siede con gli occhioni
-  await corri(eL()-M,430,230);posa('frena',[]);D.fx=1;D.kx=1.2;D.ky=.86;zNota(900,300,.3,.09,'sawtooth');tw(S.cam0,{x:640,fy:1190,vw:430},700,'o');await tw(D,{x:640,kx:1,ky:1},330,'o');
+  await corri(eL()-M,430,230);posa('frena',[]);D.fx=1;D.kx=1.2;D.ky=.86;zNota(900,300,.3,.09,'sawtooth');tw(S.cam0,{x:640,fy:1190,vw:500},700,'o');await tw(D,{x:640,kx:1,ky:1},330,'o');
   const o1={u:.365,v:.24,r:.08,ky:1},o2={u:.635,v:.24,r:.08,ky:1},tt={u:.5,v:.25,r:.42,a:0,pu:.5,pv:.5};posa('sdraiato',[o1,o2,tt]);D.fx=1;D.vivo=.8;pop(1.22,.76,420);zTock(9,.2);const dolce=t=>{tt.a=Math.sin(t*2.2)*.08;};U.add(dolce);
   const t0=S.t;S.sopra=()=>{const e=S.t-t0-.25;if(e<0)return;for(const [u,v] of [[.385,.222],[.655,.222]]){const p=pt(D,u,v),k=Math.max(0,Math.sin(e*3.1))*S.W*.055;segno('stella',p[0],p[1],k,k,e*1.2,'#ffffff',.95);}};zTin&&zTin(12,.05);
   await att(620);o1.ky=o2.ky=.1;await att(110);o1.ky=o2.ky=1;await att(380);
   // torna lei, contenta
-  Z.cambia(Mo,'contenta',{ax:.5});Mo.pin=[tm];tm.u=.5;tm.pu=.5;Mo.al=1;Mo.col=[.8,.82,.98];Mo.h=640;Mo.y=0;Mo.x=-400;const F_='Grazie tesoro, sapevo che potevo contare su di te.';tw(S.cam0,{x:D.x-95,fy:1195,vw:570},460,'io');tw(Mo,{x:225},520,'o');
+  Z.cambia(Mo,'contenta',{ax:.5});Mo.pin=[tm];tm.u=.5;tm.pu=.5;Mo.al=1;Mo.col=[.8,.82,.98];Mo.h=640;Mo.y=0;Mo.x=-400;const F_='Grazie tesoro, sapevo che potevo contare su di te.';tw(S.cam0,{x:D.x-95,fy:1195,vw:590},460,'io');tw(Mo,{x:225},520,'o');
   (async()=>{for(let i=0;i<6;i++){await att(1900);o1.ky=o2.ky=.1;await att(110);o1.ky=o2.ky=1;}})();
   await zsE(C,'',[zsK(C,'boss',10),zsNrg(C,-30)],{k:LEI,f:F_});}};
 // ---------- il dito gonfio ----------
@@ -9511,24 +9514,46 @@ async function zMxTorna(C,calcio){if(zMxTorna.v)return;zMxTorna.v=1;try{const M=
   C.club=c;C.rel=Object.assign(C.rel,c===v?{boss:12,team:10,fans:10}:{boss:55,team:35,fans:35});if(c===v&&C.ct){C.ct.lv=Math.min(C.ct.lv||0,CTL.length-2);C.ct.sch=C.ct.lv+1;}C.cap=0;C.evK=C.year+'.'+C.round+'.0';C.status=carStatusCalc();carSave();ZPG=1;carHome();if(calcio)calcio.risucchia(UI.querySelector('.hxgo'));}finally{zMxTorna.v=0;}}
 // ================= QUANDO SUCCEDONO =================
 // le scene accese. Proposta e amante restano spente finché non sono rifatte
-const ZSOK=['divorzio','nota','proposta','amante','cane','film','dito','lombrico','arretrato','incinta','mxfilm','presa','mingh','nonna'];
-function zsQuale(C){if(C.sfl)return null;if(C.age<18&&!C.mx){C.inc=0;C.rel.gf=0;C.gfn=null;}if(C.mx)return C.mx.n>=7&&!C.mx.v&&ZSOK.includes('mxfilm')?'mxfilm':null;if(C.inc&&C.week>=C.inc&&ZSOK.includes('incinta'))return 'incinta';{const am=zsAmore(C);if(am)return am;}if(ZSOK.includes('presa')&&zPresaOra(C)&&Math.random()<.2)return 'presa';const W=C.week,L=[['cane',3],['nonna',C.week>=4&&C.energy>=50?3:0],['mingh',C.energy>=50&&C.week>=6&&!C.mgS&&!C.mgP&&W-(C.mgW==null?-99:C.mgW)>=20?3:0],['dito',3],['arretrato',C.xm?0:3],['lombrico',hasGf(C)&&C.gfn!=='fm'||C.rel.mo>0?3:0],['film',zAmGrande(C)&&W>=8&&W-(C.filmW||-99)>24&&!(C.gfn==='fm'&&hasGf(C))?2:0]].filter(q=>q[1]&&q[0]!==C.zsL&&ZSOK.includes(q[0]));if(Math.random()>.17)return null;let r=Math.random()*L.reduce((a,q)=>a+q[1],0);for(const q of L)if((r-=q[1])<0)return q[0];return null;}
+const ZSOK=['divorzio','nota','proposta','amante','cane','film','dito','lombrico','arretrato','incinta','mxfilm','presa','mingh','nonna','bimbi','trasloco','sagra','radio','poker','losco'];
+function zsQuale(C){if(C.sfl)return null;if(C.age<18&&!C.mx){C.inc=0;C.rel.gf=0;C.gfn=null;}if(C.mx)return C.mx.n>=7&&!C.mx.v&&ZSOK.includes('mxfilm')?'mxfilm':null;if(C.inc&&C.week>=C.inc&&ZSOK.includes('incinta'))return 'incinta';{const am=zsAmore(C);if(am)return am;}if(ZSOK.includes('presa')&&zPresaOra(C)&&Math.random()<.2)return 'presa';const W=C.week,L=[['cane',3],['nonna',C.week>=4&&C.energy>=50?3:0],['mingh',C.energy>=50&&C.week>=6&&!C.mgS&&!C.mgP&&W-(C.mgW==null?-99:C.mgW)>=20?3:0],['dito',3],['arretrato',C.xm?0:3],...['bimbi','trasloco','sagra','radio','poker'].map(q=>[q,C.xm||C.energy<40||q==='sagra'&&C.money<2?0:2]),['lombrico',hasGf(C)&&C.gfn!=='fm'||C.rel.mo>0?3:0],['film',zAmGrande(C)&&W>=8&&W-(C.filmW||-99)>24&&!(C.gfn==='fm'&&hasGf(C))?2:0]].filter(q=>q[1]&&q[0]!==C.zsL&&ZSOK.includes(q[0]));if(Math.random()>.17)return null;let r=Math.random()*L.reduce((a,q)=>a+q[1],0);for(const q of L)if((r-=q[1])<0)return q[0];return null;}
 // i disegni delle prossime scene si scaricano con calma mentre sei alla home, uno alla volta, così la scena parte subito
 let zsCal='';async function zsScalda(){const C=CAR;if(!C||C.sfl)return;const mx=!!C.mx,k=(mx?'m'+(C.mx.v?1:0)+(C.mx.n>11?1:0):'g'+(C.fgN||0)%4+(C.inc?'i':'')+(hasGf(C)?zsFidN(C)+(C.gfn==='fm'?'f':''):''));if(zsCal===k)return;zsCal=k;
-  const L=[];for(const id of ZSOK){if(mx?id!=='mxfilm'||C.mx.v:id==='mxfilm'||id==='incinta'&&!C.inc||id==='lombrico'&&(!hasGf(C)||C.gfn==='fm')||id==='nota'&&(hasGf(C)||!zAmPronto(C))||id==='film'&&!zAmGrande(C)||id==='presa'&&!zPresaOra(C)||id==='proposta'&&(!hasGf(C)||C.rel.mo>0||C.gfn==='fm')||id==='amante'&&!(hasGf(C)&&C.rel.mo>0)||id==='divorzio'&&!C.dv)continue;const I_=ZSX[id].I;for(const n of typeof I_==='function'?I_(Object.assign({},C,{rel:Object.assign({},C.rel)})):I_)if(n[0]!=='@')L.push((n[0]==='#'?n.slice(1):n.startsWith('b_')?'ib_'+n.slice(2):'i_'+n)+'.webp');}
+  const L=[];for(const id of ZSOK){if(mx?id!=='mxfilm'||C.mx.v:id==='mxfilm'||id==='incinta'&&!C.inc||id==='lombrico'&&(!hasGf(C)||C.gfn==='fm')||id==='nota'&&(hasGf(C)||!zAmPronto(C))||id==='film'&&!zAmGrande(C)||id==='presa'&&!zPresaOra(C)||id==='proposta'&&(!hasGf(C)||C.rel.mo>0||C.gfn==='fm')||id==='amante'&&!(hasGf(C)&&C.rel.mo>0)||id==='divorzio'&&!C.dv||id==='losco'&&(C.srLvl<4||C.bst||C.xm))continue;const I_=ZSX[id].I;for(const n of typeof I_==='function'?I_(Object.assign({},C,{rel:Object.assign({},C.rel)})):I_)if(ZPK_[n]){const q='k_'+ZPK_[n]+'.json';if(!L.includes(q))L.push(q);}else if(n[0]!=='@')L.push((n[0]==='#'?n.slice(1):n.startsWith('b_')?'ib_'+n.slice(2):'i_'+n)+'.webp');}
   if(!mx&&C.inc||mx&&(!C.mx.v||C.mx.n>11))L.push('mappa.json','t_volomx.webp','t_voloit.webp');   // il volo
   for(const n of L){try{await (await fetch(n)).blob();}catch(e){zsCal='';return;}if(zsCal!==k)return;}}
+// i fogli che ogni scena mostra (t titolo, k etichetta, f frase, x riga sotto, R quante righe di numeri, b pulsanti): servono solo a sapere quanto fare alto il riquadro
+const ZSFOGq='La figlia del mister',ZSFOG={
+  film:C=>[{k:ZSFOGq,t:'Un film da me?',x:'Stasera. I suoi non ci sono.',b:['Meglio di no','Certo']},{t:'Me lo guardo da sola',x:'I compagni non ci credono',R:1},{t:'Il mister è tornato a casa',R:3},{t:'Bel film',R:2}],
+  mxfilm:C=>[{k:ZSFOGq,t:'Un film da me?',x:'Stasera. I suoi non ci sono.',b:['Meglio di no','Certo']},{t:'Me lo guardo da sola',x:'I compagni non ci credono',R:1},{k:'El míster',t:'Il mister è tornato a casa',b:['Torna in Italia','Rimani']},{t:'Te quedas',R:3}],
+  cane:C=>[{k:'Imprevisto',t:'È buono buono',x:'La moglie del mister ti chiede di tenerle il cane fino a stasera.',b:['No','Va bene']},{k:'La moglie del mister',f:'Va bene, io e mio marito ne terremo conto.',R:1},{k:'La moglie del mister',f:'Grazie tesoro, sapevo che potevo contare su di te.',R:2}],
+  dito:C=>[{k:'Imprevisto',t:'Un aiutino?',x:'Un compagno di squadra ti chiede aiuto per montare un mobile a casa sua',b:['No, ho da fare','Certo']},{k:'Imprevisto',R:2}],
+  arretrato:C=>[{k:'Il mister',t:'Oggi giochi più arretrato',b:['No, mister','Va bene, mister']},{k:'Il mister',t:'«Bravo, che carattere»',R:2},{k:'Il mister',t:'Ti insulta, ma giochi',R:2}],
+  incinta:C=>[{k:ZSFOGq,t:'È incinta',x:'Il padre sei tu.',b:['Vai in Messico','Rimani']},{t:'Rimani con lei',x:'Adesso è la tua fidanzata.',R:C.rel.mo>0?4:3}],
+  lombrico:C=>[{k:'Fidanzata',t:'Mi ameresti anche se fossi un cono stradale?',b:['No','Sì']},{k:'Fidanzata',t:'Mi ameresti anche se fossi una palla di Natale?',b:['No','Sì']},{k:'Fidanzata',t:'Ecco, lo sapevo, non mi ami',R:1}],
+  nota:C=>[{k:'Imprevisto',t:'Una ragazza ti ha notato dopo l\'allenamento',x:'Che fai?',b:['Salutala e\u00a0vai a\u00a0casa','Invitala a cena']},{k:'Fidanzata',R:2}],
+  proposta:C=>[{k:'Fidanzata',t:'Ma che bella serata',x:'C\'è qualcosa che vuoi dirmi?',b:['No, tutto regolare','Vuoi sposarmi?']},{k:'Moglie',R:1}],
+  amante:C=>[{t:'Che marpione! Tua moglie ti ha beccato',R:2}],divorzio:C=>[{k:'Divorzio',t:'Ti si dimezza tutto',R:3}],
+  bimbi:C=>[{k:'Scuola calcio',t:'Alleni i più piccoli per un giorno?',b:['No','Sì']},{k:'Scuola calcio',t:'Che giornata',R:2}],
+  trasloco:C=>[{k:'Il mister',t:'Il mister trasloca',x:'Ha detto «solo due scatoloni». Sono quarantasette.',b:['No','Sì']},{k:'Il mister',t:'Quarantasette scatoloni',R:2}],
+  sagra:C=>[{k:'La squadra',t:'Alla sagra '+zsSagra(C),x:'La squadra ti tiene il posto.',b:['No','Sì']},{k:'La squadra',t:'Che mangiata',R:3}],
+  radio:C=>[{k:'Ore 6:00',t:'Alla radio',x:'La radio locale ti vuole in diretta alle sei del mattino.',b:['No','Sì']},{k:'Ore 6:00',t:'In diretta',R:2}],
+  poker:C=>[{k:'I compagni',t:'Poker con i compagni',x:'I compagni ti invitano a giocare a poker fino a tardi.',b:['No','Sì']},{k:'I compagni',R:2}],
+  losco:C=>[{k:'Parcheggio, ore 23',t:'Una busta',x:'Ti offre 20 monete se domenica non vincete.',b:['Vada via','Prendo']},{k:'Parcheggio, ore 23',R:1}],
+  presa:C=>[{k:'I compagni',t:'Sei vestito come uno straccione!',x:'Compra qualcosa al Negozio per alzare il tuo stile di vita.',R:1},{k:'I compagni',t:'Il tuo stile di vita è troppo basso!',x:'Compra qualcosa al Negozio per alzare il tuo stile di vita.',R:1}],
+  mingh:C=>[{k:'Dottor Minghioni',t:'Il dottor Minghioni ti offre la sua pozione magica, accetti?',b:['No','Sì']},{k:'Dottor Minghioni',t:'«Mu ha ha ha ha!»',x:'+50 potenza'}],
+  nonna:C=>[{k:'La nonna',t:'Vuoi le lasagne?',x:'Tra un\'ora c\'è la partita.',b:['No, nonna','Sì, nonna']},{k:'La nonna',t:'Hai fatto piangere la nonna',x:'I tifosi lo sono venuti a sapere.',R:1},{k:'La nonna',t:'Che mangiata',x:'Solo per questa partita.',R:2}],
+  ko:C=>[{k:'KO',t:'La pozione del dottor Minghioni ti ha fatto male',x:'Salti questa partita'}]};
 let zsIn=0,zsMorta=false;
 async function zsFai(C,id,go){const Z=ZSCN,I_=ZSX[id].I,fn=C.fgN,dalla=!!UI.querySelector('.hx .hxr');zsIn=1;zsMorta=false;let ok=false,g=0;if(id!=='incinta'&&zVPr){try{const v=await Promise.race([zVPr,new Promise(k=>setTimeout(k,300))]);if(v)v.fine();}catch(_){}}
   try{const L=typeof I_==='function'?I_(C):I_;await Promise.race([Promise.all(L.map(Z.carica)),new Promise((_,n)=>{g=setTimeout(()=>n(new Error('immagine lenta')),6000);})]);clearTimeout(g);   // se internet dorme si gioca senza scena
     if(dalla&&!UI.querySelector('.hx .hxr')){if(fn==null)delete C.fgN;else C.fgN=fn;zsIn=0;carSave();return;}   // nel frattempo sei andato in un'altra schermata
-    ok=await Z.apri(L,{su:!ZSX[id].piena});if(ok){if(id!=='ko')C.zsL=id;C.zsN=(C.zsN||0)+1;let v=performance.now();
+    ok=await Z.apri(L,{su:!ZSX[id].piena,ph:ZSFOG[id]&&zsAlto(ZSFOG[id](C),stage.clientHeight)});if(ok){if(id!=='ko')C.zsL=id;C.zsN=(C.zsN||0)+1;let v=performance.now();
       // guardiano: se per un minuto e mezzo non c'è niente da premere e niente si muove, si torna alla home
       const cane=new Promise((_,n)=>{g=setInterval(()=>{if(document.hidden||[...UI.querySelectorAll('.zvp .zsct')].some(b=>!b.disabled))v=performance.now();else if(performance.now()-v>90000){zsMorta=true;n(new Error('immagine ferma'));}},1000);});await Promise.race([ZSX[id].fa(C),cane]);}}
   catch(e){if(!/^immagine /.test(e.message)){zsMorta=true;try{console.error('imprevisto',e);}catch(_){}}}clearTimeout(g);clearInterval(g);zsIn=0;
   if(!ok&&(fn==null))delete C.fgN;else if(!ok)C.fgN=fn;
   if(zsQui===2){zsQui=false;return;}if(zsMorta){UI.replaceChildren();Z.chiudi(1);carSave();carHome();return;}
-  if(!ok){carSave();go();return;}  if(C.mxR){const io=zChiIO;C.mxR=0;await zMxTorna(C,io);return;}await zsTesto(170);if(id==='ko'){Z.chiudi();carSave();carHome();{const b=document.getElementById('hPlay');if(b)b.disabled=true;}setTimeout(()=>{if(CAR===C&&C.mgS&&!zsIn&&UI.querySelector('.hx'))carPreMatch();},ZCALM?500:1700);return;}Z.chiudi();carSave();carHome();}   // si torna al pulsante Gioca, da dove si era partiti
+  if(!ok){carSave();go();return;}  if(C.mxR){const io=zChiIO;C.mxR=0;await zMxTorna(C,io);return;}await zsTesto(170,1);if(id==='ko'){Z.chiudi();carSave();carHome();{const b=document.getElementById('hPlay');if(b)b.disabled=true;}setTimeout(()=>{if(CAR===C&&C.mgS&&!zsIn&&UI.querySelector('.hx'))carPreMatch();},ZCALM?500:1700);return;}Z.chiudi();carSave();carHome();}   // si torna al pulsante Gioca, da dove si era partiti
 
 // ================= L'ENTRATA E I PULSANTI DEGLI IMPREVISTI =================
 // è proprio il pulsante Gioca, col suo anello dell'energia, che si allarga fino a diventare un oblò sulla scena e poi riempie lo schermo.
@@ -9566,23 +9591,36 @@ const zsTasto=(id,t,si)=>'<button class="zsct '+(si?'si':'')+'" id="'+id+'" styl
 // il pannello: il verde sale (o c'è già), si ferma, e solo dopo entrano le scritte, una alla volta
 async function zsSu(){const S=ZSCN.S;if(!S)return;if(S.iris)await S.iris;if(S.pan.v<1)await ZSCN.tw(S.pan,{v:1},460,'o');}
 const zsParole=(x,d,g)=>{x.innerHTML=(typeof zEs==='function'&&zEs()?zMxT(x.textContent):x.textContent).split(' ').map(w=>'<span class="zpw"><span>'+esc(w)+'</span></span>').join(' ');[...x.querySelectorAll('.zpw>span')].forEach((w,i)=>za(w,[{transform:'translateY(105%)',opacity:0},{transform:'none',opacity:1}],{delay:d+i*(g||55),duration:420}));return d+x.querySelectorAll('.zpw').length*(g||55);};
+// quanto manca al riquadro perché ci stia tutto (al netto di quello che sporge comunque, anche con spazio da vendere)
+function zsManca(p){const b=p.querySelector('.zbd'),Y=p.style,h=Y.height,m=Y.maxHeight,f=()=>p.scrollHeight-p.clientHeight+(b?b.scrollHeight-b.clientHeight:0),x=f();if(x<=0)return 0;Y.maxHeight='none';Y.height='2000px';const c=f();Y.height=h;Y.maxHeight=m;return Math.max(0,x-c);}
 function zsFoglio(o){if(zEs()){const T=q=>typeof q==='string'?zMxT(q):q;o=Object.assign({},o,{t:T(o.t),k:T(o.k),x:(o.x||[]).map(T),b:o.b&&o.b.map(T)});}const S=ZSCN.S,z=parseFloat(UI.style.zoom)||1,giu=!!S&&S.pan.v<.02,gia=o.t&&zsFoglio.t===o.t&&!!UI.querySelector('.zvp');zsFoglio.t=o.t;st='hub';ZDIR='';
   frame((o.t||o.k?'<div class="zh"><div class="zht">'+(o.k?'<small>'+o.k+'</small>':'')+(o.t?'<h1>'+o.t+'</h1>':'')+'</div></div>':'')+(o.f?'<p class="zfr">'+esc(o.f)+'</p>':'')+(o.x||[]).map(t=>'<p class="zp1">'+t+'</p>').join('')+(o.R&&o.R.length?'<div class="zc tight">'+o.R.join('')+'</div>':'')+(o.b?'<div class="zg2 zcir">'+o.b.map((t,i)=>zsTasto('zs'+i,t,i===o.b.length-1)).join('')+'</div>':''));
-  for(const g of UI.querySelectorAll('.zghost'))g.remove();const p=UI.querySelector('.zsheet');p.classList.add('zvp');if(o.R)p.classList.add('con');for(const a of p.getAnimations())a.cancel();if(S){p.style.height=S.ph/z+'px';const bd=p.querySelector('.zbd'),n=Math.min(S.H*.72,(p.scrollHeight+(bd?bd.scrollHeight-bd.clientHeight:0))*z);if(n>S.ph+2){if(giu)S.ph=n;else ZSCN.tw(S,{ph:n},340,'io');p.style.height=n/z+'px';}if(giu)ZSCN.tw(S.pan,{v:1},460,'o');}
+  for(const g of UI.querySelectorAll('.zghost'))g.remove();const p=UI.querySelector('.zsheet');p.classList.add('zvp');if(o.R)p.classList.add('con');if(o.R&&o.R.length>3)p.classList.add('q4');for(const q of [p,...p.children])for(const a of q.getAnimations())a.cancel();if(S){p.style.height=S.ph/z+'px';const n=Math.min(S.H*.72,S.ph+zsManca(p)*z);if(n>S.ph+2){if(giu)S.ph=n;else ZSCN.tw(S,{ph:n},340,'io');p.style.height=n/z+'px';}if(giu)ZSCN.tw(S.pan,{v:1},460,'o');}
   let d=gia?0:giu?520:120;const e=(x,k,w)=>x&&za(x,k,w);if(!gia){e(p.querySelector('.zem'),[{transform:'scaleX(0)'},{transform:'none'}],{delay:giu?380:0,duration:480});const k=p.querySelector('.zht small');if(k){e(k,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{delay:d,duration:320});d+=160;}const h=p.querySelector('h1');if(h)d=zsParole(h,d,o.g||75)+(o.g?60:120);}
   const f=p.querySelector('.zfr');if(f&&!o.ferma)d=zsParole(f,d,75)+(o.R?1100:120);if(o.dopo)d=Math.max(d,o.dopo);for(const w of p.querySelectorAll('.zp1,.zr')){e(w,[{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{delay:d,duration:420});d+=110;}
   const B=[...p.querySelectorAll('.zsct')];if(!gia)B.forEach((b,i)=>e(b,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'none'}],{delay:d+80+i*90,duration:480,easing:ESP}));if(!gia&&!ZCALM){for(const b of B)b.disabled=true;setTimeout(()=>{for(const b of B)if(!b.classList.contains('ok'))b.disabled=false;},d+200);}   // finché non si vedono non si possono premere
   return {p,B,d};}
-function zsScegli(B){return new Promise(ok=>B.forEach((b,i)=>{b.onclick=()=>{for(const q of B)q.disabled=true;zVib(14);zTock(8,.2);b.classList.add('ok');for(const q of B)if(q!==b)za(q,[{transform:'none',opacity:1},{transform:'scale(.3)',opacity:0}],{duration:210,easing:'cubic-bezier(.5,-.3,.7,.4)',fill:'both'});za(b,[{transform:'none'},{transform:'scale(.9)',offset:.3},{transform:'scale(1.07)',offset:.75},{transform:'none'}],{duration:330});setTimeout(()=>ok(i),ZCALM?0:330);};}));}
+function zsScegli(B){return new Promise(ok=>B.forEach((b,i)=>{b.onclick=()=>{for(const q of B)q.disabled=true;zVib(14);zTock(8,.2);b.classList.add('ok');for(const q of B)if(q!==b)za(q,[{transform:'none',opacity:1},{transform:'scale(.3)',opacity:0}],{duration:210,easing:'cubic-bezier(.5,-.3,.7,.4)',fill:'both'});za(b,[{transform:'none'},{transform:'scale(.9)',offset:.3},{transform:'scale(1.07)',offset:.75},{transform:'none'}],{duration:330});setTimeout(()=>{if(B.length>1)zsScelta(b);ok(i);},ZCALM?0:330);};}));}
+// IL RIQUADRO NON SE NE VA MAI. Hai scelto: il cerchio si scioglie, la sua scritta va al centro del riquadro, si fa grande e resta li' finche' la scena non ha finito
+function zsScelta(b){const S=ZSCN.S,p=b.closest('.zvp');if(!S||S.fin||!p||S.pan.v<.5)return;zsFoglio.t='';S.sce=S.t;const t=b.querySelector('b'),z=parseFloat(UI.style.zoom)||1,r=t.getBoundingClientRect(),R=p.getBoundingClientRect(),g0=parseFloat(getComputedStyle(t).fontSize),x=document.createElement('p');x.className='zsce';x.textContent=t.textContent;t.style.visibility='hidden';
+  for(const q of p.querySelectorAll('.zh,.zfr,.zp1,.zc,.zcir'))za(q,[{opacity:1},{opacity:0}],{duration:240,fill:'both'});p.appendChild(x);const q=x.getBoundingClientRect(),k=g0/parseFloat(getComputedStyle(x).fontSize);
+  za(x,[{transform:'translate('+((r.left+r.width/2-q.left-q.width/2)/z).toFixed(1)+'px,'+((r.top+r.height/2-q.top-q.height/2)/z).toFixed(1)+'px) scale('+k.toFixed(3)+')'},{transform:'none'}],{duration:460,easing:'cubic-bezier(.3,0,.15,1)',fill:'both'});
+  setTimeout(()=>{for(const q of [...p.children])if(!q.matches('.zem,.zsce'))q.remove();},ZCALM?0:250);}
+// la scelta resta scritta almeno un secondo abbondante prima che arrivi altro
+const zsLetta=async ms=>{const S=ZSCN.S;if(S&&S.sce!=null){const m=(S.sce+ms/1000-S.t)*1000;S.sce=null;if(m>30)await ZSCN.att(m);}};
+// quanto deve essere alto il riquadro: si misurano di nascosto tutti i fogli che la scena mostrera' e si prende il piu' alto, cosi' poi non si muove piu'
+function zsAlto(L,H){const S=(zEs()?q=>q?zMxT(q):q:q=>q),d=document.createElement('div');d.className='scroll';d.style.cssText='position:absolute;inset:0;visibility:hidden;pointer-events:none';const riga=()=>zRow({label:'Energia',value:'+10%',bar:50,barCol:'#fff'});
+  d.innerHTML='<div class="panel">'+L.map(o=>'<div class="zsheet zvp ft'+(o.R?' con':'')+(o.R>3?' q4':'')+'" style="height:300px;flex:none;max-height:none"><div class="zem"></div>'+(o.t||o.k?'<div class="zh"><div class="zht">'+(o.k?'<small>'+S(o.k)+'</small>':'')+(o.t?'<h1'+(S(o.t).length>17?' class="lng"':'')+'>'+S(o.t)+'</h1>':'')+'</div></div>':'')+(o.f||o.x||o.R?'<div class="zbd">'+(o.f?'<p class="zfr">'+S(o.f)+'</p>':'')+(o.x?'<p class="zp1">'+S(o.x)+'</p>':'')+(o.R?'<div class="zc tight">'+Array(o.R).fill(riga()).join('')+'</div>':'')+'</div>':'')+(o.b||['Continua']?'<div class="zg2 zcir">'+(o.b||['Continua']).map((t,i)=>zsTasto('_z'+i,t,1)).join('')+'</div>':'')+'</div>').join('')+'</div>';
+  UI.appendChild(d);const z=parseFloat(UI.style.zoom)||1;let m=Math.max(H*.42,300);const P=[...d.querySelectorAll('.zsheet')];for(let i=0;i<4;i++){let k=m;for(const p of P){p.style.height=m/z+'px';k=Math.max(k,m+zsManca(p)*z);}if(k<m+1)break;m=k;}d.remove();return Math.min(H*.68,m+3);}   // si ripete finché, alla misura giusta, non avanza niente
 const zsPronto=async()=>{if(zsMorta)await new Promise(()=>{});const S=ZSCN.S;if(S&&S.iris)await S.iris;if(S&&S.pan.v>=.02&&S.pan.v<1)await zsSu();};
-async function zsP(o){await zsPronto();return zsScegli(zsFoglio(o).B);}
-function zsTesto(ms){const p=UI.querySelector('.zvp');if(!p)return Promise.resolve();zsFoglio.t='';for(const x of p.querySelectorAll('.zem,.zh,.zfr,.zp1,.zc,.zcir'))za(x,[{opacity:1},{opacity:0}],{duration:ms||150,fill:'both'});return new Promise(k=>setTimeout(()=>{if(p.isConnected)UI.replaceChildren();k();},ZCALM?0:ms||150));}
-// il pannello se ne va e la scena si prende tutto lo schermo
-async function zsVia(){const S=ZSCN.S;await zsTesto(150);if(S&&S.pan.v>0)await ZSCN.tw(S.pan,{v:0},420,'io');}
+async function zsP(o){await zsPronto();await zsLetta(700);return zsScegli(zsFoglio(o).B);}
+function zsTesto(ms,si){if(!si)return ZSCN.att(ms||150);const p=UI.querySelector('.zvp');if(!p)return Promise.resolve();zsFoglio.t='';for(const x of p.querySelectorAll('.zem,.zh,.zfr,.zp1,.zc,.zcir,.zsce'))za(x,[{opacity:1},{opacity:0}],{duration:ms||150,fill:'both'});return new Promise(k=>setTimeout(()=>{if(p.isConnected)UI.replaceChildren();k();},ZCALM?0:ms||150));}
+// il riquadro resta dov'e' con la scelta scritta. Solo i voli del Messico se lo portano via: zsVia(1)
+async function zsVia(si){const S=ZSCN.S;if(!si)return ZSCN.att(150);await zsLetta(700);await zsTesto(150,1);if(S&&S.pan.v>0)await ZSCN.tw(S.pan,{v:0},420,'io');}
 const zsRiga=C=>q_=>{if(typeof q_==='string')return q_;const [k,d]=q_;const e=k==='nrg',v=Math.round(e?C.energy:k==='pot'?C.sk.power:C.rel[k]||0);return zRow({label:e?'Energia':k==='pot'?'Potenza':k==='sk'?'Abilità':esc(rln(C,k)),value:d?(d>0?'+':'−')+Math.abs(d)+(k==='sk'||k==='pot'?'':'%'):'intatta',valCol:d?(d>0?'var(--green)':'var(--red)'):'',bar:k==='sk'?null:v,barCol:e?zEnergyCol(v):v>=50?'var(--green)':v>=25?'var(--gold)':'var(--red)'});};
-async function zsE(C,t,R,o){o=o||{};await zsPronto();carSave();await zsScegli(zsFoglio({t,k:o.k,f:o.f,ferma:o.fatta,dopo:o.dopo,x:o.x?[o.x]:[],R:R.map(zsRiga(C)),b:['Continua']}).B);}
+async function zsE(C,t,R,o){o=o||{};await zsPronto();carSave();await zsLetta(1250);{const v=UI.querySelector('.zsce');if(v)await zsTesto(150,1);}await zsScegli(zsFoglio({t,k:o.k,f:o.f,ferma:o.fatta,dopo:o.dopo,x:o.x?[o.x]:[],R:R.map(zsRiga(C)),b:['Continua']}).B);}
 // una frase detta da qualcuno: il pannello è fermo, si legge con calma
-async function zsDice(chi,t,ms){if(zsMorta)await new Promise(()=>{});await zsTesto(130);await zsSu();const r=zsFoglio({k:chi,f:t});await ZSCN.att(r.d+(ms||500+t.length*42));}
+async function zsDice(chi,t,ms){if(zsMorta)await new Promise(()=>{});await zsLetta(1100);await zsTesto(130,1);await zsSu();const r=zsFoglio({k:chi,f:t});await ZSCN.att(r.d+(ms||500+t.length*42));}
 
 // ================= TESSUTO E COSE CHE CADONO: niente figurine, qui la fisica è vera =================
 // un pezzo di stoffa: una rete di punti legati tra loro. Pesa, prende aria, si piega, si adagia dove tocca
@@ -9702,9 +9740,9 @@ Object.assign(ZPU_E,ZPU_IN.E);
 function zsMaglia(C){const c=document.createElement('canvas');c.width=440;c.height=440;const g=c.getContext('2d'),K=kitOf(carTeam(C.club),null);zDivisa(g,20,14,400,K);zNumM(g,20,14,400,K,C.nm||10);return c;}
 const zsTinta=(im,h)=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='multiply';g.fillStyle=h;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(im,0,0);return c;};
 // il cuore del bacio cresce fino a riempire tutto, poi si apre e dentro c'è già il posto nuovo
-async function zsCuore(x,y,cambio){const Z=ZSCN,S=Z.S,C1=[.835,.365,.22],o={x,y,k:S.W*.03,b:0};S.sopra=()=>{if(!o.b){Z.segno('cuore',o.x,o.y,o.k,o.k,0,C1,1);return;}const r=o.b,k=r*2.6,W=S.W,H=S.H,cx=W/2,cy=H*.46;Z.segno('buco',cx,cy,k,k,0,C1,1);const h=k/2-1;if(h<cx+1){Z.segno('px',(cx-h)/2,H/2,cx-h+2,H*1.1,0,C1,1);Z.segno('px',W-(W-cx-h)/2,H/2,W-cx-h+2,H*1.1,0,C1,1);}if(h<H){Z.segno('px',cx,(cy-h)/2,W*1.1,Math.max(0,cy-h+2),0,C1,1);Z.segno('px',cx,H-(H-cy-h)/2,W*1.1,Math.max(0,H-cy-h+2),0,C1,1);}};
-  Z.tw(o,{x:S.W*.5,y:S.H*.5},620,'io');zNota(320,900,.5,.05,'sine');if(S.pan.v)Z.att(230).then(()=>Z.tw(S.pan,{v:0},260,'i'));await Z.tw(o,{k:S.H*4.4},720,'i');cambio();o.b=S.W*.12;await Z.att(30);Z.tw(o,{b:S.H*3.4},780,'i').then(()=>{S.sopra=null;});await Z.att(430);}
-async function zsSalotto(C,becca){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=Z,v=C.fgV,r=(a,b)=>a+Math.random()*(b-a);S.L.length=0;S.P.length=0;S.passo=null;S.cam0={x:470,fy:1160,vw:900};S.F.polvere=S.I.polvere;
+async function zsCuore(x,y,cambio){const Z=ZSCN,S=Z.S,C1=[.835,.365,.22],o={x,y,k:S.W*.03,b:0};S.sopra=()=>{if(!o.b){Z.segno('cuore',o.x,o.y,o.k,o.k,0,C1,1);return;}const r=o.b,k=r*2.6,W=S.W,H=S.H,cx=W/2,cy=S.base*.5;Z.segno('buco',cx,cy,k,k,0,C1,1);const h=k/2-1;if(h<cx+1){Z.segno('px',(cx-h)/2,H/2,cx-h+2,H*1.1,0,C1,1);Z.segno('px',W-(W-cx-h)/2,H/2,W-cx-h+2,H*1.1,0,C1,1);}if(h<H){Z.segno('px',cx,(cy-h)/2,W*1.1,Math.max(0,cy-h+2),0,C1,1);Z.segno('px',cx,H-(H-cy-h)/2,W*1.1,Math.max(0,H-cy-h+2),0,C1,1);}};
+  Z.tw(o,{x:S.W*.5,y:S.base*.5},620,'io');zNota(320,900,.5,.05,'sine');await Z.tw(o,{k:S.H*4.4},720,'i');cambio();o.b=S.W*.12;await Z.att(30);Z.tw(o,{b:S.H*3.4},780,'i').then(()=>{S.sopra=null;});await Z.att(430);}
+async function zsSalotto(C,becca){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=Z,v=C.fgV,r=(a,b)=>a+Math.random()*(b-a);S.L.length=0;S.P.length=0;S.passo=null;S.cam0={x:470,fy:990,vw:900};S.F.polvere=S.I.polvere;
   const TOP=562,SX=[189,800],MOB=469,vest=Z.hex(ZSVEST[v]),lu={tv:1,l:.6,la:0,c:[1,.74,.38]},bg=Z.fondoI('b_sala'),OG=[],og=(n,o)=>{const s=F(n,o);OG.push(s);return s;};
   // il divano copre quello che gli cade dietro
   const div=F('b_sala',{x:494.5,y:640,h:640-TOP,uv:[SX[0]/1000,TOP/1250,SX[1]/1000,640/1250],z:1.9});div.fa=()=>{const [a,b]=[Z.mP(SX[0],TOP+2),Z.mP(SX[1],640)],s=div;Z.quadUV(s.im,[a,[b[0],a[1]],[a[0],b[1]],b],[SX[0]/1000,(TOP+2)/1250,SX[1]/1000,.512],bg.col);};
@@ -9740,7 +9778,7 @@ async function zsSalotto(C,becca){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=
         // ti tiene lo sguardo addosso, socchiuso, e inclina appena la testa: ha già deciso
         tw(te,{a:-.115},420,'io');await att(520);}
       // telecomando: la tele si spegne, resta la lampada
-      zTock(12,.25);tw(lu,{tv:0},140);tw(lu,{la:1},260);await att(260);if(PU)Object.assign(vi,{os:'E',od:'E',b:'E'});tw(G,{y:-40,ky:.93,kx:1.05},130,'o');await att(130);const p=pt(G,.5,.55);Z.spargi('pop',42,{x:p[0],y:p[1],rx:50,ry:20,v:820,s:20,d:1.5,a:-1.57,da:.8,w:13});zNota(260,760,.18,.08,'sine');zVib(25);S.hmin=1000;tw(S.cam0,{x:becca?578:Math.min(578,856-Math.max(560,1000*S.W/S.H)/2),fy:1165,vw:560},760,'io');await tw(G,{y:-1500,x:430,a:.35,kx:.9,ky:1.15},330,'i');G.al=0;lg.al=0;},
+      zTock(12,.25);tw(lu,{tv:0},140);tw(lu,{la:1},260);await att(260);if(PU)Object.assign(vi,{os:'E',od:'E',b:'E'});tw(G,{y:-40,ky:.93,kx:1.05},130,'o');await att(130);const p=pt(G,.5,.55);Z.spargi('pop',42,{x:p[0],y:p[1],rx:50,ry:20,v:820,s:20,d:1.5,a:-1.57,da:.8,w:13});zNota(260,760,.18,.08,'sine');zVib(25);S.hmin=790;tw(S.cam0,{x:becca?578:Math.min(578,856-Math.max(560,790*S.W/S.base)/2),fy:990,vw:560},760,'io');await tw(G,{y:-1500,x:430,a:.35,kx:.9,ky:1.15},330,'i');G.al=0;lg.al=0;},
     async vestiti(){// la maglia: pesa, sale, si apre e resta a cavallo dello schienale
       const mg=zsStoffa(zsMaglia(C),{h:198,posa:.1,apri:.05,z:2.2,aria:1.6,gira:3,urti:urtiDiv,nascosto:nasc,rig:.05,presa:0,bordo:TOP-6,zb:11});TEL.push(mg);zNota(240,620,.16,.07,'sine');tw(q,{k:.16},900);mg.lancia([400,1190,260],[580,622,13],{T:.92,fr:3,peso:2600},-.7).then(()=>{zTock(3,.2);q.k=Math.max(q.k,.2);});await att(430);
       // lo scarpino: parte teso, prende la coppa e la butta giù
@@ -9800,7 +9838,7 @@ ZSX.film={I:C=>{C.fgV=((C.fgN=(C.fgN||0)+1)-1)%4+1;const v=C.fgV,P=ZPU_P[v];retu
   // stringe le labbra e soffia: il busto spinge avanti un filo, e un cuoricino nasce sul palmo prima di crescere
   tw(G,{ky:1.012,kx:.994},120,'o').then(()=>tw(G,{ky:1,kx:1},260,'io'));
   {const p=pt(A,P.as.palmo[0],P.as.palmo[1]),o={k:0,y:0};S.sopra=()=>Z.segno('cuore',p[0],p[1]-S.W*.02-o.y,o.k,o.k,0,[.835,.365,.22],1);zNota(700,1000,.12,.03,'sine');tw(o,{y:S.W*.012},260,'o');await tw(o,{k:S.W*.03},260,'b');}
-  const b=pt(A,P.as.palmo[0],P.as.palmo[1]),be=C.zsR!=null?!!C.zsR:Math.random()<.45;let X=null;await zsCuore(b[0],b[1]-S.W*.032,()=>{X=null;S.pan.v=0;zsSalotto(C,be).then(x=>{X=x;});});while(!X)await att(16);
+  const b=pt(A,P.as.palmo[0],P.as.palmo[1]),be=C.zsR!=null?!!C.zsR:Math.random()<.45;let X=null;await zsCuore(b[0],b[1]-S.W*.032,()=>{X=null;zsSalotto(C,be).then(x=>{X=x;});});while(!X)await att(16);
   return zsFilmDopo(C,X,be);}};
 async function zsFilmVecchio(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=Z,v=C.fgV;
   // è già lì che ti guarda: respira, inclina la testa, ogni tanto l'occhiolino
@@ -9809,20 +9847,19 @@ async function zsFilmVecchio(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=Z,
   const s=await zsP({k:'La figlia del mister',t:'Un film da me?',x:['Stasera. I suoi non ci sono.'],b:['Meglio di no','Certo']});C.filmW=C.week;di=0;K.al=0;const posa=(n,p)=>{Z.cambia(G,n+v);G.pin=p||[te];};
   if(!s){S.fuoco=0;posa('volta');G.ky=.96;const f=zsE(C,'Me lo guardo da sola',[zsK(C,'team',-20)],{x:'I compagni non ci credono',dopo:900});await att(420);await tw(G,{x:1500,a:.05},760,'i');return f;}
   // il bacio
-  S.fuoco=0;zsTesto(140);posa('bacio');tw(te,{a:-.08},260,'o');await att(620);posa('soffio');zNota(900,500,.3,.04,'sine');await att(160);const b=pt(G,.62,.32),be=C.zsR!=null?!!C.zsR:Math.random()<.45;let X=null;await zsCuore(b[0],b[1],()=>{X=null;S.pan.v=0;zsSalotto(C,be).then(x=>{X=x;});});while(!X)await att(16);
+  S.fuoco=0;zsTesto(140);posa('bacio');tw(te,{a:-.08},260,'o');await att(620);posa('soffio');zNota(900,500,.3,.04,'sine');await att(160);const b=pt(G,.62,.32),be=C.zsR!=null?!!C.zsR:Math.random()<.45;let X=null;await zsCuore(b[0],b[1],()=>{X=null;zsSalotto(C,be).then(x=>{X=x;});});while(!X)await att(16);
   return zsFilmDopo(C,X,be);}
 async function zsFilmDopo(C,X,be){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,segno}=Z,v=C.fgV,P=ZPU_P[v];
   const {lu,q,COP,lam,man:man_}=X;await X.film();await X.vestiti();if(v!==5&&ZSOK.includes('incinta')&&Math.random()<(C.zsI!=null?C.zsI:.4)){C.inc=C.week+12;C.incV=v;}
   if(!be){await X.terremoto();await X.ferma(180);await att(520);await X.ultima();
-    // il finale buono: silenzio sulla stanza a soqquadro, poi la lampada si spegne con un clic. La camera fa un movimento solo, in verticale, insieme al pannello che sale
+    // il finale buono: silenzio sulla stanza a soqquadro, poi la lampada si spegne con un clic. 
     await att(380);zTock(12,.28);zVib(10);await tw(lu,{la:0},110,'o');await att(700);
-    {// la stanza resta agganciata al bordo del pannello: mentre lui sale lei scorre in su piano, una volta sola, e si ferma con lui
-      const vw=Math.max(S.cam.vw,S.cam0.vw),k=vw/S.W,x=S.cam0.x,b0=S.base,t0=S.cam0.fy-b0*k,b1=S.H-S.ph+6,t1=Math.max(200,775-b1*k);S.hmin=0;S.cam0={x,vw,get fy(){return t0+(t1-t0)*Math.max(0,Math.min(1,(b0-S.base)/Math.max(1,b0-b1)))+S.base*k;},set fy(v){}};}C.sk.power=Math.min(100,(C.sk.power||0)+10);return zsE(C,'Bel film',[['pot',10],zsNrg(C,-40)]);}
+    C.sk.power=Math.min(100,(C.sk.power||0)+10);return zsE(C,'Bel film',[['pot',10],zsNrg(C,-40)]);}
   // ---------- vi beccano: passi, luce sotto la porta, la maniglia che gira. Tutto si ferma
   const por={k:0,l:0},[x0,yt0,yt1,yb0,yb1]=[866,206,137,905,965],lp=F('px',{z:1.95});lp.fa=()=>{if(por.l>.01&&por.k<.01){const a=Z.mP(890,706),d=Z.mP(1000,756);Z.quad(S.F.px,[a,d,[a[0],a[1]+7*S.W/S.cam.vw],[d[0],d[1]+9*S.W/S.cam.vw]],[1,.82,.45],por.l);const p=Z.mP(930,740),k=S.W/S.cam.vw;segno('bagliore',p[0],p[1],420*k,180*k,.4,[1,.72,.35],.6*por.l,true);}
     if(por.k<.01)return;man_.al=0;const E=e=>x0+(1000-x0)*e,k=por.k;Z.quad(S.F.px,[Z.mP(E(0),yt0),Z.mP(E(k),yt0+(yt1-yt0)*k),Z.mP(E(0),yb0),Z.mP(E(k),yb0+(yb1-yb0)*k)],[.97,.8,.45],1);const p=Z.mP(900,560);segno('bagliore',p[0],p[1],S.W*1.7*k,S.W*1.9*k,0,[1,.72,.35],.55*k,true);};
-  tw(q,{k:.95},700,'i');await att(700);tw(S.cam0,{x:716,fy:1165,vw:600},620,'io');await att(330);tw(por,{l:1},120);zTonf(.55);await att(260);zTonf(.7);await att(200);q.man=.75;zTock(4,.3);await X.ferma(90);await att(430);
-  zTonf(.7);zVib([60,40,90]);sfx('oh');Z.scossa(9,.45);tw(lu,{la:.55},200);tw(por,{k:1},170,'o');tw(S.cam0,{x:668,fy:1165,vw:700},320,'o');await att(130);const G2=X.G,tr={k:1};G2.al=1;if(P){G2.metti(P.l);
+  tw(q,{k:.95},700,'i');await att(700);tw(S,{hmin:0},620,'io');tw(S.cam0,{x:716,fy:955,vw:600},620,'io');await att(330);tw(por,{l:1},120);zTonf(.55);await att(260);zTonf(.7);await att(200);q.man=.75;zTock(4,.3);await X.ferma(90);await att(430);
+  zTonf(.7);zVib([60,40,90]);sfx('oh');Z.scossa(9,.45);tw(lu,{la:.55},200);tw(por,{k:1},170,'o');tw(S.cam0,{x:668,fy:1010,vw:700},320,'o');await att(130);const G2=X.G,tr={k:1};G2.al=1;if(P){G2.metti(P.l);
     // i popcorn rimasti tra i capelli: gli stessi che volano
     const pc=F('px',{z:7.03});pc.fa=()=>{if(G2.al<.01)return;for(const [u,w,d,a] of P.pop){const p=pt(G2,u,w),k=d*G2.h/760*S.W/1000*S.ks;segno('pop',p[0],p[1],k,k,a+G2.a,G2.col,G2.al);}};}else Z.cambia(G2,'lenz'+v);
   q.fine=1;Object.assign(G2,{pin:[],x:P?212:200,y:-900,a:0,h:P?620:610,z:7,kx:1,ky:1,col:[1,.95,.86]});tw(G2,{y:0},230,'o').then(()=>{tw(G2,{ky:1.05,kx:.98},90,'o').then(()=>tw(G2,{ky:1,kx:1},260,'b'));});att(260).then(()=>X.ultima());const pp=pt(G2,.5,.5);await att(140);Z.spargi('pop',20,{x:pp[0],y:pp[1]-S.H*.2,rx:40,v:520,s:20,d:1.4,a:-1.57,da:.9,w:12});
@@ -10037,6 +10074,147 @@ ZSX.ko={I:['b_strada','kv','kao','kd','kdg','kh0','ka','kag','kab','kaf','kagf']
   // su: lo spinge dentro e il cerchio si chiude mentre sta ancora salendo
   S.oy=.5;q.pa=.8;tw(q,{sp:1},220,'l');zNota(180,420,.22,.18,'sine');tw(q,{in:1},1500,'io');setTimeout(()=>{zTonf(.4);tw(v,{d:5},110).then(()=>tw(v,{d:0},420,'b'));},900);await att(420);setTimeout(()=>{vivo=0;},1200);
 }};
+
+// ================= SCUOLA CALCIO: TRE BAMBINI A PALLA =================
+// il cappellino e' staccato dal bambino, l'elica dal cappellino: con la pallonata parte e se lo porta via
+ZSX.bimbi={I:['b_campo','bia0','biar','biao','biat','bia3','bia1','biac','bib0','bibr','bibo','bibt','bib3','bib1','bibc','bic0','bicr','bico','bict','bic3','bic1','bicc','bielica','pallone'],async fa(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att,spargi,segno}=Z;S.cam0={x:500,fy:1046,vw:974};Z.fondoI('b_campo');
+  const H=350,G=1012,qui=()=>Z.S===S&&!S.fin,U=H/764,mk=(k,x,g,f)=>{const o={k,x,g,f,j:0,s:0,a:0,dx:0,cx:0,cy:0,ca:0,ca1:1,w:5,sal:.35,rid:0,te:0};o.B=F('bi'+k+'0',{z:4,ay:760/764,x,y:g,h:H});o.C=F('bi'+k+'c',{z:4.1,ay:760/764,x,y:g,h:H});if(k==='b')o.E=F('bielica',{z:4.2,x,y:g,h:120*U,ay:.5});return o;};
+  const a=mk('a',222,G-14,.4),b=mk('b',500,G+18,1.9),c=mk('c',778,G-14,3.1),L=[a,b,c],pl={x:706,y:G-34,a:0,r:44,al:1,om:G+10},P=F('pallone',{z:5,x:0,y:0,h:88,ay:.5,al:0}),om=F('px',{z:3.5});
+  const om_=(x,y,w,al)=>{const p=Z.mP(x,y),q=S.W/S.cam.vw;segno('tondo',p[0],p[1],w*q,w*.2*q,0,'#2f5d35',al);};
+  om.fa=()=>{for(const o of L)om_(o.x+o.dx,o.g-2,250*(1-Math.min(.4,o.y/300||0)),.3);if(pl.al)om_(pl.x,pl.om,86*Math.max(.45,1-(pl.om-pl.y)/700),.28);};
+  let giro=0;S.passo=(t,dt)=>{for(const o of L){const u=Math.abs(Math.sin(t*(o.rid?9:3.1)+o.f)),sa=u*(o.rid?26:16)*o.sal+o.j,q=(u-.5)*(o.rid?.05:.03)*o.sal-o.s;o.y=sa;const ky=1+q,kx=1/Math.sqrt(Math.max(.5,ky)),an=o.a+Math.sin(t*2.1+o.f)*.018*o.sal+(o.rid?Math.sin(t*9+o.f)*.02:0),x=o.x+o.dx,y=o.g-sa;Object.assign(o.B,{x,y,ky,kx,a:an});
+      const s=Math.sin(an),d=Math.cos(an);Object.assign(o.C,{x:x+o.cx,y:y-o.cy,ky,kx,a:an+o.ca});
+      if(o.E){giro+=dt*o.w;const h=742*U*ky,aa=an+o.ca;o.E.x=x+o.cx+Math.sin(aa)*h;o.E.y=y-o.cy-Math.cos(aa)*h;o.E.a=aa;const c_=Math.cos(giro);o.E.kx=(c_<0?-1:1)*Math.max(.12,Math.abs(c_));o.E.ky=1;}}
+    P.x=pl.x;P.y=pl.y;P.a=pl.a;P.al=pl.al;P.kx=pl.kx||1;P.ky=pl.ky||1;};
+  const vol=(o,f)=>{o.B.n='bi'+o.k+f;o.B.im=S.I['bi'+o.k+f];},botto=(o,v)=>tw(o,{s:.16},70,'o').then(()=>tw(o,{s:0},v||420,'b'));
+  Z.buio(0);if(S.iris)await S.iris;
+  const s=await zsP({k:'Scuola calcio',t:'Alleni i più piccoli per un giorno?',x:[],b:['No','Sì']});
+  if(!s){for(const o of L){vol(o,'t');o.sal=.08;tw(o,{s:.05},400,'o');await att(70);}zNota(330,180,.5,.12,'sine');tw(b,{w:.25},900,'o');tw(pl,{x:1160,a:11},2300,'io');for(let i=0;i<3;i++)setTimeout(()=>{if(qui())zTonf(.08);},i*420+200);await att(850);
+    return zsE(C,'Ci sono rimasti male',[zsK(C,'fans',-4)],{k:'Scuola calcio'});}
+  // la pallonata: parte dal piede di lei e arriva in faccia a quello con l'elica
+  const lancia=async(da,su,ms)=>{const v=da.x<su.x?1:-1;await tw(da,{a:-.16*v,dx:-14*v},190,'o');tw(da,{a:.2*v,dx:16*v},90,'i').then(()=>tw(da,{a:0,dx:0},420,'b'));await att(60);zTonf(.55);zVib(18);
+    const x0=pl.x,y0=pl.y,x1=su.x-v*20,y1=su.g-425*U,p={k:0};const fermo=S.passo,F_=()=>{const k=p.k;pl.x=x0+(x1-x0)*k;pl.y=y0+(y1-y0)*k-Math.sin(Math.PI*k)*90;pl.a=-v*k*-9;};const id=setInterval(F_,8);await tw(p,{k:1},ms,'l');clearInterval(id);F_();
+    vol(su,'3');zTock(-9,.5);zTonf(.8);zVib([40,30,20]);Z.scossa(9,.3);pl.kx=.62;pl.ky=1.25;const q=Z.mP(x1,y1);spargi('stella',7,{x:q[0],y:q[1],v:190,s:22,d:.6,c:'#fff3b8',g:0,w:4});tw(su,{a:.22*v,dx:26*v,s:.2},80,'o');return{v,x1,y1};};
+  tw(a,{sal:.1},200);tw(b,{sal:.1},200);tw(c,{sal:.1},200);await att(180);const h=await lancia(c,b,330);vol(a,'o');
+  // l'elica parte e il cappellino se ne va come un elicottero
+  tw(b,{w:46},260,'i');await att(190);tw(b,{cy:36,ca:.12},260,'o').then(()=>{tw(b,{cy:900,cx:210,ca:-.3},1900,'i');});for(let i=0;i<9;i++)setTimeout(()=>{if(qui())zNota(150+i*16,120+i*16,.07,.06,'square');},i*110);
+  pl.kx=pl.ky=1;tw(b,{a:0,dx:0,s:0},520,'b');tw(pl,{y:pl.om-pl.r,x:h.x1+h.v*-60},300,'i').then(async()=>{zTonf(.3);await tw(pl,{y:pl.om-110},190,'o');await tw(pl,{y:pl.om-pl.r},190,'i');zTonf(.18);});
+  await att(330);vol(b,'1');botto(b);zTin(3,.06);await att(320);
+  // ridono tutti
+  vol(c,'r');c.rid=1;tw(c,{sal:1},200);zNota(520,700,.12,.08,'triangle');await att(90);vol(a,'r');a.rid=1;tw(a,{sal:1},200);zNota(600,800,.12,.08,'triangle');await att(180);vol(b,'r');b.rid=1;tw(b,{sal:1},200);zNota(460,640,.12,.08,'triangle');await att(360);
+  await zsE(C,'Che giornata',[zsK(C,'fans',10),zsNrg(C,-25)],{k:'Scuola calcio'});}};
+
+// ================= IL MISTER TRASLOCA =================
+// si': gli scatoloni gli piovono davanti uno alla volta finche' di lui restano solo gli occhi e i baffi. no: si arrabbia
+ZSX.trasloco={I:['b_cortile','indica','bravo','urla','tr1','tr2','tr3','tr4','tr5','tr6'],async fa(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att,pt,spargi,segno}=Z;S.cam0={x:560,fy:1190,vw:900};Z.fondoI('b_cortile');
+  const vis=()=>S.base/S.W*1000/S.ks;   // quanto e' alta la scena, nelle nostre misure
+  // sugli schermi bassi le figure si stringono: gli scatoloni no, cosi' la parete resta senza fessure
+  const PA=[],largo=()=>{for(const b of PA)b.kx=b.sq/S.ks;};
+  // una scatola: larghezza e altezza vere, base in (x,y). Cade dall'alto, si schiaccia, rimbalza
+  const DM={tr1:[330,220],tr2:[290,220],tr3:[250,220],tr4:[220,220],tr5:[470,190],tr6:[300,150]};
+  const sca=(n,x,y,h,z)=>F(n,{sys:'s',x,y,h:h||DM[n][1],z,kx:1});
+  const cade=async(n,x,y,h,w,z,ms)=>{const s=sca(n,x,vis()+60,h,z);s.asp=w/h;s.a=(Math.random()-.5)*.24;s.sq=1;PA.push(s);await tw(s,{y,a:0},ms,'i');s.sq=1.07;s.ky=.84;tw(s,{sq:1,ky:1},300,'b');zTonf(.22+Math.random()*.12);zVib(10);Z.scossa(1.1,.14);const p=Z.sP(x,y+8);spargi('tondo',4,{x:p[0],y:p[1],rx:S.W*w/1000*.45,ry:3,v:60,s:13,d:.4,c:['#f3e2bd','#e3cfa0'],g:-20,al:.8,cr:.9});return s;};
+  // il mister indica i "due scatoloni"
+  const G=F('indica',{sys:'s',x:-620,h:560,z:5,vivo:.8,ax:.2}),br={u:.75,v:.38,r:.42,a:0,pu:.42,pv:.5},te={u:.32,v:.2,r:.3,a:0,pu:.36,pv:.45};G.pin=[br,te];
+  const due=[sca('tr1',660,0,200,5.2),sca('tr4',905,0,185,5.1)];for(const d of due)d.asp=d.im.width/d.im.height;
+  S.passo=t=>{if(G.n==='indica'&&!no)br.a=Math.sin(t*2.6)*.03;te.a=Math.sin(t*1.5)*.02;largo();};let no=0;
+  Z.buio(0);if(S.iris)await S.iris;await tw(G,{x:190},560,'o');zTock(2,.1);
+  const s=await zsP({k:'Il mister',t:'Il mister trasloca',x:['Ha detto «solo due scatoloni». Sono quarantasette.'],b:['No','Sì']});
+  if(s){ // ---------- SI': la parete di scatoloni
+    for(const d of due)tw(d,{x:d.x+760},300,'i');
+    Z.cambia(G,'bravo',{ax:.5,h:760});G.vivo=.6;G.pin=[te];Object.assign(te,{u:.54,v:.2,r:.3,pu:.5,pv:.45});tw(G,{x:500},420,'o');await att(160);
+    // [disegno, x, y, altezza, larghezza]: due file piene, due ai lati della faccia, una di traverso sulla pelata, e altre fin fuori dallo schermo
+    const L=[['tr1',135,-4,222,340],['tr2',455,-4,222,300],['tr3',735,-4,222,260],['tr4',965,-4,222,200],['tr3',95,218,222,260],['tr1',385,218,222,320],['tr2',690,218,222,290],['tr1',995,218,222,320],['tr2',215,440,246,300],['tr4',868,440,246,212],['tr3',-20,440,246,170],['tr2',1070,440,246,190],['tr5',560,686,180,520],['tr6',150,686,172,300],['tr3',905,686,180,170],['tr6',470,866,150,300],['tr1',790,866,190,330],['tr2',175,858,190,280]];
+    const T=[];for(let i=0;i<L.length;i++){const [n,x,y,h,w]=L[i];T.push(cade(n,x,y,h,w,6+i*.02,i<3?300:240));await att(i<2?120:i<6?75:i<12?50:40);if(i===5)te.a=0;}
+    await Promise.all(T);Z.scossa(3,.3);zVib(30);await att(260);
+    return zsE(C,'Quarantasette scatoloni',[zsK(C,'boss',10),zsNrg(C,-25)],{k:'Il mister'});}
+  // ---------- NO: si arrabbia, e basta
+  no=1;for(const d of due)tw(d,{x:d.x+760},260,'i');Z.cambia(G,'urla',{ax:.5,h:760});G.x=480;G.vivo=0;const bo={u:.57,v:.43,r:.16,k:1},p1={u:.2,v:.2,r:.28,a:0,pu:.2,pv:.5},p2={u:.87,v:.2,r:.28,a:0,pu:.85,pv:.5},ir={v:1};G.pin=[bo,p1,p2];zVib([60,30,60]);sfx('oh');
+  S.passo=t=>{bo.k=1+(.04+.12*Math.sin(t*24))*ir.v;p1.a=Math.sin(t*27)*.1*ir.v;p2.a=-Math.sin(t*25)*.1*ir.v;G.a=Math.sin(t*61)*.006*ir.v;};await att(1050);tw(ir,{v:.12},350);await att(120);
+  return zsE(C,'',[zsK(C,'boss',-6)],{k:'Il mister'});}};
+
+// ================= LA SAGRA: ogni zona festeggia il suo piatto (sta solo nel titolo) =================
+const ZSG_={nord:'della polenta',centro:'della porchetta',sud:'del caciocavallo impiccato',sicilia:'degli arancini',sardegna:'del maialetto allo spiedo'};
+const zsSagra=C=>{const l=zPaese(String(C.club||'').toUpperCase()),z=zZona(l);return ZSG_[/^(etna|sicilia|saline|ragusa|u_palermo|u_catania)$/.test(l)?'sicilia':/^(sardegna|nuraghe|gallura|u_cagliari)$/.test(l)?'sardegna':z==='nord'||z==='padana'?'nord':z==='sud'||l==='molise'?'sud':'centro'];};
+const ZSGH=1230;
+ZSX.sagra={I:['b_sagra','sg1','sg4','sg5'],async fa(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att}=Z;S.cam0={x:500,fy:1010,vw:800};Z.fondoI('b_sagra');
+  // solo lui, a mezzo busto e grande: il taglio in basso resta sotto il pannello
+  const o={x:500,y:-820,j:0,p:0,ky:1,kx:1,a:0,b:1},B=F('sg1',{sys:'s',z:4,x:500,h:ZSGH});
+  S.passo=t=>{const b=Math.abs(Math.sin(t*3.2))*o.b;Object.assign(B,{x:o.x,y:-325+o.y+b*14+o.j+Math.abs(Math.sin(t*9.5))*16*o.p,kx:o.kx,ky:o.ky*(1+(b-.5)*.012*o.b),a:o.a+Math.sin(t*3.2)*.02*o.b});};
+  Z.buio(0);if(S.iris)await S.iris;tw(o,{y:0},480,'b');zTock(2,.1);
+  const s=await zsP({k:'La squadra',t:'Alla sagra '+zsSagra(C),x:['La squadra ti tiene il posto.'],b:['No','Sì']});
+  if(s){for(let i=0;i<2;i++){await tw(o,{ky:.95,kx:1.025},100,'o');tw(o,{ky:1.02,kx:.99,a:i?-.05:.05},140,'o');zNota(420+i*110,560+i*110,.16,.08,'triangle');await tw(o,{j:75},190,'o');await tw(o,{j:0},170,'i');zTonf(.3);zVib(14);}tw(o,{ky:1,kx:1,a:0,b:1.2},240,'b');await att(150);
+    C.money=Math.max(0,C.money-2);return zsE(C,'Che mangiata',[zsK(C,'team',8),zsNrg(C,-20),zRow({label:'Monete',value:'−2',valCol:'var(--red)'})],{k:'La squadra'});}
+  // no: ci resta male il giusto, si gira e se ne va
+  const posa=n=>{B.n=n;B.im=S.I[n];B.asp=B.im.width/B.im.height;};tw(o,{b:0},120);await tw(o,{ky:.97},110,'io');posa('sg4');o.ky=.985;tw(o,{ky:1},220,'o');await att(420);await tw(o,{ky:.98,a:-.012},110,'io');posa('sg5');tw(o,{ky:1,a:0},180,'o');await att(60);
+  o.p=1;for(let i=0;i<3;i++)setTimeout(()=>{if(Z.S===S&&!S.fin)zTonf(.16);},i*230);await tw(o,{x:-480},850,'i');
+  return zsE(C,'Sarà per un\'altra volta',[zsK(C,'team',-4)],{k:'La squadra'});}};
+
+// ================= LA RADIO ALLE SEI =================
+// si': si accende la luce rossa e lo speaker fa festa al microfono. no: la luce si spegne e lui si affloscia sul bancone
+ZSX.radio={I:['b_radio','ra1','ra3','radesk','mic'],async fa(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att,segno}=Z;S.cam0={x:560,fy:880,vw:765};Z.fondoI('b_radio');const qui=()=>Z.S===S&&!S.fin;
+  const o={y:882,x:548,b:.55,j:0,a:0,ky:1,kx:1},G=F('ra1',{z:3,h:707,vivo:.5});F('radesk',{z:4,ay:0,y:798.7,h:256.9});const mc={a:0},M=F('mic',{z:6,x:560,y:838,h:158,ay:.94}),L=F('px',{z:1}),lu={v:0,l:1,g:0};
+  // la luce rossa: nella domanda lampeggia, poi si decide
+  L.fa=()=>{const p=Z.mP(886.6,141),q=S.W/S.cam.vw,v=lu.l?(Math.sin(S.t*5)>0?.75:.12):lu.v;segno('px',p[0],p[1],122*q,56*q,0,'#43161c',(1-v)*.92);if(lu.g>.01)segno('bagliore',p[0],p[1],620*q,460*q,0,[1,.32,.24],lu.g*(.5+.12*Math.sin(S.t*9)),true);};
+  const hd={u:.5,v:.2,r:.34,a:0,pu:.5,pv:.4};G.pin=[hd];
+  S.passo=t=>{const b=Math.abs(Math.sin(t*5))*o.b;Object.assign(G,{x:o.x,y:o.y-b*16-o.j,a:o.a+Math.sin(t*5)*.022*o.b,ky:o.ky,kx:o.kx});hd.a=Math.sin(t*2.5)*.05*o.b;M.a=mc.a;};
+  Z.buio(0);if(S.iris)await S.iris;
+  const s=await zsP({k:'Ore 6:00',t:'Alla radio',x:['La radio locale ti vuole in diretta alle sei del mattino.'],b:['No','Sì']});
+  if(s){lu.l=0;lu.v=1;tw(lu,{g:1},140,'o').then(()=>tw(lu,{g:.45},700,'io'));zTin(2,.1);zVib(20);await att(60);
+    for(let i=0;i<2;i++){await tw(o,{ky:.93,kx:1.035},110,'o');tw(o,{ky:1.05,kx:.98,a:i%2?-.07:.07},150,'o');await tw(o,{j:56-i*6},210,'o');for(const n of [0,4,7])setTimeout(()=>{if(qui())zNota(392*Math.pow(2,(n+i*2)/12),392*Math.pow(2,(n+i*2)/12),.16,.07,'triangle');},n*14);await tw(o,{j:0},190,'i');zTonf(.35);zVib(14);Z.scossa(3,.18);tw(mc,{a:i%2?-.09:.09},70,'o').then(()=>tw(mc,{a:0},420,'b'));}
+    tw(o,{ky:1,kx:1,a:0,b:1.2},260,'b');await att(180);
+    return zsE(C,'In diretta',[zsK(C,'fans',10),zsNrg(C,-20)],{k:'Ore 6:00'});}
+  tw(o,{b:0},240);lu.l=0;lu.v=.75;await att(120);lu.v=.1;zTock(-9,.3);await att(110);lu.v=.7;await att(130);lu.v=0;zTock(-12,.35);await att(160);
+  await tw(o,{ky:.93},130,'o');G.n='ra3';G.im=S.I.ra3;G.asp=G.im.width/G.im.height;G.h=523;G.vivo=.35;G.pin=[];o.ky=1.08;tw(o,{ky:1},460,'b');zTonf(.3);zNota(260,150,.6,.12,'sine');await att(620);
+  return zsE(C,'Niente diretta',[zsK(C,'fans',-2)],{k:'Ore 6:00'});}};
+
+// ================= IL POKER CON I COMPAGNI =================
+// ti invitano e ti guardano. si': contenti. no: ti guardano delusi, tutti e tre
+ZSX.poker={I:['b_poker','pm1','pm2','pm3','pn1','pn2','pn3','pktav','fic'],async fa(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att,segno}=Z;S.cam0={x:500,fy:1160,vw:890};Z.fondoI('b_poker');
+  const mk=(k,x,z,f)=>{const o={k,x,f,d:0,ky:1,a:0,te:{u:.5,v:.25,r:.42,a:0,pu:.5,pv:.46}};o.B=F('pm'+k,{z,x,y:1034,h:649});o.B.pin=[o.te];return o;},L=[mk(1,212,2,0),mk(2,500,2.4,2),mk(3,792,2.1,4)],vi={v:1};
+  F('pktav',{z:3,ay:0,x:500.3,y:844.4,h:397});const fi=[[500,1075,120,1,4],[640,1000,92,-1,3.8]],om=F('px',{z:3.5});for(const [x,y,h,fx,z] of fi)F('fic',{z,x,y,h,fx,ay:.9});
+  om.fa=()=>{const q=S.W/S.cam.vw;for(const [x,y,h] of fi){const p=Z.mP(x,y);segno('tondo',p[0],p[1],h*1.45*q,h*.3*q,0,'#163d26',.5);}};
+  S.passo=t=>{for(const o of L){o.B.y=1034-o.d;o.B.ky=o.ky*(1+Math.sin(t*2+o.f)*.005);o.te.a=o.a+Math.sin(t*1.3+o.f)*.022*vi.v;}};
+  Z.buio(0);if(S.iris)await S.iris;
+  const s=await zsP({k:'I compagni',t:'Poker con i compagni',x:['I compagni ti invitano a giocare a poker fino a tardi.'],b:['No','Sì']});
+  if(s){for(const o of L){tw(o,{ky:.97},90,'o').then(()=>tw(o,{d:30,ky:1.01},170,'o')).then(()=>tw(o,{d:0,ky:1},200,'i'));await att(90);}zTin(2,.08);zVib(12);await att(620);
+    return zsE(C,'',[zsK(C,'team',10),zsNrg(C,-25)],{k:'I compagni'});}
+  tw(vi,{v:.25},200);for(const o of L){const B=o.B;tw(o,{ky:.98},80,'io').then(()=>{B.n='pn'+o.k;B.im=S.I[B.n];return tw(o,{ky:1},200,'o');});await att(110);}zNota(210,150,.4,.1,'sine');await att(900);
+  return zsE(C,'',[zsK(C,'team',-4)],{k:'I compagni'});}};
+
+// ================= IL LOSCO CON LA BUSTA =================
+// parcheggio, ore 23. La faccia non si vede mai: solo cappello, bavero e guanti. Il lampione fa il montaggio: si spegne, si riaccende, e lui non c'e' piu'
+ZSX.losco={I:['b_losco','lol','lob','loc','lou','los','lod','loz'],async fa(C){const Z=ZSCN,S=Z.S,{figura:F,tw,att,spargi}=Z,OF=8+C.srLvl*3,qui=()=>Z.S===S&&!S.fin;S.fondo=[.05,.11,.2];S.cam0={x:470,fy:1100,vw:900};
+  const bg=Z.fondoI('b_losco'),L=F('lol',{x:360,y:1250,h:1100,z:.5}),lu={k:1,tr:0};L.fa=()=>{const k=Math.max(0,lu.k)*(1-lu.tr);if(k<.02)return;const a=Z.mP(0,150),b=Z.mP(720,1250);Z.quad(L.im,[a,[b[0],a[1]],[a[0],b[1]],b],[1,1,1],k);};
+  const mix=(a,k)=>a.map(v=>v+(1-v)*k);
+  // il corpo: ogni pezzo sta nella sua cornice 1000x900 [x,y,w,h, perno x, perno y]
+  const BX={lob:[0,250,1000,650,500,900],loc:[136,4,728,360,500,330],lou:[320,510,360,390,500,880],los:[160,740,270,170,300,900],lod:[570,740,270,170,700,900],loz:[660,210,340,690,900,900]},D={};for(const [n,z] of [['lob',5],['loc',6],['loz',6.5],['lou',7],['los',7.2],['lod',7.2]]){const b=BX[n];D[n]=F(n,{sys:'s',z,ax:(b[4]-b[0])/b[2],ay:(b[5]-b[1])/b[3]});}
+  const q={x:1500,y:0,h:955,ca:0,cy:0,ma:0,ap:0,bx:0,by:0,bk:1,ba:0,bz:0,om:0,su:0,no:0};
+  const metti=(s,X,Y,r,k)=>{const b=BX[s.n],K=q.h/900*(k||1);s.x=q.x+(X-500)*q.h/900*S.ks;s.y=q.y-132+(900-Y)*q.h/900;s.h=b[3]*K;s.a=r||0;};
+  S.passo=(t,dt)=>{const vh=S.base/S.W*S.cam.vw;S.cam0.fy=Math.min(1190,Math.max(850,92+vh));   // il lampione sta sempre in cima alla scena
+    // luce: trema da sola, ogni tanto perde un colpo
+    lu.tr=lu.k>.9?(t%4.3<.07||(t%4.3>.16&&t%4.3<.2)?.75:Math.sin(t*37)*.02+.02):0;const k=Math.max(0,lu.k)*(1-lu.tr);bg.col=mix([.42,.46,.58],k);const c=mix([.16,.18,.26],Math.max(0,k*(1-q.om)));for(const n in D)D[n].col=c;
+    const r=Math.sin(t*1.9)*4;metti(D.lob,500,900-r*.3);D.lob.ky=1+Math.sin(t*1.9)*.004;metti(D.loc,500,330-r+q.cy,q.ca);
+    const m=(1-q.ma)*420-92,g=Math.sin(t*2.4)*5;metti(D.los,300-q.ap*130,900+m-g,0);metti(D.lod,700+q.ap*130,900+m-g,0);metti(D.lou,500+q.bx,880+m-g+q.by,q.ba+Math.sin(t*2.4)*.012,q.bk);D.lou.al=q.no?0:q.bk>1.01?1:Math.min(1,q.ma*4);metti(D.loz,900,900+(1-q.su)*760-r,(1-q.su)*.25);D.loz.al=q.su>.01?1:0;
+    const vi=q.no||q.x>1450?0:1;for(const n of ['lob','loc','los','lod'])D[n].al=n[2]==='s'||n[2]==='d'?vi*Math.min(1,q.ma*4):vi;if(!vi)D.lou.al=D.loz.al=0;};
+  const colpo=v=>{lu.k=v;zTock(v?9:4,.06);};
+  const spento=async ms=>{colpo(0);await att(70);colpo(.8);await att(60);lu.k=0;zTonf(.12);await att(ms);},acceso=async()=>{colpo(.9);await att(60);lu.k=.1;await att(80);colpo(1);zNota(118,118,.5,.02,'sawtooth');};
+  Z.buio(0);if(S.iris)await S.iris;await att(120);
+  // esce dal buio: passi lenti, si vede bene solo quando arriva sotto la luce
+  q.om=.9;q.x=1440;(async()=>{for(let i=0;i<2;i++){zNota(95,60,.1,.13,'sine');zTock(-9,.05);await att(390);}})();tw(q,{om:0},950,'i');tw(q,{y:14},300,'io').then(()=>tw(q,{y:0},300,'io')).then(()=>tw(q,{y:12},300,'io')).then(()=>tw(q,{y:0},300,'io'));await tw(q,{x:500},950,'o');
+  // si guarda intorno
+  await tw(q,{ca:-.075,cy:6},220,'io');await att(110);await tw(q,{ca:.075},280,'io');await att(90);tw(q,{ca:0,cy:0},300,'io');await tw(q,{ma:1},380,'b');zTin(3,.04);let idle=1;
+  (async()=>{while(idle&&qui()){await att(1900);if(!idle||!qui())return;tw(q,{ca:-.06},240,'io');await att(520);if(!idle||!qui())return;tw(q,{ca:.02},260,'io');tw(q,{by:-26},130,'o').then(()=>tw(q,{by:0},300,'b'));}})();
+  const s=await zsP({k:'Parcheggio, ore 23',t:'Una busta',x:['Ti offre '+OF+' monete se domenica non vincete.'],b:['Vada via','Prendo']});idle=0;
+  if(s){ // ---------- PRENDO: la busta viene verso di te, lui si tocca la tesa e il lampione se lo mangia
+    C.bst={v:OF,g:Math.random()<.22};carSave();
+    D.lou.z=9;await tw(q,{by:-40,bk:1.12},170,'o');tw(q,{ap:1},260,'o');zNota(300,620,.22,.06,'sine');await tw(q,{bk:1.62,by:-60,ba:-.05},300,'o');tw(q,{ma:0},300,'i');const da=q.by;await tw(q,{by:1500,ba:.1},320,'i');zTin(7,.06);zVib(16);q.no=0;D.lou.al=0;q.by=5000;
+    await spento(160);q.no=1;await acceso();await att(160);
+    return zsE(C,'',[zRow({label:'Se domenica non vincete',value:zCoin('+'+OF)})],{k:'Parcheggio, ore 23'});}
+  // ---------- VADA VIA: ritira la busta, buio; quando torna la luce non c'e' piu' nessuno
+  C.bstN=(C.bstN||0)+1;const R=zsK(C,'boss',3);cpObj(C);carSave();
+  tw(q,{ma:0,by:200},360,'i');tw(q,{ca:-.05,cy:26},260,'o');await att(120);tw(q,{h:890,om:.5},420,'io');await spento(200);q.no=1;await acceso();await att(200);
+  return zsE(C,'',[R],{k:'Parcheggio, ore 23'});}};
 
 // ================= IN MESSICO TUTTO PARLA SPAGNOLO =================
 const zEs=()=>!!(typeof CAR!=='undefined'&&CAR&&CAR.mx&&!CAR.sfl);
@@ -10392,7 +10570,7 @@ ZSX.incinta={I:C=>{const v=ZPU_IN.P[C.incV]?C.incV:1,P=ZPU_IN.P[v];return ['b_ca
   await zsPronto();const f=zsFoglio({k:'La figlia del mister',t:'È incinta',x:['Il padre sei tu.'],b:['Vai in Messico','Rimani']});f.B[0].classList.add('zmx');f.B[0].insertAdjacentHTML('afterbegin',ZMXB);const s=await zsScegli(f.B);vivo=0;S.fuoco=0;
   if(s){tw(ex,{te:.06},380,'io');await att(160);G.fila([[70,{os:'B',od:'B',b:'B'}],[520,{os:'C',od:'B',b:'B'}],[0,{os:'B',od:'B',b:'B'}]]);await att(620);tw(ex,{te:0},420,'io');const mg=C.rel.mo>0?[zsK(C,'mo',-C.rel.mo)]:[];if(mg.length)C.dv=1;if(C.gfn!=='fm')C.rel.gf=0;C.gfn='fm';C.rel.gf=Math.max(60,C.rel.gf||0);C.gfw0=C.week;return zsE(C,'Rimani con lei',[...mg,zsK(C,'boss',20),zsK(C,'team',10),zsK(C,'fans',10)],{x:'Adesso è la tua fidanzata.'});}
   // ---------- via: il decollo dal campetto ----------
-  zsQui=true;await zsVia();const vo=await VO;if(!vo){await Z.buio(1,300);return zMxArrivo(C,null);}
+  zsQui=true;await zsVia(1);const vo=await VO;if(!vo){await Z.buio(1,300);return zMxArrivo(C,null);}
   const {W,H}=vo;stage.appendChild(vo.cv);const u=W/390;
   // la fuga: tu non ti vedi mai. Un polverone le passa davanti con la valigia, fuori campo tossisce un motore,
   // l'aereo entra di traverso, inchioda, sgomma e scappa perdendo i panni. Lei, che era così sicura di sé, resta a bocca aperta.
@@ -10503,7 +10681,7 @@ const ZZOL=[[1,1,115,102],[118,1,92,87],[212,1,75,76],[290,1,103,96],[395,1,96,9
 // ---------- VI HA BECCATO: o torni in Italia, e il biglietto lo paga lui con una pedata, o resti ----------
 async function zsCalcio(C,d){const Z=ZSCN,S=Z.S,{figura:F,tw,att,segno}=Z;await zsPronto();const f=zsFoglio({k:'El míster',t:'Il mister è tornato a casa',b:['Torna in Italia','Rimani']});zMxPizza(f.B[0]);const s=await zsScegli(f.B);
   if(s)return zsE(C,'Te quedas',[zsNrg(C,-40),zsK(C,'boss',-d),zsK(C,'team',d)]);
-  zVolPronto();const io=zChiappe(C.club),EX=Promise.all([Z.carica('cal_0'),Z.carica('cal_g')]).catch(()=>null);await zsTesto(150);await Z.buio(1,170);UI.replaceChildren();S.pan.v=0;S.L.length=0;S.P.length=0;S.passo=S.sopra=null;S.sx=S.sy=0;S.fuoco=0;S.hmin=0;
+  zVolPronto();const io=zChiappe(C.club),EX=Promise.all([Z.carica('cal_0'),Z.carica('cal_g')]).catch(()=>null);await zsLetta(700);await zsTesto(150,1);await Z.buio(1,170);UI.replaceChildren();S.pan.v=0;S.L.length=0;S.P.length=0;S.passo=S.sopra=null;S.sx=S.sy=0;S.fuoco=0;S.hmin=0;
   const ex=await EX;if(ex){S.I.cal_0=ex[0];S.I.cal_g=ex[1];}
   // mister e chiappe insieme dal primo fotogramma, telecamera ferma: lui e' gia' furioso e gia' sbilanciato in avanti, l'altro non sa niente
   S.cam0={vw:572,x:590,fy:1205};Z.fondoI('b_casamx');const H_=405,X0=520,Y0=1045,A=ZCAL,G=F('cal_d',{x:X0,y:Y0,h:H_,z:3,ax:A.d.piede[0],ay:A.d.piede[1]}),w=H_*A.w/A.h,PU=[X0+(A.b.punta[0]-A.b.piede[0])*w,Y0-(A.b.piede[1]-A.b.punta[1])*H_];
@@ -10717,7 +10895,7 @@ function zAtterra(W,H,d,col,campo,lv,bx,by,va){
     if(vg>=0&&vg<GF&&RB){const q=vg/GF,h=1.15*(1-q*q);g.fillStyle=OM+(.34-.12*h).toFixed(3)+')';g.beginPath();g.arc(cx+RB*h*.50,cy-DY+su+RB*h*.64,RB*(1+.10*h),0,7);g.fill();}}};}
 // ---------- prima della partita può succedere qualcosa ----------
 function cpPrima(C,go){if(zsIn||zsQui)return;if(C.mx&&C.mx.sc){zMxScelta(C).then(carHome);return;}if(C.mgS&&!C.sfl){zsFai(C,'ko',go);return;}const k=C.year+'.'+C.round+'.'+(C.xm?1:0);if(C.evK===k||C.apps+C.week<3){go();return;}C.evK=k;{const z_=zsQuale(C);if(z_){carSave();zsFai(C,z_,go);return;}}const r=C.mx?1:Math.random();carSave();
-  if(r<.24)cpEvento(C,go);else if(r<.36)cpDilemma(C,go);else if(r<.385&&C.srLvl>=4&&!C.bst&&!C.xm)cpBusta(C,go);else if(r<.415)cpSfiga(C,go);else if(r<.445&&!cpBoot(C))cpExScarpe(C,go);else go();}
+  if(r<.24)cpEvento(C,go);else if(r<.36)cpDilemma(C,go);else if(r<.385&&C.srLvl>=4&&!C.bst&&!C.xm)zsFai(C,'losco',go);else if(r<.415)cpSfiga(C,go);else if(r<.445&&!cpBoot(C))cpExScarpe(C,go);else go();}
 // ---------- piccole disgrazie: capitano, e non puoi farci niente ----------
 function cpSfiga(C,nx){const f=pick(SFG),l=(CAR_SK.find(s=>s[0]===f[3])||[])[1];C.sk[f[3]]=Math.max(3,C.sk[f[3]]-2);carSave();st='hub';sfx('oh');frame(zHead(f[1],'Che disgrazia',null)+'<div class="zc zak"><span class="zbi">'+zIco(f[0],96)+'</span><p class="zp1">'+f[2]+'</p><div class="zln"><span>'+l+'</span><b style="color:var(--red)">−2</b></div></div>'+zBtn('bk','Pazienza','',true));zOn('bk',nx);}
 function cpExScarpe(C,nx){const i=Math.min(4,1+(C.srLvl/6|0)),s=SCP[i];zAsk({ico:BIC[i],kicker:'Nello spogliatoio',title:'Scarpe usate',text:'Un vecchio giocatore smette e ti lascia le sue «'+s[0]+'». Reggono ancora 5 partite.',yes:'Le prendo',no:'No, grazie',onNo:nx,onYes:()=>{C.bt={k:i,m:5};C.btN=(C.btN||0)+1;cpObj(C);carSave();nx();}});}
